@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы и задания - Раздел 3 | Flask представления и шаблоны</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/django.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#questions" class="nav-link">Вопросы</a>
+                    <a href="#exercises" class="nav-link">Упражнения</a>
+                    <a href="#example" class="nav-link">Пример решения</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Вопросы и задания к разделу 3</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Вопросы и задания</h1>
+            <p class="theory-subtitle">Раздел 3: Flask представления, URL-маршрутизация и шаблоны</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Секция с вопросами -->
+            <section id="questions" class="content-section">
+                <h2 class="section-heading">📝 Контрольные вопросы</h2>
+                
+                <div class="questions-container">
+                    <!-- Вопрос 1 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">1</span>
+                            <h3 class="question-text">В чём разница между функциональными (FBV) и классовыми (CBV) представлениями в Flask? Какие преимущества и недостатки у каждого подхода?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">2</span>
+                            <h3 class="question-text">Что такое Generic Views во Flask и в каких случаях их стоит использовать? Приведите примеры встроенных Generic Views.</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">3</span>
+                            <h3 class="question-text">Объясните, как работает система маршрутизации URL во Flask. Что такое конвертеры URL и как создать кастомный конвертер?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">4</span>
+                            <h3 class="question-text">Что такое пространства имён (namespaces) в URL и зачем они нужны? Как их использовать в шаблонах и коде Flask?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">5</span>
+                            <h3 class="question-text">Каковы основные элементы языка шаблонов Jinja2? Объясните разницу между тегами, фильтрами и переменными.</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 6 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">6</span>
+                            <h3 class="question-text">Как работает наследование шаблонов в Jinja2? Что такое <code>{{ super() }}</code> и когда его использовать?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 7 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">7</span>
+                            <h3 class="question-text">Что такое контекст шаблона и как передавать данные из представления в шаблон во Flask? Какие методы для этого существуют?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 8 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">8</span>
+                            <h3 class="question-text">Объясните, как обеспечить безопасность в шаблонах Jinja2. Что делает фильтр <code>|safe</code> и когда его можно использовать?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 9 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">9</span>
+                            <h3 class="question-text">Что такое декораторы представлений во Flask и какие встроенные декораторы вы знаете? Как создать собственный декоратор?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 10 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">10</span>
+                            <h3 class="question-text">Как организовать статические файлы (CSS, JS, изображения) в Flask проекте? Что такое функция <code>url_for('static', ...)</code>?</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция с упражнениями -->
+<!-- Пример решения -->
+<section id="example" class="content-section">
+    <h2 class="section-heading">🎯 Пример решения упражнения 1 (часть C)</h2>
+
+    <div class="solution-container">
+        <div class="solution-description">
+            <p>Ниже представлено решение упражнения 1 часть C: CRUD интерфейс для статей блога с использованием Flask и SQLAlchemy</p>
+        </div>
+
+        <div class="code-example">
+            <h4>1. Модель Article (models.py)</h4>
+            <pre><code class="language-python">from flask_sqlalchemy import SQLAlchemy
+from flask_login import UserMixin
+from datetime import datetime
+from werkzeug.security import generate_password_hash, check_password_hash
+from slugify import slugify
+
+db = SQLAlchemy()
+
+# Ассоциативная таблица для связи многие-ко-многим
+article_tags = db.Table('article_tags',
+    db.Column('article_id', db.Integer, db.ForeignKey('article.id'), primary_key=True),
+    db.Column('tag_id', db.Integer, db.ForeignKey('tag.id'), primary_key=True)
+)
+
+class User(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)
+    is_active = db.Column(db.Boolean, default=True)
+    is_staff = db.Column(db.Boolean, default=False)
+    articles = db.relationship('Article', backref='author', lazy=True)
+
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+class Category(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    slug = db.Column(db.String(100), unique=True, nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    articles = db.relationship('Article', backref='category_ref', lazy=True)
+
+    def __repr__(self):
+        return f'&lt;Category {self.name}>'
+
+class Tag(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50), nullable=False)
+    slug = db.Column(db.String(50), unique=True, nullable=False)
+
+    def __repr__(self):
+        return f'&lt;Tag {self.name}>'
+
+class Article(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    slug = db.Column(db.String(200), unique=True, nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    excerpt = db.Column(db.String(300), nullable=True)
+    author_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    category_id = db.Column(db.Integer, db.ForeignKey('category.id'), nullable=True)
+    tags = db.relationship('Tag', secondary=article_tags, lazy='subquery',
+                          backref=db.backref('articles', lazy=True))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    published_at = db.Column(db.DateTime, nullable=True)
+    is_published = db.Column(db.Boolean, default=False)
+    views = db.Column(db.Integer, default=0)
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        if not self.slug and self.title:
+            self.slug = slugify(self.title)
+
+    def __repr__(self):
+        return f'&lt;Article {self.title}>'</code></pre>
+        </div>
+
+        <div class="code-example">
+            <h4>2. Форма ArticleForm (forms.py)</h4>
+            <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import StringField, TextAreaField, SelectField, SelectMultipleField, BooleanField, SubmitField
+from wtforms.validators import DataRequired, Length, Optional
+from .models import Category, Tag
+
+class ArticleForm(FlaskForm):
+    title = StringField('Заголовок', validators=[
+        DataRequired(message='Заголовок обязателен'),
+        Length(max=200, message='Заголовок не должен превышать 200 символов')
+    ], render_kw={'class': 'form-control'})
+
+    slug = StringField('URL идентификатор', validators=[
+        DataRequired(message='URL идентификатор обязателен'),
+        Length(max=200, message='URL не должен превышать 200 символов')
+    ], render_kw={'class': 'form-control'})
+
+    content = TextAreaField('Содержание', validators=[
+        DataRequired(message='Содержание обязательно')
+    ], render_kw={'rows': 10, 'class': 'form-control'})
+
+    excerpt = TextAreaField('Краткое описание', validators=[
+        Optional(),
+        Length(max=300, message='Краткое описание не должно превышать 300 символов')
+    ], render_kw={'rows': 3, 'class': 'form-control'})
+
+    category = SelectField('Категория', coerce=int, render_kw={'class': 'form-control'})
+    tags = SelectMultipleField('Теги', coerce=int, render_kw={'class': 'form-control'})
+    is_published = BooleanField('Опубликовано')
+    submit = SubmitField('Сохранить', render_kw={'class': 'btn btn-primary'})
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.category.choices = [(c.id, c.name) for c in Category.query.order_by('name').all()]
+        self.tags.choices = [(t.id, t.name) for t in Tag.query.order_by('name').all()]</code></pre>
+        </div>
+
+        <div class="code-example">
+            <h4>3. Представления (views.py)</h4>
+            <pre><code class="language-python">from flask import Blueprint, render_template, redirect, url_for, flash, request, abort, jsonify
+from flask_login import login_required, current_user
+from sqlalchemy import or_
+from . import db
+from .models import Article, Category, Tag
+from .forms import ArticleForm
+
+blog_bp = Blueprint('blog', __name__, url_prefix='/blog')
+
+@blog_bp.route('/')
+def article_list():
+    """Список опубликованных статей"""
+    category_slug = request.args.get('category')
+    tag_slug = request.args.get('tag')
+    page = request.args.get('page', 1, type=int)
+
+    query = Article.query.filter_by(is_published=True)
+
+    if category_slug:
+        category = Category.query.filter_by(slug=category_slug).first_or_404()
+        query = query.filter_by(category_id=category.id)
+
+    if tag_slug:
+        tag = Tag.query.filter_by(slug=tag_slug).first_or_404()
+        query = query.filter(Article.tags.any(id=tag.id))
+
+    articles = query.order_by(Article.created_at.desc()).paginate(
+        page=page, per_page=10, error_out=False
+    )
+
+    categories = Category.query.all()
+    popular_tags = Tag.query.limit(10).all()
+
+    return render_template('blog/article_list.html',
+                         articles=articles,
+                         categories=categories,
+                         popular_tags=popular_tags,
+                         category=category if category_slug else None,
+                         tag=tag if tag_slug else None)
+
+@blog_bp.route('/&lt;slug:slug>/')
+def article_detail(slug):
+    """Детальная страница статьи"""
+    article = Article.query.filter_by(slug=slug, is_published=True).first_or_404()
+
+    # Увеличиваем счетчик просмотров
+    article.views += 1
+    db.session.commit()
+
+    # Похожие статьи
+    related_articles = Article.query.filter(
+        Article.category_id == article.category_id,
+        Article.is_published == True,
+        Article.id != article.id
+    ).order_by(db.func.random()).limit(5).all()
+
+    return render_template('blog/article_detail.html',
+                         article=article,
+                         related_articles=related_articles)
+
+@blog_bp.route('/create/', methods=['GET', 'POST'])
+@login_required
+def article_create():
+    """Создание новой статьи"""
+    form = ArticleForm()
+
+    if form.validate_on_submit():
+        article = Article(
+            title=form.title.data,
+            slug=form.slug.data,
+            content=form.content.data,
+            excerpt=form.excerpt.data,
+            author_id=current_user.id,
+            category_id=form.category.data,
+            is_published=form.is_published.data
+        )
+
+        # Добавляем теги
+        for tag_id in form.tags.data:
+            tag = Tag.query.get(tag_id)
+            if tag:
+                article.tags.append(tag)
+
+        db.session.add(article)
+        db.session.commit()
+
+        flash('Статья успешно создана!', 'success')
+        return redirect(url_for('blog.article_detail', slug=article.slug))
+
+    return render_template('blog/article_form.html', form=form, title='Создание статьи')
+
+@blog_bp.route('/&lt;slug:slug>/edit/', methods=['GET', 'POST'])
+@login_required
+def article_update(slug):
+    """Редактирование статьи"""
+    article = Article.query.filter_by(slug=slug).first_or_404()
+
+    # Проверка прав доступа
+    if current_user.id != article.author_id and not current_user.is_staff:
+        abort(403)
+
+    form = ArticleForm(obj=article)
+
+    if form.validate_on_submit():
+        article.title = form.title.data
+        article.slug = form.slug.data
+        article.content = form.content.data
+        article.excerpt = form.excerpt.data
+        article.category_id = form.category.data
+        article.is_published = form.is_published.data
+
+        # Обновляем теги
+        article.tags = []
+        for tag_id in form.tags.data:
+            tag = Tag.query.get(tag_id)
+            if tag:
+                article.tags.append(tag)
+
+        db.session.commit()
+
+        flash('Статья успешно обновлена!', 'success')
+        return redirect(url_for('blog.article_detail', slug=article.slug))
+
+    # Устанавливаем выбранные теги
+    form.tags.data = [tag.id for tag in article.tags]
+
+    return render_template('blog/article_form.html', form=form, article=article, title='Редактирование статьи')
+
+@blog_bp.route('/&lt;slug:slug>/delete/', methods=['POST'])
+@login_required
+def article_delete(slug):
+    """Удаление статьи"""
+    article = Article.query.filter_by(slug=slug).first_or_404()
+
+    # Проверка прав доступа
+    if current_user.id != article.author_id and not current_user.is_staff:
+        abort(403)
+
+    db.session.delete(article)
+    db.session.commit()
+
+    flash('Статья успешно удалена!', 'success')
+    return redirect(url_for('blog.article_list'))
+
+# Дополнительные маршруты для API
+@blog_bp.route('/api/articles/')
+def api_article_list():
+    """API для получения списка статей в JSON формате"""
+    articles = Article.query.filter_by(is_published=True).all()
+    return jsonify([{
+        'id': article.id,
+        'title': article.title,
+        'slug': article.slug,
+        'excerpt': article.excerpt,
+        'author': article.author.username,
+        'created_at': article.created_at.isoformat(),
+        'views': article.views
+    } for article in articles])
+
+@blog_bp.route('/search/')
+def search():
+    """Поиск статей"""
+    query = request.args.get('q', '')
+    page = request.args.get('page', 1, type=int)
+
+    if query:
+        articles = Article.query.filter(
+            Article.is_published == True,
+            or_(
+                Article.title.ilike(f'%{query}%'),
+                Article.content.ilike(f'%{query}%')
+            )
+        ).order_by(Article.created_at.desc()).paginate(
+            page=page, per_page=10, error_out=False
+        )
+    else:
+        articles = Article.query.filter_by(is_published=True).order_by(
+            Article.created_at.desc()
+        ).paginate(page=page, per_page=10, error_out=False)
+
+    return render_template('blog/search_results.html',
+                         articles=articles,
+                         query=query)</code></pre>
+        </div>
+
+        <div class="code-example">
+            <h4>4. Регистрация Blueprint (__init__.py)</h4>
+            <pre><code class="language-python">from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
+from config import Config
+
+db = SQLAlchemy()
+login_manager = LoginManager()
+login_manager.login_view = 'auth.login'
+login_manager.login_message = 'Пожалуйста, войдите для доступа к этой странице.'
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+
+    db.init_app(app)
+    login_manager.init_app(app)
+
+    from app.auth import bp as auth_bp
+    app.register_blueprint(auth_bp)
+
+    from app.blog import bp as blog_bp
+    app.register_blueprint(blog_bp)
+
+    from app.main import bp as main_bp
+    app.register_blueprint(main_bp)
+
+    with app.app_context():
+        db.create_all()
+
+    return app</code></pre>
+        </div>
+
+        <div class="code-example">
+            <h4>5. Базовый шаблон (templates/blog/base.html)</h4>
+            <pre><code class="language-django">{% extends "base.html" %}
+
+{% block title %}{% block blog_title %}Блог | Мой сайт{% endblock %}{% endblock %}
+
+{% block meta %}
+    {{ super() }}
+    &lt;meta name="description" content="Блог о программировании, веб-разработке и Flask">
+{% endblock %}
+
+{% block navigation %}
+    &lt;nav class="navbar navbar-expand-lg navbar-light bg-light">
+        &lt;div class="container">
+            &lt;a class="navbar-brand" href="{{ url_for('blog.article_list') }}">Блог&lt;/a>
+            &lt;div class="collapse navbar-collapse">
+                &lt;ul class="navbar-nav me-auto">
+                    &lt;li class="nav-item">
+                        &lt;a class="nav-link" href="{{ url_for('blog.article_list') }}">
+                            Все статьи
+                        &lt;/a>
+                    &lt;/li>
+                    {% for category in categories %}
+                    &lt;li class="nav-item">
+                        &lt;a class="nav-link" href="{{ url_for('blog.article_list', category=category.slug) }}">
+                            {{ category.name }}
+                        &lt;/a>
+                    &lt;/li>
+                    {% endfor %}
+                &lt;/ul>
+                {% if current_user.is_authenticated %}
+                    &lt;a href="{{ url_for('blog.article_create') }}" class="btn btn-primary">
+                        Новая статья
+                    &lt;/a>
+                {% endif %}
+            &lt;/div>
+        &lt;/div>
+    &lt;/nav>
+{% endblock %}
+
+{% block content_wrapper %}
+    &lt;div class="container mt-4">
+        &lt;div class="row">
+            &lt;div class="col-md-8">
+                {% block content %}{% endblock %}
+            &lt;/div>
+            &lt;div class="col-md-4">
+                {% include "blog/includes/sidebar.html" %}
+            &lt;/div>
+        &lt;/div>
+    &lt;/div>
+{% endblock %}</code></pre>
+        </div>
+
+        <div class="code-example">
+            <h4>6. Шаблон списка статей (templates/blog/article_list.html)</h4>
+            <pre><code class="language-django">{% extends "blog/base.html" %}
+
+{% block blog_title %}
+    {% if category %}
+        {{ category.name }} | Блог
+    {% elif tag %}
+        Тег: {{ tag.name }} | Блог
+    {% else %}
+        Все статьи | Блог
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    &lt;h1 class="mb-4">
+        {% if category %}
+            {{ category.name }}
+        {% elif tag %}
+            Тег: {{ tag.name }}
+        {% else %}
+            Последние статьи
+        {% endif %}
+    &lt;/h1>
+
+    {% if category and category.description %}
+        &lt;p class="lead">{{ category.description }}&lt;/p>
+    {% endif %}
+
+    {% for article in articles.items %}
+        {% include "blog/includes/article_card.html" %}
+    {% else %}
+        &lt;div class="alert alert-info">
+            Статьи не найдены.
+        &lt;/div>
+    {% endfor %}
+
+    {% include "blog/includes/pagination.html" %}
+{% endblock %}</code></pre>
+        </div>
+
+        <div class="code-example">
+            <h4>7. Шаблон пагинации (templates/blog/includes/pagination.html)</h4>
+            <pre><code class="language-django">&lt;nav aria-label="Навигация по страницам">
+    &lt;ul class="pagination justify-content-center">
+        {% if articles.has_prev %}
+            &lt;li class="page-item">
+                &lt;a class="page-link" href="{{ url_for('blog.article_list', page=articles.prev_num, category=category.slug if category else None, tag=tag.slug if tag else None) }}">
+                    Назад
+                &lt;/a>
+            &lt;/li>
+        {% else %}
+            &lt;li class="page-item disabled">
+                &lt;span class="page-link">Назад&lt;/span>
+            &lt;/li>
+        {% endif %}
+
+        {% for page_num in articles.iter_pages(left_edge=2, left_current=2, right_current=3, right_edge=2) %}
+            {% if page_num %}
+                {% if page_num == articles.page %}
+                    &lt;li class="page-item active">
+                        &lt;span class="page-link">{{ page_num }}&lt;/span>
+                    &lt;/li>
+                {% else %}
+                    &lt;li class="page-item">
+                        &lt;a class="page-link" href="{{ url_for('blog.article_list', page=page_num, category=category.slug if category else None, tag=tag.slug if tag else None) }}">
+                            {{ page_num }}
+                        &lt;/a>
+                    &lt;/li>
+                {% endif %}
+            {% else %}
+                &lt;li class="page-item disabled">
+                    &lt;span class="page-link">…&lt;/span>
+                &lt;/li>
+            {% endif %}
+        {% endfor %}
+
+        {% if articles.has_next %}
+            &lt;li class="page-item">
+                &lt;a class="page-link" href="{{ url_for('blog.article_list', page=articles.next_num, category=category.slug if category else None, tag=tag.slug if tag else None) }}">
+                    Вперед
+                &lt;/a>
+            &lt;/li>
+        {% else %}
+            &lt;li class="page-item disabled">
+                &lt;span class="page-link">Вперед&lt;/span>
+            &lt;/li>
+        {% endif %}
+    &lt;/ul>
+&lt;/nav></code></pre>
+        </div>
+
+        <div class="info-box success">
+            <strong>✅ Ключевые особенности Flask реализации:</strong>
+            <ul>
+                <li>Использование Flask-SQLAlchemy для работы с базой данных</li>
+                <li>Blueprint для организации маршрутизации</li>
+                <li>Flask-Login для аутентификации пользователей</li>
+                <li>Flask-WTF для работы с формами и валидацией</li>
+                <li>Jinja2 шаблоны с наследованием и включениями</li>
+                <li>Пагинация через метод <code>paginate()</code> SQLAlchemy</li>
+                <li>Декораторы для контроля доступа (<code>@login_required</code>)</li>
+            </ul>
+        </div>
+    </div>
+</section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic3-3-theory.html" class="nav-button prev">← К материалам раздела 3</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic4-1-theory.html" class="nav-button next">К материалам раздела 4 →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Упражнения для самостоятельной работы.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>
+[file content end]

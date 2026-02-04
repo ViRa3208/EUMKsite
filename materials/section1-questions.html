@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы и задания - Введение и архитектура Flask | Веб-фреймворк Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#questions" class="nav-link">Вопросы</a>
+                    <a href="#exercises" class="nav-link">Упражнения</a>
+                    <a href="#example" class="nav-link">Пример решения</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Вопросы и задания: Введение и архитектура Flask</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Вопросы и задания</h1>
+            <p class="theory-subtitle">Тема: Введение и архитектура Flask</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Секция с вопросами -->
+            <section id="questions" class="content-section">
+                <h2 class="section-heading">📝 Контрольные вопросы</h2>
+
+                <div class="questions-container">
+                    <!-- Вопрос 1 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">1</span>
+                            <h3 class="question-text">В чём преимущества использования Flask по сравнению с Django и другими Python-фреймворками?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">2</span>
+                            <h3 class="question-text">Объясните микросервисную архитектуру Flask. Как она отличается от полного фреймворка?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">3</span>
+                            <h3 class="question-text">Какие основные компоненты входят в Flask и как они взаимодействуют между собой?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">4</span>
+                            <h3 class="question-text">Что такое декораторы в Flask и как они используются для маршрутизации?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">5</span>
+                            <h3 class="question-text">Как настроить новое приложение Flask и какие файлы минимально необходимы?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 6 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">6</span>
+                            <h3 class="question-text">Объясните роль объектов request и response в архитектуре Flask.</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 7 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">7</span>
+                            <h3 class="question-text">Как Flask обрабатывает статические файлы и шаблоны?</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция с упражнениями -->
+            <section id="exercises" class="content-section">
+                <h2 class="section-heading">💻 Упражнения для самостоятельной работы</h2>
+
+                <div class="exercises-container">
+                    <!-- Упражнение 1 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 1</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Установить Flask и создать базовое приложение с одним маршрутом</p>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 2 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 2</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Создать приложение с несколькими маршрутами, используя декораторы @app.route()</p>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 3 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 3</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Написать view-функцию, которая возвращает HTML-ответ с приветственным сообщением</p>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 4 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 4</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Настроить отображение статических файлов (CSS, изображений) в Flask-приложении</p>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 5 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 5</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Создать шаблон с использованием Jinja2 для отображения динамического контента</p>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 6 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 6</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Реализовать обработку GET и POST запросов в одном маршруте</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 Задание:</strong> Выполните не менее четырёх из предложенных упражнений и представьте решение.
+                </div>
+            </section>
+
+            <!-- Пример решения -->
+            <section id="example" class="content-section">
+                <h2 class="section-heading">🎯 Пример решения упражнения 3</h2>
+
+                <div class="solution-container">
+                    <div class="solution-description">
+                        <p>Ниже представлено решение упражнения 3: создание Flask-приложения с HTML-ответом</p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Основной файл приложения Flask: app.py</h4>
+                        <pre><code class="language-python">from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    """Главная страница приложения"""
+    return render_template('index.html',
+                          title='Добро пожаловать',
+                          message='Привет, мир! Это Flask приложение.')
+
+@app.route('/about')
+def about():
+    """Страница "О нас" """
+    return "Это учебное приложение на Flask"
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Шаблон templates/index.html</h4>
+                        <pre><code class="language-html"><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ message }}</h1>
+        <p>Это ваше первое Flask приложение!</p>
+        <a href="{{ url_for('about') }}">О приложении</a>
+    </div>
+</body>
+</html></code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Структура проекта Flask</h4>
+                        <pre><code class="language-bash">my_flask_app/
+├── app.py              # Основной файл приложения
+├── requirements.txt    # Зависимости
+├── templates/          # Шаблоны Jinja2
+│   └── index.html     # HTML шаблон
+└── static/            # Статические файлы
+    ├── style.css      # CSS стили
+    └── images/        # Изображения</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>Запуск приложения:</strong>
+                        <p>Для запуска выполните команду: <code>python app.py</code></p>
+                        <p>Приложение будет доступно по адресу: <code>http://localhost:5000</code></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic1-2-theory.html" class="nav-button prev">← К материалам по Flask</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic2-1-theory.html" class="nav-button next">К материалам по маршрутизации →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-фреймворк Flask для разработки приложений". Упражнения для самостоятельной работы.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+</body>
+</html>

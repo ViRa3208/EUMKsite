@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Миграции | Flask и SQLAlchemy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#what-are" class="nav-link">Что такое миграции</a>
+                    <a href="#alembic-setup" class="nav-link">Настройка Alembic</a>
+                    <a href="#commands" class="nav-link">Команды</a>
+                    <a href="#workflow" class="nav-link">Рабочий процесс</a>
+                    <a href="#manual" class="nav-link">Ручные миграции</a>
+                    <a href="#rollback" class="nav-link">Откат</a>
+                    <a href="#best-practices" class="nav-link">Практики</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic2-1-theory.html">Раздел 2: Модели Flask-SQLAlchemy</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Миграции с Alembic</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Миграции в Flask с Alembic</h1>
+            <p class="theory-subtitle">Управление изменениями структуры базы данных в Flask проектах с помощью Alembic</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section class="content-section">
+                <h2 class="section-heading">📚 Введение в миграции</h2>
+                <div class="content-box">
+                    <p><strong>Миграции</strong> в Flask-проектах — это система управления версиями базы данных с использованием инструмента <strong>Alembic</strong>. Alembic позволяет отслеживать изменения моделей SQLAlchemy и применять их к базе данных, сохраняя данные при обновлении структуры.</p>
+                    
+                    <div class="info-box">
+                        <strong>📌 Основная идея:</strong> Alembic превращает изменения в SQLAlchemy-моделях в SQL-команды для базы данных, обеспечивая безопасное и контролируемое обновление схемы БД.
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>✅ Версионность</h3>
+                            <p>Каждое изменение сохраняется как отдельная версия</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Отслеживание</h3>
+                            <p>История всех изменений базы данных</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Безопасность</h3>
+                            <p>Минимальный риск потери данных</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>✅ Совместная работа</h3>
+                            <p>Легкое применение изменений в команде</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Что такое миграции -->
+            <section id="what-are" class="content-section">
+                <h2 class="section-heading">🔍 Что такое Alembic?</h2>
+                
+                <div class="definition-box">
+                    <h3>Alembic - инструмент миграций для SQLAlchemy</h3>
+                    <p><strong>Alembic</strong> — это библиотека миграций баз данных, созданная специально для SQLAlchemy. Она является частью экосистемы SQLAlchemy и обеспечивает:</p>
+                    
+                    <ul>
+                        <li>Автоматическую генерацию миграций на основе моделей</li>
+                        <li>Поддержку различных баз данных (PostgreSQL, MySQL, SQLite, Oracle)</li>
+                        <li>Возможность написания кастомных миграций на Python/SQL</li>
+                        <li>Механизм отката изменений</li>
+                        <li>Интеграцию с Flask через Flask-Migrate</li>
+                    </ul>
+                    
+                    <div class="code-example">
+                        <h4>Структура файла миграции Alembic</h4>
+                        <pre><code class="language-python"># Пример файла миграции: versions/abc123_add_user_table.py
+"""Add user table
+
+Revision ID: abc123
+Revises: 
+Create Date: 2024-01-01 10:00:00.000000
+"""
+from alembic import op
+import sqlalchemy as sa
+
+# revision identifiers, used by Alembic
+revision = 'abc123'
+down_revision = None
+branch_labels = None
+depends_on = None
+
+def upgrade():
+    """Apply migration"""
+    op.create_table('users',
+        sa.Column('id', sa.Integer(), nullable=False),
+        sa.Column('username', sa.String(length=80), nullable=False),
+        sa.Column('email', sa.String(length=120), nullable=False),
+        sa.Column('created_at', sa.DateTime(), nullable=True),
+        sa.PrimaryKeyConstraint('id'),
+        sa.UniqueConstraint('email'),
+        sa.UniqueConstraint('username')
+    )
+
+def downgrade():
+    """Rollback migration"""
+    op.drop_table('users')</code></pre>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>💡 Важно:</strong> Файлы миграций находятся в папке <code>migrations/versions/</code>. Никогда не удаляйте и не изменяйте созданные миграции вручную, если они уже были применены!
+                    </div>
+                </div>
+                
+                <div class="comparison-box">
+                    <h3>Flask-Migrate vs Чистый Alembic</h3>
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Flask-Migrate</th>
+                                    <th>Чистый Alembic</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Интеграция с Flask приложениями</td>
+                                    <td>Общий инструмент для любых SQLAlchemy проектов</td>
+                                </tr>
+                                <tr>
+                                    <td>Использует <code>flask db</code> команды</td>
+                                    <td>Использует <code>alembic</code> команды</td>
+                                </tr>
+                                <tr>
+                                    <td>Автоматическая настройка контекста Flask</td>
+                                    <td>Требует ручной настройки</td>
+                                </tr>
+                                <tr>
+                                    <td>Рекомендуется для Flask проектов</td>
+                                    <td>Подходит для не-Flask проектов с SQLAlchemy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Настройка Alembic -->
+            <section id="alembic-setup" class="content-section">
+                <h2 class="section-heading">⚙️ Настройка Flask-Migrate</h2>
+                
+                <div class="content-box">
+                    <h3>Установка и конфигурация</h3>
+                    
+                    <div class="step">
+                        <h4>1. Установка пакетов</h4>
+                        <pre><code class="language-bash">pip install Flask-Migrate</code></pre>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>2. Настройка в приложении Flask</h4>
+                        <pre><code class="language-python"># app.py или __init__.py
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)  # Инициализация Flask-Migrate
+
+# Определение моделей
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)</code></pre>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>3. Инициализация репозитория миграций</h4>
+                        <pre><code class="language-bash"># Создание структуры папок для миграций
+flask db init</code></pre>
+                        <p>Создаст структуру:</p>
+                        <pre><code>migrations/
+├── versions/          # Файлы миграций
+├── alembic.ini        # Конфигурация Alembic
+├── env.py             # Скрипт окружения
+└── script.py.mako     # Шаблон для генерации миграций</code></pre>
+                    </div>
+                    
+                    <div class="step">
+                        <h4>4. Настройка env.py для автообнаружения моделей</h4>
+                        <pre><code class="language-python"># migrations/env.py
+from __future__ import with_statement
+import sys
+from os.path import abspath, dirname
+
+# Добавляем путь к проекту
+sys.path.insert(0, dirname(dirname(abspath(__file__))))
+
+from app import app, db
+from flask import current_app
+
+# Используем контекст приложения Flask
+with app.app_context():
+    target_metadata = db.metadata</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Основные команды миграций -->
+            <section id="commands" class="content-section">
+                <h2 class="section-heading">⚡ Основные команды миграций</h2>
+                
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <h3>1. <code>flask db init</code></h3>
+                        <p>Инициализация репозитория миграций</p>
+                        <pre><code class="language-bash"># Создать структуру папок для миграций
+flask db init
+
+# Инициализация с указанием пути
+flask db init --directory custom_migrations</code></pre>
+                    </div>
+                    
+                    <div class="command-card">
+                        <h3>2. <code>flask db migrate</code></h3>
+                        <p>Создание миграции на основе изменений моделей</p>
+                        <pre><code class="language-bash"># Создать миграцию для всех изменений
+flask db migrate -m "Add user table"
+
+# Создать миграцию с конкретным сообщением
+flask db migrate -m "Add email field to users"
+
+# Создать пустую миграцию для ручного редактирования
+flask db migrate --empty -m "Custom data migration"</code></pre>
+                    </div>
+                    
+                    <div class="command-card">
+                        <h3>3. <code>flask db upgrade</code></h3>
+                        <p>Применение миграций к базе данных</p>
+                        <pre><code class="language-bash"># Применить все миграции
+flask db upgrade
+
+# Применить до конкретной ревизии
+flask db upgrade abc123
+
+# Применить следующую миграцию
+flask db upgrade +1
+
+# Отметить миграцию как применённую без выполнения
+flask db upgrade --sql</code></pre>
+                    </div>
+                    
+                    <div class="command-card">
+                        <h3>4. <code>flask db downgrade</code></h3>
+                        <p>Откат миграций</p>
+                        <pre><code class="language-bash"># Откатить последнюю миграцию
+flask db downgrade
+
+# Откатить до конкретной ревизии
+flask db downgrade abc122
+
+# Откатить несколько миграций
+flask db downgrade -2
+
+# Показать SQL для отката без выполнения
+flask db downgrade --sql</code></pre>
+                    </div>
+                    
+                    <div class="command-card">
+                        <h3>5. <code>flask db current</code> и <code>flask db history</code></h3>
+                        <p>Просмотр статуса миграций</p>
+                        <pre><code class="language-bash"># Показать текущую применённую миграцию
+flask db current
+
+# Показать историю миграций
+flask db history
+
+# Показать историю в виде дерева
+flask db history --verbose
+
+# Показать только не применённые миграции
+flask db current --verbose</code></pre>
+                    </div>
+                    
+                    <div class="command-card">
+                        <h3>6. <code>flask db stamp</code></h3>
+                        <p>Отметить текущее состояние базы данных</p>
+                        <pre><code class="language-bash"># Отметить текущее состояние как конкретную ревизию
+flask db stamp abc123
+
+# Отметить как головную ревизию
+flask db stamp head
+
+# Сбросить отметку миграций
+flask db stamp base</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Рабочий процесс с миграциями -->
+            <section id="workflow" class="content-section">
+                <h2 class="section-heading">🔄 Рабочий процесс с миграциями</h2>
+                
+                <div class="workflow-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Изменение модели</h3>
+                            <p>Внесите изменения в файл models.py</p>
+                            <pre><code class="language-python"># Было:
+class Article(db.Model):
+    __tablename__ = 'articles'
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100))
+    content = db.Column(db.Text)
+
+# Стало (добавили новые поля):
+class Article(db.Model):
+    __tablename__ = 'articles'
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100))
+    content = db.Column(db.Text)
+    is_published = db.Column(db.Boolean, default=False)  # Новое поле
+    published_date = db.Column(db.Date, nullable=True)   # Новое поле
+    slug = db.Column(db.String(120), unique=True)        # Новое поле</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Создание миграции</h3>
+                            <p>Сгенерируйте файл миграции</p>
+                            <pre><code class="language-bash">flask db migrate -m "Add published fields and slug to articles"</code></pre>
+                            <p>Результат:</p>
+                            <pre><code>INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.autogenerate.compare] Detected added column 'articles.is_published'
+INFO  [alembic.autogenerate.compare] Detected added column 'articles.published_date'
+INFO  [alembic.autogenerate.compare] Detected added column 'articles.slug'
+  Generating /path/to/migrations/versions/abc123_add_published_fields.py ... done</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Проверка сгенерированной миграции</h3>
+                            <p>Просмотрите сгенерированный файл миграции</p>
+                            <pre><code class="language-python"># migrations/versions/abc123_add_published_fields.py
+def upgrade():
+    # ### commands auto generated by Alembic - please adjust! ###
+    op.add_column('articles', sa.Column('is_published', 
+                 sa.Boolean(), nullable=True))
+    op.add_column('articles', sa.Column('published_date', 
+                 sa.Date(), nullable=True))
+    op.add_column('articles', sa.Column('slug', 
+                 sa.String(length=120), nullable=True))
+    op.create_unique_constraint(None, 'articles', ['slug'])
+    # ### end Alembic commands ###
+
+def downgrade():
+    # ### commands auto generated by Alembic - please adjust! ###
+    op.drop_constraint(None, 'articles', type_='unique')
+    op.drop_column('articles', 'slug')
+    op.drop_column('articles', 'published_date')
+    op.drop_column('articles', 'is_published')
+    # ### end Alembic commands ###</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Ручная корректировка миграции</h3>
+                            <p>При необходимости отредактируйте миграцию</p>
+                            <pre><code class="language-python"># Исправляем nullable и добавляем default
+def upgrade():
+    op.add_column('articles', sa.Column('is_published', 
+                 sa.Boolean(), nullable=False, server_default='0'))
+    op.add_column('articles', sa.Column('published_date', 
+                 sa.Date(), nullable=True))
+    op.add_column('articles', sa.Column('slug', 
+                 sa.String(length=120), nullable=False, server_default=''))
+    op.create_unique_constraint('uq_articles_slug', 'articles', ['slug'])
+    
+    # После добавления столбцов обновляем default
+    op.execute("UPDATE articles SET slug = id WHERE slug = ''")
+
+def downgrade():
+    op.drop_constraint('uq_articles_slug', 'articles', type_='unique')
+    op.drop_column('articles', 'slug')
+    op.drop_column('articles', 'published_date')
+    op.drop_column('articles', 'is_published')</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Применение миграции</h3>
+                            <p>Примените миграцию к базе данных</p>
+                            <pre><code class="language-bash">flask db upgrade</code></pre>
+                            <p>Результат:</p>
+                            <pre><code>INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade -> abc123, Add published fields and slug to articles</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Проверка статуса</h3>
+                            <p>Убедитесь, что миграция применена</p>
+                            <pre><code class="language-bash">flask db current</code></pre>
+                            <p>Результат:</p>
+                            <pre><code>abc123 (head)</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <strong>⚠️ Предупреждение:</strong> Всегда выполняйте миграции на тестовой базе данных перед применением в production! Проверяйте сгенерированные миграции перед применением.
+                </div>
+            </section>
+
+            <!-- Работа с данными в миграциях -->
+            <section id="manual" class="content-section">
+                <h2 class="section-heading">🔧 Продвинутые миграции</h2>
+                
+                <div class="content-box">
+                    <h3>Миграции с операциями над данными</h3>
+                    <p>Для сложных операций с данными создавайте пустые миграции и заполняйте их вручную.</p>
+                    
+                    <div class="code-example">
+                        <h4>Пример: Миграция с обработкой данных</h4>
+                        <pre><code class="language-python"># Создание пустой миграции
+# flask db migrate --empty -m "Populate user full names"
+
+"""populate user full names
+
+Revision ID: def456
+Revises: abc123
+Create Date: 2024-01-02 10:00:00.000000
+"""
+from alembic import op
+import sqlalchemy as sa
+from sqlalchemy.orm import Session
+
+def upgrade():
+    # Получаем соединение с БД
+    bind = op.get_bind()
+    session = Session(bind=bind)
+    
+    # Выполняем запрос для обновления данных
+    session.execute(
+        sa.text("""
+            UPDATE users 
+            SET full_name = first_name || ' ' || last_name 
+            WHERE full_name IS NULL
+        """)
+    )
+    
+    # Для сложных операций можно использовать модели
+    # (требует импорта моделей)
+    from app.models import User
+    for user in session.query(User).filter(User.full_name.is_(None)):
+        user.full_name = f"{user.first_name} {user.last_name}"
+    
+    session.commit()
+
+def downgrade():
+    # Откат - очищаем поле full_name
+    bind = op.get_bind()
+    session = Session(bind=bind)
+    
+    session.execute(
+        sa.text("UPDATE users SET full_name = NULL")
+    )
+    session.commit()</code></pre>
+                    </div>
+                    
+                    <div class="code-example">
+                        <h4>Пример: Миграция с сырым SQL</h4>
+                        <pre><code class="language-python">"""add index to articles
+
+Revision ID: ghi789
+Revises: def456
+Create Date: 2024-01-03 10:00:00.000000
+"""
+from alembic import op
+
+def upgrade():
+    # Сырой SQL для PostgreSQL
+    op.execute("""
+        CREATE INDEX idx_articles_published 
+        ON articles(published_date) 
+        WHERE is_published = true
+    """)
+    
+    # Или используем операции Alembic
+    op.create_index('idx_articles_title', 'articles', ['title'])
+
+def downgrade():
+    op.execute("DROP INDEX idx_articles_published")
+    op.drop_index('idx_articles_title', 'articles')</code></pre>
+                    </div>
+                    
+                    <div class="code-example">
+                        <h4>Пример: Сложная миграция с несколькими операциями</h4>
+                        <pre><code class="language-python">"""split name into first and last name
+
+Revision ID: jkl012
+Revises: ghi789
+Create Date: 2024-01-04 10:00:00.000000
+"""
+from alembic import op
+import sqlalchemy as sa
+from sqlalchemy.orm import Session
+
+def upgrade():
+    # 1. Добавляем новые столбцы
+    op.add_column('users', sa.Column('first_name', sa.String(50), nullable=True))
+    op.add_column('users', sa.Column('last_name', sa.String(50), nullable=True))
+    
+    # 2. Переносим данные из старого поля
+    bind = op.get_bind()
+    session = Session(bind=bind)
+    
+    # Для каждой записи разделяем full_name
+    session.execute(
+        sa.text("""
+            UPDATE users 
+            SET first_name = split_part(full_name, ' ', 1),
+                last_name = split_part(full_name, ' ', 2)
+        """)
+    )
+    
+    # 3. Устанавливаем NOT NULL после заполнения данных
+    op.alter_column('users', 'first_name', nullable=False)
+    op.alter_column('users', 'last_name', nullable=False)
+    
+    # 4. Удаляем старое поле (опционально)
+    # op.drop_column('users', 'full_name')
+
+def downgrade():
+    # Восстанавливаем старое поле
+    op.add_column('users', sa.Column('full_name', sa.String(100), nullable=True))
+    
+    bind = op.get_bind()
+    session = Session(bind=bind)
+    
+    # Объединяем имена обратно
+    session.execute(
+        sa.text("""
+            UPDATE users 
+            SET full_name = first_name || ' ' || last_name
+        """)
+    )
+    
+    # Удаляем временные поля
+    op.drop_column('users', 'first_name')
+    op.drop_column('users', 'last_name')</code></pre>
+                    </div>
+                    
+                    <div class="info-box warning">
+                        <strong>⚠️ Важно:</strong> Всегда реализуйте функцию <code>downgrade()</code> для возможности отката. Тестируйте миграции на тестовых данных перед применением в production.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Откат миграций -->
+            <section id="rollback" class="content-section">
+                <h2 class="section-heading">↩️ Откат миграций</h2>
+                
+                <div class="rollback-examples">
+                    <div class="example-box">
+                        <h3>Базовые операции отката</h3>
+                        <pre><code class="language-bash"># Откатить последнюю миграцию
+flask db downgrade
+
+# Откатить на 2 миграции назад
+flask db downgrade -2
+
+# Откатить до конкретной ревизии
+flask db downgrade abc122
+
+# Откатить все миграции (осторожно!)
+flask db downgrade base
+
+# Показать SQL для отката без выполнения
+flask db downgrade --sql</code></pre>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>Пример рабочего процесса отката</h3>
+                        <pre><code class="language-bash"># Проверить текущий статус
+flask db history --verbose
+
+# Вывод:
+# abc123 -> def456 (head), Add email field
+# def456 -> ghi789, Add phone field
+# ghi789 -> jkl012, Add address field
+
+# Проверить текущую ревизию
+flask db current
+# jkl012 (head)
+
+# Откатить последнюю миграцию
+flask db downgrade
+
+# Проверить результат
+flask db current
+# ghi789 (head)
+
+# Откатить ещё на одну миграцию
+flask db downgrade
+# def456 (head)
+
+# Вернуться к конкретной ревизии
+flask db downgrade abc123</code></pre>
+                    </div>
+                    
+                    <div class="warning-box">
+                        <h3>⚠️ Осторожно с откатом!</h3>
+                        <ul>
+                            <li>Откат может привести к потере данных (особенно при удалении столбцов/таблиц)</li>
+                            <li>Некоторые операции необратимы (например, удаление данных без backup)</li>
+                            <li>Всегда делайте резервную копию базы данных перед откатом</li>
+                            <li>Тестируйте откат на тестовой базе данных</li>
+                            <li>Убедитесь, что функция <code>downgrade()</code> корректно реализована</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лучшие практики -->
+            <section id="best-practices" class="content-section">
+                <h2 class="section-heading">🏆 Лучшие практики работы с миграциями</h2>
+                
+                <div class="practices-grid">
+                    <div class="practice-card">
+                        <h3>✅ Проверяйте сгенерированные миграции</h3>
+                        <p>Alembic не всегда генерирует идеальные миграции. Всегда проверяйте и при необходимости корректируйте их перед применением.</p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h3>✅ Используйте транзакции</h3>
+                        <p>Для баз данных, поддерживающих транзакции DDL (PostgreSQL), оборачивайте миграции в транзакции для безопасного отката.</p>
+                        <pre><code class="language-python">def upgrade():
+    op.execute("BEGIN")
+    # операции миграции
+    op.execute("COMMIT")</code></pre>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h3>✅ Храните миграции в git</h3>
+                        <p>Все файлы миграций должны быть в системе контроля версий. Не коммитьте папку <code>migrations/versions/</code> в .gitignore.</p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h3>✅ Создавайте резервные копии</h3>
+                        <p>Перед применением миграций в production всегда создавайте резервную копию базы данных.</p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h3>✅ Разделяйте миграции схемы и данных</h3>
+                        <p>Создавайте отдельные миграции для изменений схемы и для операций с данными. Это упрощает отладку и откат.</p>
+                    </div>
+                    
+                    <div class="practice-card">
+                        <h3>✅ Используйте --empty для сложных миграций</h3>
+                        <p>Для сложных операций создавайте пустые миграции и заполняйте их вручную:</p>
+                        <pre><code class="language-bash">flask db migrate --empty -m "Custom data migration"</code></pre>
+                    </div>
+                </div>
+                
+                <div class="common-issues">
+                    <h3>🔧 Решение частых проблем</h3>
+                    
+                    <div class="issue">
+                        <h4>Проблема: Alembic не видит изменения моделей</h4>
+                        <p><strong>Решение:</strong> Убедитесь, что модели импортированы в <code>env.py</code> и метаданные настроены правильно.</p>
+                        <pre><code class="language-python"># В env.py
+from app import models  # Явный импорт моделей
+target_metadata = models.Base.metadata</code></pre>
+                    </div>
+                    
+                    <div class="issue">
+                        <h4>Проблема: Конфликт миграций при слиянии веток</h4>
+                        <p><strong>Решение:</strong> Создайте merge-миграцию вручную или перегенерируйте миграции с нуля:</p>
+                        <pre><code class="language-bash"># Удалить все миграции и переинициализировать
+rm -rf migrations/
+flask db init
+flask db migrate -m "Initial migration after merge"</code></pre>
+                    </div>
+                    
+                    <div class="issue">
+                        <h4>Проблема: Ошибка при откате из-за отсутствующего downgrade</h4>
+                        <p><strong>Решение:</strong> Создайте миграцию для фиксации текущего состояния или восстановите функцию downgrade:</p>
+                        <pre><code class="language-bash"># Отметить текущее состояние
+flask db stamp head
+
+# Создать новую миграцию с правильным downgrade
+flask db migrate -m "Fix missing downgrade"</code></pre>
+                    </div>
+                    
+                    <div class="issue">
+                        <h4>Проблема: Разные версии миграций в разных окружениях</h4>
+                        <p><strong>Решение:</strong> Используйте <code>flask db upgrade</code> во всех окружениях и следите за синхронизацией.</p>
+                    </div>
+                </div>
+                
+                <div class="production-tips">
+                    <h3>🚀 Миграции в production</h3>
+                    <ul>
+                        <li><strong>Планируйте downtime:</strong> Крупные миграции могут требовать блокировки таблиц</li>
+                        <li><strong>Используйте --sql:</strong> Для проверки SQL перед выполнением: <code>flask db upgrade --sql</code></li>
+                        <li><strong>Тестируйте на staging:</strong> Всегда тестируйте миграции на staging среде</li>
+                        <li><strong>Мониторинг:</strong> Следите за выполнением миграций в реальном времени</li>
+                        <li><strong>План отката:</strong> Всегда имейте план отката и проверяйте его на staging</li>
+                        <li><strong>Поэтапное развертывание:</strong> Для крупных проектов применяйте миграции поэтапно</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Шпаргалка -->
+            <section class="content-section">
+                <h2 class="section-heading">📋 Шпаргалка по миграциям</h2>
+                
+                <div class="cheatsheet">
+                    <div class="cheatsheet-column">
+                        <h3>Основные команды Flask-Migrate</h3>
+                        <pre><code class="language-bash"># Инициализация
+flask db init
+
+# Создание миграции
+flask db migrate -m "Description"
+
+# Применение миграций
+flask db upgrade
+flask db upgrade +1
+flask db upgrade abc123
+
+# Откат миграций
+flask db downgrade
+flask db downgrade -1
+flask db downgrade abc122
+
+# Просмотр статуса
+flask db current
+flask db history
+flask db show</code></pre>
+                    </div>
+                    
+                    <div class="cheatsheet-column">
+                        <h3>Полезные флаги и команды</h3>
+                        <pre><code class="language-bash"># Пустая миграция для ручного редактирования
+flask db migrate --empty -m "Custom migration"
+
+# Показать SQL без выполнения
+flask db upgrade --sql
+flask db downgrade --sql
+
+# Отметить текущее состояние
+flask db stamp head
+flask db stamp abc123
+flask db stamp base
+
+# Очистить и переинициализировать
+rm -rf migrations/
+flask db init
+
+# Проверить наличие изменений
+flask db check</code></pre>
+                    </div>
+                </div>
+                
+                <div class="cheatsheet">
+                    <div class="cheatsheet-column">
+                        <h3>Структура папки миграций</h3>
+                        <pre><code>migrations/
+├── versions/           # Файлы миграций (версионированы)
+│   ├── abc123_initial.py
+│   ├── def456_add_user.py
+│   └── ghi789_update_profile.py
+├── alembic.ini         # Конфигурация Alembic
+├── env.py             # Скрипт окружения Python
+└── script.py.mako     # Шаблон для генерации миграций</code></pre>
+                    </div>
+                    
+                    <div class="cheatsheet-column">
+                        <h3>Важные файлы конфигурации</h3>
+                        <pre><code class="language-ini"># alembic.ini
+[alembic]
+script_location = migrations
+sqlalchemy.url = driver://user:pass@localhost/dbname
+
+# env.py (фрагмент)
+from app import create_app, db
+app = create_app()
+with app.app_context():
+    target_metadata = db.metadata</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic2-3-theory.html" class="nav-button prev">← Связи между моделями</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic2-5-theory.html" class="nav-button next">Работа с данными →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Миграции с Alembic.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>
+[file content end]

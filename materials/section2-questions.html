@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы и задания - Работа с базами данных в Flask | Flask и SQLAlchemy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#questions" class="nav-link">Вопросы</a>
+                    <a href="#exercises" class="nav-link">Упражнения</a>
+                    <a href="#example" class="nav-link">Пример решения</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Вопросы и задания к разделу 2: Базы данных в Flask</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Вопросы и задания</h1>
+            <p class="theory-subtitle">Раздел 2: Работа с базами данных в Flask (SQLAlchemy)</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Секция с вопросами -->
+            <section id="questions" class="content-section">
+                <h2 class="section-heading">📝 Контрольные вопросы</h2>
+
+                <div class="questions-container">
+                    <!-- Вопрос 1 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">1</span>
+                            <h3 class="question-text">Что такое SQLAlchemy и почему он часто используется в Flask-приложениях для работы с базами данных?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">2</span>
+                            <h3 class="question-text">Объясните разницу между SQLAlchemy Core и SQLAlchemy ORM. В каких случаях использовать каждый подход?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">3</span>
+                            <h3 class="question-text">Что такое Flask-SQLAlchemy и как он упрощает интеграцию SQLAlchemy с Flask?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">4</span>
+                            <h3 class="question-text">Объясните основные типы отношений в SQLAlchemy: One-to-Many, Many-to-Many, One-to-One.</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">5</span>
+                            <h3 class="question-text">Что такое миграции базы данных и как Flask-Migrate помогает управлять изменениями схемы БД?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 6 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">6</span>
+                            <h3 class="question-text">Как работает сессия (Session) в SQLAlchemy и почему важно правильно управлять жизненным циклом сессии?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 7 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">7</span>
+                            <h3 class="question-text">Что такое "ленивая загрузка" (lazy loading) в SQLAlchemy и как её оптимизировать?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 8 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">8</span>
+                            <h3 class="question-text">Как обрабатывать транзакции в Flask-приложениях с SQLAlchemy?</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция с упражнениями -->
+            <section id="exercises" class="content-section">
+                <h2 class="section-heading">💻 Упражнения для самостоятельной работы</h2>
+
+                <div class="exercises-container">
+                    <!-- Упражнение 1 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 1</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Настройте Flask-приложение для работы с базой данных SQLite:</p>
+                            <ul>
+                                <li>Установите Flask-SQLAlchemy и Flask-Migrate</li>
+                                <li>Настройте подключение к базе данных в конфигурации приложения</li>
+                                <li>Создайте модели для блога с использованием SQLAlchemy</li>
+                                <li>Инициализируйте миграции и создайте начальную миграцию</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 2 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 2</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Создайте модели для системы блога со всеми типами отношений:</p>
+                            <ul>
+                                <li>Модель <strong>User</strong> (пользователь) с полями: username, email, password_hash</li>
+                                <li>Модель <strong>Post</strong> (статья) с полями: title, content, created_at, user_id</li>
+                                <li>Модель <strong>Tag</strong> (тег) с полями: name</li>
+                                <li>Модель <strong>Comment</strong> (комментарий) с полями: content, created_at, post_id, user_id</li>
+                            </ul>
+                            <p>Настройте связи: User → Post (One-to-Many), Post → Tag (Many-to-Many), Post → Comment (One-to-Many)</p>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 3 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 3</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Напишите запросы к базе данных с использованием SQLAlchemy ORM:</p>
+                            <ul>
+                                <li>Получить все посты конкретного пользователя, отсортированные по дате</li>
+                                <li>Найти посты, содержащие определённое слово в заголовке или содержимом</li>
+                                <li>Получить посты с тегом "Python", созданные за последнюю неделю</li>
+                                <li>Посчитать количество комментариев для каждого поста</li>
+                                <li>Получить топ-5 пользователей по количеству написанных постов</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 4 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 4</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Реализуйте CRUD операции для модели Post:</p>
+                            <ul>
+                                <li>Создание нового поста (CREATE)</li>
+                                <li>Чтение поста по ID (READ)</li>
+                                <li>Обновление существующего поста (UPDATE)</li>
+                                <li>Удаление поста (DELETE)</li>
+                                <li>Добавьте валидацию данных и обработку ошибок</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 5 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 5</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Оптимизируйте производительность запросов:</p>
+                            <ul>
+                                <li>Решите проблему N+1 при загрузке постов с комментариями</li>
+                                <li>Используйте eager loading для связанных данных</li>
+                                <li>Реализуйте пагинацию для списка постов</li>
+                                <li>Добавьте индексы для часто запрашиваемых полей</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 Задание:</strong> Выполните не менее трёх из предложенных упражнений и представьте решение.
+                </div>
+            </section>
+
+            <!-- Пример решения -->
+            <section id="example" class="content-section">
+                <h2 class="section-heading">🎯 Пример решения упражнения 2 и 3</h2>
+
+                <div class="solution-container">
+                    <div class="solution-description">
+                        <p>Ниже представлено решение: модели SQLAlchemy и базовые запросы для блога</p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>1. Настройка Flask-SQLAlchemy (app.py)</h4>
+                        <pre><code class="language-python">from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///blog.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>2. Модели SQLAlchemy (models.py)</h4>
+                        <pre><code class="language-python">from datetime import datetime
+from app import db
+
+# Таблица связи для отношения Many-to-Many
+post_tags = db.Table('post_tags',
+    db.Column('post_id', db.Integer, db.ForeignKey('post.id')),
+    db.Column('tag_id', db.Integer, db.ForeignKey('tag.id'))
+)
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(128))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # Связи
+    posts = db.relationship('Post', backref='author', lazy=True)
+    comments = db.relationship('Comment', backref='user', lazy=True)
+
+class Post(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    is_published = db.Column(db.Boolean, default=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+
+    # Связи
+    comments = db.relationship('Comment', backref='post', lazy=True, cascade='all, delete-orphan')
+    tags = db.relationship('Tag', secondary=post_tags, backref=db.backref('posts', lazy='dynamic'))
+
+class Tag(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50), unique=True, nullable=False)
+
+class Comment(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    content = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    post_id = db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>3. Базовые запросы SQLAlchemy</h4>
+                        <pre><code class="language-python">from datetime import datetime, timedelta
+from sqlalchemy import func, or_
+
+# Все посты пользователя, отсортированные по дате
+def get_user_posts(user_id):
+    return Post.query.filter_by(user_id=user_id)\
+                     .order_by(Post.created_at.desc())\
+                     .all()
+
+# Поиск постов по ключевому слову
+def search_posts(keyword):
+    return Post.query.filter(
+        or_(
+            Post.title.ilike(f'%{keyword}%'),
+            Post.content.ilike(f'%{keyword}%')
+        )
+    ).filter_by(is_published=True).all()
+
+# Посты с тегом "Python" за последнюю неделю
+def recent_python_posts():
+    week_ago = datetime.utcnow() - timedelta(days=7)
+    return Post.query.join(Post.tags)\
+                     .filter(Tag.name == 'Python')\
+                     .filter(Post.created_at >= week_ago)\
+                     .order_by(Post.created_at.desc())\
+                     .all()
+
+# Количество комментариев для каждого поста
+from sqlalchemy.orm import joinedload
+
+def get_posts_with_comment_count():
+    return db.session.query(
+        Post,
+        func.count(Comment.id).label('comment_count')
+    ).outerjoin(Comment)\
+     .group_by(Post.id)\
+     .order_by(func.count(Comment.id).desc())\
+     .all()
+
+# Топ-5 пользователей по количеству постов
+def top_authors():
+    return db.session.query(
+        User,
+        func.count(Post.id).label('post_count')
+    ).join(Post)\
+     .group_by(User.id)\
+     .order_by(func.count(Post.id).desc())\
+     .limit(5)\
+     .all()</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>4. CRUD операции для постов</h4>
+                        <pre><code class="language-python"># CREATE - Создание нового поста
+def create_post(title, content, user_id, tag_ids=None):
+    post = Post(
+        title=title,
+        content=content,
+        user_id=user_id
+    )
+    if tag_ids:
+        tags = Tag.query.filter(Tag.id.in_(tag_ids)).all()
+        post.tags.extend(tags)
+
+    db.session.add(post)
+    db.session.commit()
+    return post
+
+# READ - Получение поста по ID
+def get_post(post_id):
+    return Post.query.options(
+        joinedload(Post.author),
+        joinedload(Post.comments).joinedload(Comment.user),
+        joinedload(Post.tags)
+    ).get_or_404(post_id)
+
+# UPDATE - Обновление поста
+def update_post(post_id, **kwargs):
+    post = Post.query.get_or_404(post_id)
+    for key, value in kwargs.items():
+        if hasattr(post, key):
+            setattr(post, key, value)
+    post.updated_at = datetime.utcnow()
+    db.session.commit()
+    return post
+
+# DELETE - Удаление поста
+def delete_post(post_id):
+    post = Post.query.get_or_404(post_id)
+    db.session.delete(post)
+    db.session.commit()</code></pre>
+                    </div>
+
+                    <div class="info-box success">
+                        <strong>✅ Совет:</strong> Всегда используйте <code>db.session.rollback()</code> для отката изменений при ошибках и закрывайте сессии после завершения работы с базой данных.
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic2-5-theory.html" class="nav-button prev">← К материалам раздела 2</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic3-1-theory.html" class="nav-button next">К материалам раздела 3 →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-фреймворк Flask для разработки приложений". Упражнения для самостоятельной работы.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>

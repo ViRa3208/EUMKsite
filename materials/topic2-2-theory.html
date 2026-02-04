@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поля моделей и их типы | Flask-SQLAlchemy</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#field-types" class="nav-link">Типы полей</a>
+                    <a href="#common-fields" class="nav-link">Основные поля</a>
+                    <a href="#relations" class="nav-link">Связи</a>
+                    <a href="#options" class="nav-link">Параметры</a>
+                    <a href="#examples" class="nav-link">Примеры</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic2-1-theory.html">Раздел 2: Модели Flask-SQLAlchemy</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Поля моделей и их типы</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Поля моделей и их типы</h1>
+            <p class="theory-subtitle">Изучаем различные типы полей моделей SQLAlchemy и их параметры</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section class="content-section">
+                <h2 class="section-heading">📚 Введение</h2>
+                <div class="content-box">
+                    <p>Поля моделей в SQLAlchemy определяют структуру данных в базе данных. Каждое поле соответствует столбцу в таблице базы данных и определяет тип хранимых данных, ограничения и поведение.</p>
+                    
+                    <div class="info-box">
+                        <strong>📌 Важно:</strong> Определение полей модели автоматически создаёт соответствующие SQL-таблицы при создании базы данных с помощью create_all().
+                    </div>
+                </div>
+            </section>
+
+            <!-- Основные типы полей -->
+            <section id="field-types" class="content-section">
+                <h2 class="section-heading">🔤 Основные типы полей</h2>
+                
+                <div class="definition-box">
+                    <h3>Текстовые поля</h3>
+                    <div class="field-list">
+                        <div class="field-item">
+                            <h4>String</h4>
+                            <p>Для текстовых строк с ограничением длины. <strong>Обязательный параметр:</strong> length</p>
+                            <pre><code class="language-python">name = db.Column(db.String(100))</code></pre>
+                        </div>
+                        
+                        <div class="field-item">
+                            <h4>Text</h4>
+                            <p>Для длинных текстов без ограничения длины</p>
+                            <pre><code class="language-python">description = db.Column(db.Text)</code></pre>
+                        </div>
+                        
+                        <div class="field-item">
+                            <h4>UnicodeText</h4>
+                            <p>Для текста в кодировке Unicode</p>
+                            <pre><code class="language-python">content = db.Column(db.UnicodeText)</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="definition-box">
+                    <h3>Числовые поля</h3>
+                    <div class="field-list">
+                        <div class="field-item">
+                            <h4>Integer</h4>
+                            <p>Целочисленные значения</p>
+                            <pre><code class="language-python">age = db.Column(db.Integer)</code></pre>
+                        </div>
+                        
+                        <div class="field-item">
+                            <h4>Float</h4>
+                            <p>Числа с плавающей точкой</p>
+                            <pre><code class="language-python">price = db.Column(db.Float)</code></pre>
+                        </div>
+                        
+                        <div class="field-item">
+                            <h4>Numeric/Decimal</h4>
+                            <p>Десятичные числа с фиксированной точностью. <strong>Параметры:</strong> precision, scale</p>
+                            <pre><code class="language-python">total = db.Column(db.Numeric(10, 2))</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Распространенные поля -->
+            <section id="common-fields" class="content-section">
+                <h2 class="section-heading">📅 Распространённые поля</h2>
+                
+                <div class="field-grid">
+                    <div class="field-card">
+                        <h3>Boolean</h3>
+                        <p>Логическое значение (True/False)</p>
+                        <pre><code class="language-python">is_active = db.Column(db.Boolean, default=True)</code></pre>
+                    </div>
+                    
+                    <div class="field-card">
+                        <h3>Date</h4>
+                        <p>Дата (без времени)</p>
+                        <pre><code class="language-python">birth_date = db.Column(db.Date)</code></pre>
+                    </div>
+                    
+                    <div class="field-card">
+                        <h3>DateTime</h4>
+                        <p>Дата и время</p>
+                        <pre><code class="language-python">created_at = db.Column(db.DateTime, default=datetime.utcnow)</code></pre>
+                    </div>
+                    
+                    <div class="field-card">
+                        <h3>LargeBinary</h4>
+                        <p>Поле для бинарных данных (файлов)</p>
+                        <pre><code class="language-python">file_data = db.Column(db.LargeBinary)</code></pre>
+                    </div>
+                    
+                    <div class="field-card">
+                        <h3>Enum</h4>
+                        <p>Перечисляемые значения</p>
+                        <pre><code class="language-python">status = db.Column(db.Enum('draft', 'published', 'archived'))</code></pre>
+                    </div>
+                    
+                    <div class="field-card">
+                        <h3>JSON</h4>
+                        <p>Для хранения данных в формате JSON</p>
+                        <pre><code class="language-python">metadata = db.Column(db.JSON)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Поля связей -->
+            <section id="relations" class="content-section">
+                <h2 class="section-heading">🔗 Поля связей (Relationships)</h2>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Тип связи</th>
+                                <th>Описание</th>
+                                <th>Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>db.ForeignKey + db.relationship</strong></td>
+                                <td>Связь "многие к одному" или "один ко многим"</td>
+                                <td><code>user_id = db.Column(db.Integer, db.ForeignKey('user.id'))<br>user = db.relationship('User', backref='posts')</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Many-to-Many</strong></td>
+                                <td>Связь "многие ко многим" (через ассоциативную таблицу)</td>
+                                <td><code>tags = db.relationship('Tag', secondary=post_tags, backref='posts')</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>One-to-One</strong></td>
+                                <td>Связь "один к одному"</td>
+                                <td><code>profile = db.relationship('Profile', backref='user', uselist=False)</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info-box">
+                    <strong>💡 Подсказка:</strong> Параметр <code>backref</code> создаёт обратную ссылку в связанной модели для удобного доступа к связанным объектам.
+                </div>
+            </section>
+
+            <!-- Общие параметры полей -->
+            <section id="options" class="content-section">
+                <h2 class="section-heading">⚙️ Общие параметры полей</h2>
+                
+                <div class="options-list">
+                    <div class="option-item">
+                        <h4>nullable</h4>
+                        <p>Разрешает NULL в базе данных (по умолчанию True)</p>
+                        <pre><code class="language-python">nullable=False</code></pre>
+                    </div>
+                    
+                    <div class="option-item">
+                        <h4>default</h4>
+                        <p>Значение по умолчанию</p>
+                        <pre><code class="language-python">default='draft'</code></pre>
+                    </div>
+                    
+                    <div class="option-item">
+                        <h4>unique</h4>
+                        <p>Уникальность значения в таблице</p>
+                        <pre><code class="language-python">unique=True</code></pre>
+                    </div>
+                    
+                    <div class="option-item">
+                        <h4>primary_key</h4>
+                        <p>Указание первичного ключа</p>
+                        <pre><code class="language-python">primary_key=True</code></pre>
+                    </div>
+                    
+                    <div class="option-item">
+                        <h4>index</h4>
+                        <p>Создание индекса для поля</p>
+                        <pre><code class="language-python">index=True</code></pre>
+                    </div>
+                    
+                    <div class="option-item">
+                        <h4>server_default</h4>
+                        <p>Значение по умолчанию на уровне базы данных</p>
+                        <pre><code class="language-python">server_default=db.text("CURRENT_TIMESTAMP")</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Пример модели -->
+            <section id="examples" class="content-section">
+                <h2 class="section-heading">📝 Пример полной модели</h2>
+                
+                <div class="code-example">
+                    <h4>Модель статьи блога</h4>
+                    <pre><code class="language-python">from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
+
+db = SQLAlchemy()
+
+# Ассоциативная таблица для связи многие-ко-многим
+post_tags = db.Table('post_tags',
+    db.Column('post_id', db.Integer, db.ForeignKey('post.id'), primary_key=True),
+    db.Column('tag_id', db.Integer, db.ForeignKey('tag.id'), primary_key=True)
+)
+
+class Post(db.Model):
+    __tablename__ = 'posts'
+    
+    # Первичный ключ
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Текстовые поля
+    title = db.Column(db.String(200), nullable=False)
+    content = db.Column(db.Text)
+    slug = db.Column(db.String(200), unique=True, nullable=False)
+    
+    # Дата и время
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    published_date = db.Column(db.Date, nullable=True)
+    
+    # Перечисляемые значения
+    status = db.Column(db.Enum('draft', 'review', 'published', 'archived'), 
+                       default='draft', nullable=False)
+    
+    # Логическое поле
+    is_featured = db.Column(db.Boolean, default=False)
+    
+    # Связи
+    author_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    author = db.relationship('User', backref=db.backref('posts', lazy=True))
+    
+    category_id = db.Column(db.Integer, db.ForeignKey('categories.id'))
+    category = db.relationship('Category', backref=db.backref('posts', lazy=True))
+    
+    tags = db.relationship('Tag', secondary=post_tags, 
+                          backref=db.backref('posts', lazy=True))
+    
+    # Методы модели
+    def __repr__(self):
+        return f'&lt;Post {self.title}&gt;'
+    
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'title': self.title,
+            'slug': self.slug,
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+            'status': self.status,
+            'author_id': self.author_id
+        }
+
+class User(db.Model):
+    __tablename__ = 'users'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    
+    def __repr__(self):
+        return f'&lt;User {self.username}&gt;'
+
+class Category(db.Model):
+    __tablename__ = 'categories'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50), unique=True, nullable=False)
+    
+    def __repr__(self):
+        return f'&lt;Category {self.name}&gt;'
+
+class Tag(db.Model):
+    __tablename__ = 'tags'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(30), unique=True, nullable=False)
+    
+    def __repr__(self):
+        return f'&lt;Tag {self.name}&gt;'</code></pre>
+                </div>
+                
+                <div class="info-box success">
+                    <strong>✅ Совет:</strong> Всегда добавляйте метод <code>__repr__</code> для удобного отображения объектов при отладке. Метод <code>to_dict</code> полезен для сериализации объектов в JSON.
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic2-1-theory.html" class="nav-button prev">← Основы моделей Flask-SQLAlchemy</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic2-3-theory.html" class="nav-button next">Метаданные моделей и запросы →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Поля моделей и их типы.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>
+[file content end]

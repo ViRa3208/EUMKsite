@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 5.3 - Маршрутизация | Веб-разработка на Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#section1" class="nav-link">Маршрутизация в Flask</a>
+                    <a href="#section2" class="nav-link">Blueprint</a>
+                    <a href="#section3" class="nav-link">Flask-RESTful Resources</a>
+                    <a href="#section4" class="nav-link">Практика</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="#">Раздел 5</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Тема 5.3</span>
+        </div>
+
+        <header class="theory-header">
+            <h1 class="theory-title">Тема 5.3: Маршрутизация и организация API в Flask</h1>
+            <p class="theory-subtitle">Создание и организация URL-маршрутов для REST API в Flask и Flask-RESTful</p>
+        </header>
+
+        <main class="theory-content">
+            <section id="section1" class="content-section">
+                <h2 class="section-heading">Маршрутизация в Flask</h2>
+                <div class="text-content">
+                    <p>Flask предоставляет гибкую систему маршрутизации через декораторы <code>@app.route</code>. Для REST API чаще используются классы Resource из Flask-RESTful или Flask-RESTX.</p>
+                    <div class="code-example">
+                        <h4>Базовая маршрутизация</h4>
+                        <pre><code class="language-python">from flask import Flask
+
+app = Flask(__name__)
+
+# Простой маршрут
+@app.route('/')
+def home():
+    return 'Главная страница'
+
+# Маршрут с параметром
+@app.route('/books/&lt;int:book_id>')
+def get_book(book_id):
+    return f'Книга {book_id}'
+
+# Несколько методов
+@app.route('/books/', methods=['GET', 'POST'])
+def books():
+    if request.method == 'GET':
+        return 'Список книг'
+    else:
+        return 'Создание книги'
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section2" class="content-section">
+                <h2 class="section-heading">Blueprint — модульная организация</h2>
+                <div class="text-content">
+                    <p>Blueprint позволяет организовать приложение на модули, что особенно полезно для больших API.</p>
+                    <div class="code-example">
+                        <h4>Создание Blueprint для API</h4>
+                        <pre><code class="language-python">from flask import Blueprint
+
+# Создание Blueprint для API v1
+api_v1 = Blueprint('api_v1', __name__, url_prefix='/api/v1')
+
+# Маршруты внутри Blueprint
+@api_v1.route('/books/')
+def get_books():
+    return 'Список книг API v1'
+
+@api_v1.route('/books/&lt;int:id>')
+def get_book(id):
+    return f'Книга {id} API v1'
+
+# Регистрация Blueprint в приложении
+from flask import Flask
+app = Flask(__name__)
+app.register_blueprint(api_v1)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section3" class="content-section">
+                <h2 class="section-heading">Flask-RESTful Resources</h2>
+                <div class="text-content">
+                    <p>Классы Resource во Flask-RESTful группируют методы для разных HTTP-запросов, аналогично ViewSet в Django.</p>
+                    <div class="code-example">
+                        <h4>Пример Resource</h4>
+                        <pre><code class="language-python">from flask_restful import Resource, Api
+from flask import Flask
+from api.models import Book, db
+from api.schemas import BookSchema
+
+app = Flask(__name__)
+api = Api(app)
+
+book_schema = BookSchema()
+books_schema = BookSchema(many=True)
+
+class BookResource(Resource):
+    def get(self, book_id=None):
+        if book_id:
+            # Получение одной книги
+            book = Book.query.get_or_404(book_id)
+            return book_schema.dump(book)
+        else:
+            # Получение списка книг
+            books = Book.query.all()
+            return books_schema.dump(books)
+
+    def post(self):
+        # Создание книги
+        data = request.get_json()
+        book = Book(**data)
+        db.session.add(book)
+        db.session.commit()
+        return book_schema.dump(book), 201
+
+    def put(self, book_id):
+        # Обновление книги
+        book = Book.query.get_or_404(book_id)
+        data = request.get_json()
+        for key, value in data.items():
+            setattr(book, key, value)
+        db.session.commit()
+        return book_schema.dump(book)
+
+    def delete(self, book_id):
+        # Удаление книги
+        book = Book.query.get_or_404(book_id)
+        db.session.delete(book)
+        db.session.commit()
+        return '', 204
+
+# Регистрация Resource
+api.add_resource(BookResource, '/books/', '/books/&lt;int:book_id>')</code></pre>
+                    </div>
+                    <p>Это создаст маршруты:</p>
+                    <ul>
+                        <li><code>GET /books/</code> — получение списка книг</li>
+                        <li><code>POST /books/</code> — создание новой книги</li>
+                        <li><code>GET /books/{id}</code> — получение книги по ID</li>
+                        <li><code>PUT /books/{id}</code> — обновление книги</li>
+                        <li><code>DELETE /books/{id}</code> — удаление книги</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section4" class="content-section">
+                <h2 class="section-heading">Практический пример: организация API</h2>
+                <div class="text-content">
+                    <div class="code-example">
+                        <h4>Структура проекта</h4>
+                        <pre><code>myapp/
+├── app.py
+├── api/
+│   ├── __init__.py
+│   ├── books.py      # Ресурсы для книг
+│   ├── authors.py    # Ресурсы для авторов
+│   └── models.py     # Модели
+└── requirements.txt</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>books.py — модуль с ресурсами</h4>
+                        <pre><code class="language-python">from flask_restful import Resource, reqparse
+from flask import request
+from api.models import db, Book
+from api.schemas import BookSchema
+
+book_schema = BookSchema()
+books_schema = BookSchema(many=True)
+
+class BookListResource(Resource):
+    """Ресурс для списка книг"""
+
+    def get(self):
+        books = Book.query.all()
+        return books_schema.dump(books)
+
+    def post(self):
+        data = request.get_json()
+        book = Book(**data)
+        db.session.add(book)
+        db.session.commit()
+        return book_schema.dump(book), 201
+
+class BookResource(Resource):
+    """Ресурс для отдельной книги"""
+
+    def get(self, book_id):
+        book = Book.query.get_or_404(book_id)
+        return book_schema.dump(book)
+
+    def put(self, book_id):
+        book = Book.query.get_or_404(book_id)
+        data = request.get_json()
+        for key, value in data.items():
+            setattr(book, key, value)
+        db.session.commit()
+        return book_schema.dump(book)
+
+    def delete(self, book_id):
+        book = Book.query.get_or_404(book_id)
+        db.session.delete(book)
+        db.session.commit()
+        return '', 204</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>app.py — главный файл приложения</h4>
+                        <pre><code class="language-python">from flask import Flask
+from flask_restful import Api
+from api.books import BookListResource, BookResource
+from api.authors import AuthorListResource, AuthorResource
+
+app = Flask(__name__)
+api = Api(app)
+
+# Настройка базы данных
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+# Инициализация базы данных
+from api.models import db
+db.init_app(app)
+
+# Регистрация ресурсов
+api.add_resource(BookListResource, '/api/books/')
+api.add_resource(BookResource, '/api/books/&lt;int:book_id>')
+api.add_resource(AuthorListResource, '/api/authors/')
+api.add_resource(AuthorResource, '/api/authors/&lt;int:author_id>')
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4>Итог:</h4>
+                        <ul>
+                            <li>Flask использует декораторы для маршрутизации</li>
+                            <li>Blueprint помогает организовать большие API на модули</li>
+                            <li>Flask-RESTful Resource группирует методы для REST операций</li>
+                            <li>Можно регистрировать несколько URL для одного Resource</li>
+                            <li>Структура проекта важна для поддерживаемости кода</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="theory-navigation">
+            <a href="topic5-2-theory.html" class="nav-button prev">← Предыдущая тема</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic5-4-theory.html" class="nav-button next">Следующая тема →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-разработка на Flask". Материал подготовлен для учебных целей.</p>
+        </footer>
+    </div>
+
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

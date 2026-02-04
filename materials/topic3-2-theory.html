@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система маршрутизации URL | Flask URL Routing</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#basics" class="nav-link">Основы</a>
+                    <a href="#patterns" class="nav-link">Паттерны</a>
+                    <a href="#blueprints" class="nav-link">Blueprints</a>
+                    <a href="#converters" class="nav-link">Конвертеры</a>
+                    <a href="#error-handling" class="nav-link">Ошибки</a>
+                    <a href="#best-practices" class="nav-link">Практики</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic3-1-theory.html">Раздел 3: Представления Flask</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Система маршрутизации URL</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Система маршрутизации URL</h1>
+            <p class="theory-subtitle">Изучаем гибкую систему маршрутизации Flask для создания чистых и SEO-дружественных URL</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section class="content-section">
+                <h2 class="section-heading">📚 Введение в URL маршрутизацию Flask</h2>
+                <div class="content-box">
+                    <p><strong>Маршрутизация URL</strong> во Flask — это механизм, который сопоставляет URL-адреса с функциями-представлениями. Flask использует декораторы для определения маршрутов, что делает код чистым и понятным.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Основные компоненты:</strong> Маршрутизация во Flask основана на декораторах <code>@app.route()</code>, которые определяют, какая функция выполняется при обращении к определённому URL.
+                    </div>
+
+                    <div class="workflow-diagram">
+                        <h3>Как работает маршрутизация во Flask:</h3>
+                        <div class="workflow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Пользователь запрашивает URL</h4>
+                                <p>Например: <code>https://example.com/blog/article/42/</code></p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Flask проверяет зарегистрированные маршруты</h4>
+                                <p>Ищет совпадение с декораторами <code>@app.route()</code></p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Извлекаются параметры</h4>
+                                <p>Из URL извлекаются параметры (например, <code>article_id=42</code>)</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Вызывается функция-представление</h4>
+                                <p>С передачей извлечённых параметров</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Возвращается ответ</h4>
+                                <p>Функция обрабатывает запрос и возвращает HTTP-ответ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Основы URL маршрутизации -->
+            <section id="basics" class="content-section">
+                <h2 class="section-heading">🔧 Основы URL маршрутизации во Flask</h2>
+
+                <div class="definition-box">
+                    <h3>Базовое приложение Flask</h3>
+                    <p>Каждое Flask приложение начинается с создания экземпляра приложения и определения маршрутов через декораторы.</p>
+
+                    <div class="code-example">
+                        <h4>Простое Flask приложение (app.py)</h4>
+                        <pre><code class="language-python"># app.py
+from flask import Flask, render_template, jsonify
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    """Домашняя страница"""
+    return "Добро пожаловать на главную страницу!"
+
+@app.route('/about/')
+def about():
+    """Страница "О нас" """
+    return render_template('about.html')
+
+@app.route('/api/data/')
+def api_data():
+    """API endpoint"""
+    return jsonify({'status': 'success', 'data': [1, 2, 3]})
+
+@app.route('/user/&lt;username>/')
+def user_profile(username):
+    """Профиль пользователя с параметром"""
+    return f"Профиль пользователя: {username}"
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Маршрутизация в отдельном модуле (views.py)</h4>
+                        <pre><code class="language-python"># blog/views.py
+from flask import Blueprint, render_template
+from .models import Article
+
+blog_bp = Blueprint('blog', __name__)
+
+@blog_bp.route('/')
+def article_list():
+    """Список статей"""
+    articles = Article.query.filter_by(is_published=True).all()
+    return render_template('blog/article_list.html', articles=articles)
+
+@blog_bp.route('/article/&lt;int:article_id>/')
+def article_detail(article_id):
+    """Детальная страница статьи"""
+    article = Article.query.get_or_404(article_id)
+    return render_template('blog/article_detail.html', article=article)
+
+@blog_bp.route('/article/create/', methods=['GET', 'POST'])
+def article_create():
+    """Создание статьи"""
+    # Обработка GET и POST запросов
+    pass</code></pre>
+                    </div>
+                </div>
+
+                <div class="syntax-explanation">
+                    <h3>Синтаксис декоратора route()</h3>
+                    <div class="syntax-box">
+                        <pre><code class="language-python">@app.route(rule, methods=['GET'], **options)</code></pre>
+                        <ul>
+                            <li><strong>rule</strong> - строка URL с возможными параметрами</li>
+                            <li><strong>methods</strong> - список HTTP методов (GET, POST, PUT, DELETE и т.д.)</li>
+                            <li><strong>options</strong> - дополнительные опции (endpoint, defaults, subdomain и т.д.)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <h4>Пример с различными HTTP методами</h4>
+                        <pre><code class="language-python">from flask import request, jsonify
+
+@app.route('/api/articles/', methods=['GET', 'POST'])
+def articles_api():
+    """Обработка GET и POST запросов"""
+    if request.method == 'POST':
+        # Создание новой статьи
+        data = request.get_json()
+        # Обработка данных...
+        return jsonify({'message': 'Article created'}), 201
+
+    # GET запрос - возврат списка статей
+    articles = Article.query.all()
+    return jsonify([article.to_dict() for article in articles])
+
+@app.route('/api/articles/&lt;int:article_id>/', methods=['GET', 'PUT', 'DELETE'])
+def article_detail_api(article_id):
+    """Обработка GET, PUT, DELETE для конкретной статьи"""
+    article = Article.query.get_or_404(article_id)
+
+    if request.method == 'PUT':
+        # Обновление статьи
+        data = request.get_json()
+        article.update_from_dict(data)
+        return jsonify({'message': 'Article updated'})
+
+    elif request.method == 'DELETE':
+        # Удаление статьи
+        article.delete()
+        return jsonify({'message': 'Article deleted'}), 204
+
+    # GET запрос - возврат статьи
+    return jsonify(article.to_dict())</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Паттерны URL и конвертеры -->
+            <section id="patterns" class="content-section">
+                <h2 class="section-heading">🔗 Паттерны URL и типы параметров</h2>
+
+                <div class="converters-grid">
+                    <div class="converter-card">
+                        <h3><code>&lt;int:param></code></h3>
+                        <p>Целочисленные параметры</p>
+                        <pre><code class="language-python">@app.route('/article/&lt;int:id>/')
+def article_detail(id):
+    # id автоматически преобразован в int
+    article = Article.query.get_or_404(id)
+    return render_template('article.html', article=article)
+
+# Совпадение: /article/42/
+# Не совпадение: /article/some-article/</code></pre>
+                    </div>
+
+                    <div class="converter-card">
+                        <h3><code>&lt;string:param></code></h3>
+                        <p>Строковые параметры (по умолчанию)</p>
+                        <pre><code class="language-python">@app.route('/category/&lt;string:category>/')
+def category_detail(category):
+    # category - строка
+    articles = Article.query.filter_by(category=category).all()
+    return render_template('category.html',
+                          category=category,
+                          articles=articles)
+
+# Совпадение: /category/programming/
+# Совпадение: /category/web-development/</code></pre>
+                    </div>
+
+                    <div class="converter-card">
+                        <h3><code>&lt;path:param></code></h3>
+                        <p>Пути (включая слеши)</p>
+                        <pre><code class="language-python">@app.route('/files/&lt;path:file_path>/')
+def serve_file(file_path):
+    # file_path может содержать слеши
+    return send_from_directory('uploads', file_path)
+
+# Совпадение: /files/images/2024/photo.jpg
+# Совпадение: /files/docs/report.pdf</code></pre>
+                    </div>
+
+                    <div class="converter-card">
+                        <h3><code>&lt;uuid:param></code></h3>
+                        <p>UUID параметры</p>
+                        <pre><code class="language-python">import uuid
+
+@app.route('/document/&lt;uuid:doc_id>/')
+def document_detail(doc_id):
+    # doc_id автоматически преобразован в uuid.UUID
+    document = Document.query.filter_by(uuid=doc_id).first_or_404()
+    return render_template('document.html', document=document)
+
+# Совпадение: /document/123e4567-e89b-12d3-a456-426614174000/</code></pre>
+                    </div>
+
+                    <div class="converter-card">
+                        <h3><code>&lt;float:param></code></h3>
+                        <p>Числа с плавающей точкой</p>
+                        <pre><code class="language-python">@app.route('/product/price/&lt;float:min_price>-&lt;float:max_price>/')
+def products_by_price(min_price, max_price):
+    products = Product.query.filter(
+        Product.price.between(min_price, max_price)
+    ).all()
+    return render_template('products.html', products=products)
+
+# Совпадение: /product/price/10.5-50.0/</code></pre>
+                    </div>
+
+                    <div class="converter-card">
+                        <h3>Регулярные выражения</h3>
+                        <p>Для сложных паттернов (через Werkzeug)</p>
+                        <pre><code class="language-python">from werkzeug.routing import BaseConverter
+
+class RegexConverter(BaseConverter):
+    def __init__(self, url_map, *items):
+        super().__init__(url_map)
+        self.regex = items[0]
+
+app.url_map.converters['regex'] = RegexConverter
+
+@app.route('/articles/&lt;regex("[0-9]{4}"):year>/')
+def articles_by_year(year):
+    articles = Article.query.filter_by(year=year).all()
+    return render_template('articles_by_year.html',
+                          year=year,
+                          articles=articles)
+
+# Совпадение: /articles/2024/</code></pre>
+                    </div>
+                </div>
+
+                <div class="examples-section">
+                    <h3>Примеры различных паттернов</h3>
+
+                    <div class="code-example">
+                        <h4>Несколько параметров в URL</h4>
+                        <pre><code class="language-python">@app.route('/articles/&lt;int:year>/&lt;int:month>/')
+def articles_by_month(year, month):
+    """Статьи по году и месяцу"""
+    articles = Article.query.filter(
+        db.extract('year', Article.created_at) == year,
+        db.extract('month', Article.created_at) == month
+    ).all()
+    return render_template('articles_by_month.html',
+                          year=year,
+                          month=month,
+                          articles=articles)
+
+@app.route('/category/&lt;string:category>/tag/&lt;string:tag>/')
+def articles_by_category_and_tag(category, tag):
+    """Статьи по категории и тегу"""
+    articles = Article.query.filter_by(category=category)\
+                           .filter(Article.tags.any(name=tag))\
+                           .all()
+    return render_template('articles_filtered.html',
+                          category=category,
+                          tag=tag,
+                          articles=articles)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Опциональные параметры через разные маршруты</h4>
+                        <pre><code class="language-python"># Вариант 1: Два разных маршрута
+@app.route('/articles/')
+def article_list_all():
+    """Все статьи"""
+    articles = Article.query.all()
+    return render_template('article_list.html', articles=articles)
+
+@app.route('/articles/category/&lt;string:category>/')
+def article_list_by_category(category):
+    """Статьи по категории"""
+    articles = Article.query.filter_by(category=category).all()
+    return render_template('article_list.html',
+                          articles=articles,
+                          category=category)
+
+# Вариант 2: Один маршрут с опциональным параметром через GET
+@app.route('/articles/')
+def article_list():
+    """Список статей с опциональной фильтрацией"""
+    category = request.args.get('category')
+
+    query = Article.query
+    if category:
+        query = query.filter_by(category=category)
+
+    articles = query.all()
+    return render_template('article_list.html',
+                          articles=articles,
+                          category=category)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blueprint -->
+            <section id="blueprints" class="content-section">
+                <h2 class="section-heading">🔀 Blueprint: Модульная организация</h2>
+
+                <div class="definition-box">
+                    <h3>Что такое Blueprint?</h3>
+                    <p><strong>Blueprint</strong> во Flask — это способ организации приложения на модули. Это позволяет разделять функциональность приложения на логические части, аналогично приложениям в Django.</p>
+
+                    <div class="code-example">
+                        <h4>Создание и использование Blueprint</h4>
+                        <pre><code class="language-python"># blog/__init__.py или blog/blueprint.py
+from flask import Blueprint, render_template
+from .models import Article
+
+# Создание Blueprint
+blog_bp = Blueprint('blog', __name__,
+                    template_folder='templates',
+                    static_folder='static',
+                    url_prefix='/blog')
+
+@blog_bp.route('/')
+def index():
+    """Главная страница блога"""
+    articles = Article.query.filter_by(is_published=True).all()
+    return render_template('blog/index.html', articles=articles)
+
+@blog_bp.route('/&lt;int:article_id>/')
+def detail(article_id):
+    """Детальная страница статьи"""
+    article = Article.query.get_or_404(article_id)
+    return render_template('blog/detail.html', article=article)
+
+@blog_bp.route('/create/', methods=['GET', 'POST'])
+def create():
+    """Создание статьи"""
+    # Логика создания статьи
+    pass
+
+# Регистрация в основном приложении
+from flask import Flask
+
+def create_app():
+    app = Flask(__name__)
+
+    # Регистрация Blueprint
+    from .blog import blog_bp
+    from .auth import auth_bp
+    from .api import api_bp
+
+    app.register_blueprint(blog_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(api_bp)
+
+    return app</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Иерархическая структура с Blueprint</h4>
+                        <pre><code class="language-python"># Структура проекта:
+# myapp/
+# ├── app.py
+# ├── blog/
+# │   ├── __init__.py
+# │   ├── models.py
+# │   ├── forms.py
+# │   ├── views.py
+# │   ├── blueprint.py
+# │   └── templates/
+# │       └── blog/
+# ├── api/
+# │   ├── __init__.py
+# │   └── v1/
+# │       ├── __init__.py
+# │       └── blueprint.py
+# └── auth/
+#     └── blueprint.py
+
+# api/v1/blueprint.py
+from flask import Blueprint, jsonify
+
+api_v1_bp = Blueprint('api_v1', __name__, url_prefix='/api/v1')
+
+@api_v1_bp.route('/articles/')
+def article_list():
+    return jsonify({'articles': []})
+
+@api_v1_bp.route('/articles/&lt;int:article_id>/')
+def article_detail(article_id):
+    return jsonify({'article': {}})
+
+# api/__init__.py
+from flask import Blueprint
+from .v1 import api_v1_bp
+
+api_bp = Blueprint('api', __name__, url_prefix='/api')
+api_bp.register_blueprint(api_v1_bp)
+
+# Регистрация в приложении
+app.register_blueprint(api_bp)</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Передача контекста между Blueprint</h3>
+                    <pre><code class="language-python"># config.py
+class Config:
+    BLOG_SECTION = 'main'
+
+# app.py
+from flask import Flask
+from config import Config
+
+app = Flask(__name__)
+app.config.from_object(Config)
+
+# blog/blueprint.py
+from flask import Blueprint, render_template, current_app
+from .models import Article
+
+blog_bp = Blueprint('blog', __name__, url_prefix='/blog')
+
+@blog_bp.route('/')
+def index():
+    """Главная страница блога с учетом секции"""
+    blog_section = current_app.config.get('BLOG_SECTION', 'main')
+
+    if blog_section == 'company':
+        articles = Article.query.filter_by(category='company').all()
+    else:
+        articles = Article.query.all()
+
+    return render_template('blog/index.html',
+                          articles=articles,
+                          section=blog_section)
+
+# Можно создать несколько экземпляров Blueprint с разными настройками
+def create_blog_blueprint(section='main'):
+    """Фабрика для создания Blueprint с разными секциями"""
+    bp = Blueprint(f'blog_{section}', __name__,
+                   template_folder='templates',
+                   url_prefix=f'/{section}/blog')
+
+    @bp.route('/')
+    def index():
+        if section == 'company':
+            articles = Article.query.filter_by(category='company').all()
+        else:
+            articles = Article.query.all()
+
+        return render_template('blog/index.html',
+                              articles=articles,
+                              section=section)
+
+    return bp
+
+# Использование
+app.register_blueprint(create_blog_blueprint('main'))
+app.register_blueprint(create_blog_blueprint('company'))</code></pre>
+                </div>
+            </section>
+
+            <!-- Кастомные конвертеры -->
+            <section id="converters" class="content-section">
+                <h2 class="section-heading">🔧 Кастомные конвертеры URL</h2>
+
+                <div class="definition-box">
+                    <h3>Создание собственных конвертеров</h3>
+                    <p>Вы можете создавать собственные конвертеры для специфичных типов данных в URL с помощью <code>werkzeug.routing.BaseConverter</code>.</p>
+
+                    <div class="code-example">
+                        <h4>Структура кастомного конвертера</h4>
+                        <pre><code class="language-python">from werkzeug.routing import BaseConverter
+import datetime
+
+class DateConverter(BaseConverter):
+    """Конвертер для дат в формате YYYY-MM-DD"""
+    regex = r'\d{4}-\d{2}-\d{2}'
+
+    def to_python(self, value):
+        # Преобразует строку в объект date
+        return datetime.datetime.strptime(value, '%Y-%m-%d').date()
+
+    def to_url(self, value):
+        # Преобразует объект date в строку для URL
+        if isinstance(value, datetime.date):
+            return value.strftime('%Y-%m-%d')
+        return str(value)
+
+class UsernameConverter(BaseConverter):
+    """Конвертер для имён пользователей с проверкой"""
+    regex = r'[a-zA-Z0-9_]{3,20}'
+
+    def to_python(self, value):
+        # Проверяем, существует ли пользователь
+        from .models import User
+        user = User.query.filter_by(username=value).first()
+        if not user:
+            from werkzeug.exceptions import NotFound
+            raise NotFound(f"Пользователь {value} не найден")
+        return user
+
+    def to_url(self, value):
+        # Если передали объект User, возвращаем username
+        if hasattr(value, 'username'):
+            return value.username
+        return str(value)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Регистрация и использование кастомных конвертеров</h4>
+                        <pre><code class="language-python"># app.py или __init__.py
+from flask import Flask
+from .converters import DateConverter, UsernameConverter
+
+app = Flask(__name__)
+
+# Регистрация конвертеров
+app.url_map.converters['date'] = DateConverter
+app.url_map.converters['username'] = UsernameConverter
+
+@app.route('/articles/&lt;date:publication_date>/')
+def articles_by_date(publication_date):
+    """Статьи по дате публикации"""
+    # publication_date уже объект datetime.date
+    articles = Article.query.filter(
+        Article.published_date == publication_date,
+        Article.is_published == True
+    ).all()
+    return render_template('articles_by_date.html',
+                          articles=articles,
+                          date=publication_date)
+
+@app.route('/profile/&lt;username:user>/')
+def user_profile(user):
+    """Профиль пользователя"""
+    # user уже объект User (из to_python)
+    return render_template('profile.html', profile_user=user)
+
+# Генерация URL с кастомными конвертерами
+from flask import url_for
+
+# В коде
+url = url_for('articles_by_date',
+              publication_date=datetime.date(2024, 1, 15))
+# Сгенерирует: /articles/2024-01-15/
+
+# В шаблоне
+&lt;a href="{{ url_for('user_profile', user=current_user) }}">
+    Мой профиль
+&lt;/a></code></pre>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Практический пример: Slug с проверкой существования</h3>
+                    <pre><code class="language-python">from werkzeug.routing import BaseConverter
+from .models import Article, Category
+
+class ArticleSlugConverter(BaseConverter):
+    """Конвертер для slug статей с проверкой существования"""
+    regex = r'[a-z0-9\-]+'
+
+    def to_python(self, value):
+        article = Article.query.filter_by(slug=value, is_published=True).first()
+        if not article:
+            from werkzeug.exceptions import NotFound
+            raise NotFound(f"Статья с slug '{value}' не найдена")
+        return article
+
+    def to_url(self, value):
+        if hasattr(value, 'slug'):
+            return value.slug
+        return str(value)
+
+class CategorySlugConverter(BaseConverter):
+    """Конвертер для slug категорий"""
+    regex = r'[a-z0-9\-]+'
+
+    def to_python(self, value):
+        category = Category.query.filter_by(slug=value).first()
+        if not category:
+            from werkzeug.exceptions import NotFound
+            raise NotFound(f"Категория с slug '{value}' не найдена")
+        return category
+
+    def to_url(self, value):
+        if hasattr(value, 'slug'):
+            return value.slug
+        return str(value)
+
+# Регистрация конвертеров
+app.url_map.converters['article_slug'] = ArticleSlugConverter
+app.url_map.converters['category_slug'] = CategorySlugConverter
+
+# Использование в маршрутах
+@app.route('/&lt;article_slug:article>/')
+def article_detail(article):
+    """Детальная страница статьи"""
+    # article уже объект Article
+    return render_template('article_detail.html', article=article)
+
+@app.route('/category/&lt;category_slug:category>/')
+def category_detail(category):
+    """Страница категории"""
+    # category уже объект Category
+    articles = Article.query.filter_by(
+        category_id=category.id,
+        is_published=True
+    ).all()
+    return render_template('category_detail.html',
+                          category=category,
+                          articles=articles)
+
+# Генерация URL
+article = Article.query.first()
+url = url_for('article_detail', article=article)
+# Сгенерирует: /my-article-slug/</code></pre>
+                </div>
+            </section>
+
+            <!-- Обработка ошибок -->
+            <section id="error-handling" class="content-section">
+                <h2 class="section-heading">⚠️ Обработка ошибок и исключений</h2>
+
+                <div class="error-handling-section">
+                    <h3>Обработчики ошибок Flask</h3>
+
+                    <div class="code-example">
+                        <h4>Базовые обработчики ошибок</h4>
+                        <pre><code class="language-python">from flask import render_template, jsonify
+
+@app.errorhandler(404)
+def page_not_found(error):
+    """Обработка 404 ошибки"""
+    if request.accept_mimetypes.accept_json:
+        return jsonify({'error': 'Not found', 'message': str(error)}), 404
+    return render_template('404.html'), 404
+
+@app.errorhandler(403)
+def forbidden(error):
+    """Обработка 403 ошибки (доступ запрещен)"""
+    return render_template('403.html'), 403
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    """Обработка 500 ошибки (внутренняя ошибка сервера)"""
+    # Логирование ошибки
+    app.logger.error(f'Server Error: {error}')
+
+    # Откат сессии БД если используется SQLAlchemy
+    from flask_sqlalchemy import SQLAlchemy
+    db = SQLAlchemy()
+    db.session.rollback()
+
+    if request.accept_mimetypes.accept_json:
+        return jsonify({'error': 'Internal server error'}), 500
+    return render_template('500.html'), 500
+
+@app.errorhandler(400)
+def bad_request(error):
+    """Обработка 400 ошибки (неверный запрос)"""
+    return jsonify({'error': 'Bad request', 'message': str(error)}), 400</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Обработка кастомных исключений</h4>
+                        <pre><code class="language-python">class ValidationError(Exception):
+    """Кастомное исключение для ошибок валидации"""
+    def __init__(self, message, field=None):
+        super().__init__(message)
+        self.message = message
+        self.field = field
+
+class ResourceNotFound(Exception):
+    """Исключение для отсутствующих ресурсов"""
+    pass
+
+# Регистрация обработчиков для кастомных исключений
+@app.errorhandler(ValidationError)
+def handle_validation_error(error):
+    """Обработка ошибок валидации"""
+    response = {
+        'error': 'Validation error',
+        'message': error.message
+    }
+    if error.field:
+        response['field'] = error.field
+
+    return jsonify(response), 400
+
+@app.errorhandler(ResourceNotFound)
+def handle_resource_not_found(error):
+    """Обработка отсутствующих ресурсов"""
+    return jsonify({'error': 'Resource not found'}), 404
+
+# Использование в представлениях
+@app.route('/api/articles/&lt;int:article_id>/')
+def get_article(article_id):
+    article = Article.query.get(article_id)
+    if not article:
+        raise ResourceNotFound('Article not found')
+
+    if not article.is_published:
+        raise ValidationError('Article is not published')
+
+    return jsonify(article.to_dict())</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лучшие практики -->
+            <section id="best-practices" class="content-section">
+                <h2 class="section-heading">🏆 Лучшие практики URL маршрутизации</h2>
+
+                <div class="best-practices-grid">
+                    <div class="practice-card">
+                        <h3>✅ Чистые и понятные URL</h3>
+                        <ul>
+                            <li>Используйте существительные для ресурсов</li>
+                            <li>Избегайте технических терминов в URL</li>
+                            <li>Используйте дефисы вместо подчёркиваний</li>
+                            <li>Строчные буквы для лучшей совместимости</li>
+                        </ul>
+                        <pre><code class="language-python"># ХОРОШО
+@app.route('/blog/articles/&lt;slug>/')
+@app.route('/users/&lt;username>/profile/')
+
+# ПЛОХО
+@app.route('/get_article/&lt;int:id>/')
+@app.route('/UserProfile/&lt;str:UserName>/')</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Организация кода</h3>
+                        <ul>
+                            <li>Используйте Blueprint для модульности</li>
+                            <li>Разделяйте API и веб-маршруты</li>
+                            <li>Группируйте связанные маршруты</li>
+                            <li>Используйте фабрику приложений</li>
+                        </ul>
+                        <pre><code class="language-python"># Структурированный подход
+def create_app():
+    app = Flask(__name__)
+
+    # Регистрация Blueprint
+    app.register_blueprint(blog_bp)
+    app.register_blueprint(api_bp, url_prefix='/api')
+    app.register_blueprint(admin_bp, url_prefix='/admin')
+
+    return app</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Безопасность</h3>
+                        <ul>
+                            <li>Валидируйте все параметры URL</li>
+                            <li>Используйте соответствующие конвертеры</li>
+                            <li>Ограничивайте доступ к чувствительным URL</li>
+                            <li>Используйте HTTPS в production</li>
+                            <li>Защищайтесь от инъекций</li>
+                        </ul>
+                        <pre><code class="language-python"># Используйте правильные конвертеры
+@app.route('/user/&lt;int:user_id>/')  # Только числа
+
+# Будьте осторожны с path
+@app.route('/download/&lt;path:file_path>/')
+def download_file(file_path):
+    # ВАЖНО: Проверяйте путь к файлу!
+    if '..' in file_path or file_path.startswith('/'):
+        abort(400)
+    return send_from_directory('uploads', file_path)</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ SEO-дружественные URL</h3>
+                        <ul>
+                            <li>Используйте ключевые слова в URL</li>
+                            <li>Включайте slug вместо ID</li>
+                            <li>Избегайте параметров запроса для контента</li>
+                            <li>Используйте канонические URL</li>
+                            <li>Поддерживайте редиректы при изменении URL</li>
+                        </ul>
+                        <pre><code class="language-python"># SEO-дружественный URL
+@app.route('/blog/python-flask-tutorial/')
+
+# Не SEO-дружественный
+@app.route('/blog/article')
+def article():
+    # Использует GET параметры
+    article_id = request.args.get('id')</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Производительность</h3>
+                        <ul>
+                            <li>Минимизируйте количество маршрутов</li>
+                            <li>Используйте кэширование для статичных маршрутов</li>
+                            <li>Избегайте сложных регулярных выражений</li>
+                            <li>Оптимизируйте порядок маршрутов</li>
+                        </ul>
+                        <pre><code class="language-python">from flask_caching import Cache
+
+cache = Cache(app)
+
+@app.route('/expensive-data/')
+@cache.cached(timeout=300)
+def expensive_data():
+    # Кэшированный маршрут
+    data = perform_expensive_operation()
+    return jsonify(data)</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Версионирование API</h3>
+                        <ul>
+                            <li>Включайте версию в URL API</li>
+                            <li>Используйте разные Blueprint для версий</li>
+                            <li>Поддерживайте обратную совместимость</li>
+                            <li>Документируйте изменения между версиями</li>
+                        </ul>
+                        <pre><code class="language-python"># Версионирование через Blueprint
+api_v1_bp = Blueprint('api_v1', __name__, url_prefix='/api/v1')
+api_v2_bp = Blueprint('api_v2', __name__, url_prefix='/api/v2')
+
+@api_v1_bp.route('/articles/')
+def articles_v1():
+    return jsonify({'version': 'v1', 'articles': []})
+
+@api_v2_bp.route('/articles/')
+def articles_v2():
+    return jsonify({'version': 'v2', 'articles': []})</code></pre>
+                    </div>
+                </div>
+
+                <div class="common-patterns">
+                    <h3>📋 Распространённые паттерны URL</h3>
+
+                    <div class="patterns-grid">
+                        <div class="pattern-card">
+                            <h4>CRUD операции</h4>
+                            <pre><code class="language-python">@app.route('/articles/', methods=['GET'])
+def list_articles():
+    pass
+
+@app.route('/articles/', methods=['POST'])
+def create_article():
+    pass
+
+@app.route('/articles/&lt;int:id>/', methods=['GET'])
+def get_article(id):
+    pass
+
+@app.route('/articles/&lt;int:id>/', methods=['PUT'])
+def update_article(id):
+    pass
+
+@app.route('/articles/&lt;int:id>/', methods=['DELETE'])
+def delete_article(id):
+    pass</code></pre>
+                        </div>
+
+                        <div class="pattern-card">
+                            <h4>Поиск и фильтрация</h4>
+                            <pre><code class="language-python">@app.route('/search/')
+def search():
+    query = request.args.get('q')
+    # Поиск...
+
+@app.route('/articles/filter/')
+def filter_articles():
+    category = request.args.get('category')
+    tag = request.args.get('tag')
+    # Фильтрация...
+
+@app.route('/articles/archive/&lt;int:year>/')
+def archive_by_year(year):
+    pass
+
+@app.route('/articles/archive/&lt;int:year>/&lt;int:month>/')
+def archive_by_month(year, month):
+    pass</code></pre>
+                        </div>
+
+                        <div class="pattern-card">
+                            <h4>Пользовательские профили</h4>
+                            <pre><code class="language-python">@app.route('/profile/', methods=['GET'])
+def my_profile():
+    pass
+
+@app.route('/profile/edit/', methods=['GET', 'POST'])
+def edit_profile():
+    pass
+
+@app.route('/profile/settings/', methods=['GET', 'POST'])
+def profile_settings():
+    pass
+
+@app.route('/users/&lt;username>/')
+def public_profile(username):
+    pass</code></pre>
+                        </div>
+
+                        <div class="pattern-card">
+                            <h4>API endpoints (RESTful)</h4>
+                            <pre><code class="language-python">@app.route('/api/articles/', methods=['GET', 'POST'])
+def api_articles():
+    pass
+
+@app.route('/api/articles/&lt;int:id>/', methods=['GET', 'PUT', 'DELETE'])
+def api_article_detail(id):
+    pass
+
+@app.route('/api/articles/&lt;int:article_id>/comments/', methods=['GET', 'POST'])
+def api_article_comments(article_id):
+    pass
+
+@app.route('/api/articles/&lt;int:article_id>/comments/&lt;int:comment_id>/',
+           methods=['GET', 'PUT', 'DELETE'])
+def api_comment_detail(article_id, comment_id):
+    pass</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="debugging-tips">
+                    <h3>🔧 Отладка URL маршрутизации</h3>
+
+                    <div class="debug-tips">
+                        <h4>Команды для проверки маршрутов</h4>
+                        <pre><code class="language-python"># В Python консоли
+from app import app
+
+# Показать все зарегистрированные маршруты
+for rule in app.url_map.iter_rules():
+    print(f"{rule.rule} -> {rule.endpoint}")
+
+# Проверить соответствие URL
+with app.test_request_context():
+    # Проверить, какой маршрут соответствует URL
+    match = app.url_map.bind('localhost').match('/blog/article/42/')
+    print(f"Matched endpoint: {match}")
+
+    # Сгенерировать URL
+    url = url_for('article_detail', article_id=42)
+    print(f"Generated URL: {url}")
+
+# Flask CLI команда
+# flask routes</code></pre>
+
+                        <h4>Отладка в development режиме</h4>
+                        <pre><code class="language-python"># app.py
+if __name__ == '__main__':
+    # Включить детальную отладку
+    app.run(debug=True, host='0.0.0.0', port=5000)
+
+# Логирование необработанных запросов
+@app.before_request
+def log_request_info():
+    app.logger.debug(f"Request: {request.method} {request.path}")
+
+# Обработка 404 с информацией
+@app.errorhandler(404)
+def not_found_error(error):
+    app.logger.warning(f"404 for {request.path}")
+    return render_template('404.html'), 404</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic3-1-theory.html" class="nav-button prev">← Функции и декораторы представления</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic3-3-theory.html" class="nav-button next">Шаблоны Flask →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Система маршрутизации URL.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>

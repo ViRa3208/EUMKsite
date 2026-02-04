@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Введение в REST API | Flask RESTful</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/json.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#what-is-rest" class="nav-link">Что такое REST</a>
+                    <a href="#principles" class="nav-link">Принципы REST</a>
+                    <a href="#flask-rest" class="nav-link">Flask RESTful</a>
+                    <a href="#first-api" class="nav-link">Первое API</a>
+                    <a href="#serializers" class="nav-link">Сериализация</a>
+                    <a href="#viewsets" class="nav-link">Маршрутизация</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Введение в REST API</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Введение в REST API</h1>
+            <p class="theory-subtitle">Изучаем создание RESTful API с использованием Flask и Flask-RESTful</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Что такое REST -->
+            <section id="what-is-rest" class="content-section">
+                <h2 class="section-heading">📚 Что такое REST API?</h2>
+                <div class="content-box">
+                    <p><strong>REST (Representational State Transfer)</strong> — это архитектурный стиль для создания распределенных систем, основанный на использовании HTTP протокола. REST API позволяет различным приложениям обмениваться данными через HTTP запросы.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Основная идея:</strong> REST рассматривает все данные как ресурсы, доступные через уникальные URL. Каждый ресурс можно получать, создавать, изменять и удалять с помощью стандартных HTTP методов.
+                    </div>
+
+                    <div class="rest-characteristics">
+                        <h3>Характеристики RESTful систем:</h3>
+                        <div class="characteristics-grid">
+                            <div class="characteristic-card">
+                                <h4>🔄 Статусность (Stateless)</h4>
+                                <p>Каждый запрос содержит всю необходимую информацию для его обработки</p>
+                            </div>
+                            <div class="characteristic-card">
+                                <h4>🔗 Единообразие интерфейса</h4>
+                                <p>Стандартные HTTP методы и соглашения об именовании</p>
+                            </div>
+                            <div class="characteristic-card">
+                                <h4>🏗️ Кэшируемость</h4>
+                                <p>Ответы могут быть закэшированы для улучшения производительности</p>
+                            </div>
+                            <div class="characteristic-card">
+                                <h4>🧩 Слоистая архитектура</h4>
+                                <p>Клиент не знает, подключен ли он непосредственно к серверу или через промежуточные узлы</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rest-vs-soap">
+                        <h3>REST vs SOAP: Основные различия</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Характеристика</th>
+                                    <th>REST</th>
+                                    <th>SOAP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Протокол</strong></td>
+                                    <td>HTTP/HTTPS</td>
+                                    <td>HTTP, SMTP, TCP и др.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Формат данных</strong></td>
+                                    <td>JSON, XML, HTML, Plain Text</td>
+                                    <td>Только XML</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Подход</strong></td>
+                                    <td>Архитектурный стиль</td>
+                                    <td>Протокол</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Производительность</strong></td>
+                                    <td>Высокая (легковесный)</td>
+                                    <td>Ниже (тяжелый XML)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Кэширование</strong></td>
+                                    <td>Да (встроено в HTTP)</td>
+                                    <td>Нет</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Использование</strong></td>
+                                    <td>Веб-сервисы, мобильные приложения</td>
+                                    <td>Корпоративные системы, банки</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Принципы REST -->
+            <section id="principles" class="content-section">
+                <h2 class="section-heading">🏗️ Принципы REST архитектуры</h2>
+
+                <div class="rest-principles">
+                    <h3>6 ключевых принципов REST</h3>
+
+                    <div class="principles-grid">
+                        <div class="principle-card">
+                            <div class="principle-number">1</div>
+                            <h4>Единообразный интерфейс</h4>
+                            <p>Стандартные HTTP методы для операций с ресурсами:</p>
+                            <ul>
+                                <li><code>GET</code> - получение ресурса</li>
+                                <li><code>POST</code> - создание ресурса</li>
+                                <li><code>PUT/PATCH</code> - обновление ресурса</li>
+                                <li><code>DELETE</code> - удаление ресурса</li>
+                            </ul>
+                        </div>
+
+                        <div class="principle-card">
+                            <div class="principle-number">2</div>
+                            <h4>Stateless (без состояния)</h4>
+                            <p>Каждый HTTP запрос должен содержать всю необходимую информацию для его обработки. Сервер не хранит состояние клиента между запросами.</p>
+                            <pre><code class="language-http"># Stateless пример
+GET /api/users/123 HTTP/1.1
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json</code></pre>
+                        </div>
+
+                        <div class="principle-card">
+                            <div class="principle-number">3</div>
+                            <h4>Кэшируемость</h4>
+                            <p>Ответы должны явно указывать, можно ли их кэшировать и как долго. Это улучшает производительность.</p>
+                            <pre><code class="language-http">HTTP/1.1 200 OK
+Cache-Control: max-age=3600
+ETag: "33a64df551425fcc55e4d42a148795d9f25f89d4"
+Last-Modified: Wed, 21 Oct 2015 07:28:00 GMT</code></pre>
+                        </div>
+
+                        <div class="principle-card">
+                            <div class="principle-number">4</div>
+                            <h4>Клиент-сервер архитектура</h4>
+                            <p>Четкое разделение ответственности: клиент отвечает за UI/UX, сервер - за хранение данных и бизнес-логику.</p>
+                            <div class="architecture">
+                                <div class="client">Клиент<br>(UI, UX)</div>
+                                <div class="arrow">← HTTP →</div>
+                                <div class="server">Сервер<br>(Данные, Логика)</div>
+                            </div>
+                        </div>
+
+                        <div class="principle-card">
+                            <div class="principle-number">5</div>
+                            <h4>Слоистая система</h4>
+                            <p>Система может состоять из нескольких слоев (прокси, балансировщики, кэш). Клиент не знает о промежуточных слоях.</p>
+                            <div class="layers">
+                                <div class="layer">Клиент</div>
+                                <div class="layer">Прокси</div>
+                                <div class="layer">Балансировщик</div>
+                                <div class="layer">Сервер</div>
+                            </div>
+                        </div>
+
+                        <div class="principle-card">
+                            <div class="principle-number">6</div>
+                            <h4>Code on Demand (опционально)</h4>
+                            <p>Сервер может передавать исполняемый код клиенту (например, JavaScript). Это единственный необязательный принцип.</p>
+                            <pre><code class="language-html">&lt;script src="/api/widget.js"&gt;&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rest-conventions">
+                    <h3>Соглашения REST API</h3>
+
+                    <div class="conventions-grid">
+                        <div class="convention-card">
+                            <h4>Именование ресурсов</h4>
+                            <p>Используйте существительные во множественном числе:</p>
+                            <pre><code>✅ /api/users
+✅ /api/articles
+❌ /api/getUsers
+❌ /api/user_list</code></pre>
+                        </div>
+
+                        <div class="convention-card">
+                            <h4>Иерархия ресурсов</h4>
+                            <p>Вложенные ресурсы через путь:</p>
+                            <pre><code>/api/users/{id}/posts
+/api/users/{id}/posts/{post_id}/comments</code></pre>
+                        </div>
+
+                        <div class="convention-card">
+                            <h4>Фильтрация, сортировка, пагинация</h4>
+                            <p>Через query parameters:</p>
+                            <pre><code>/api/articles?category=tech
+/api/articles?sort=-created_at
+/api/articles?page=2&limit=10</code></pre>
+                        </div>
+
+                        <div class="convention-card">
+                            <h4>Статус коды HTTP</h4>
+                            <p>Используйте правильные статус коды:</p>
+                            <ul>
+                                <li><code>200</code> - Успех</li>
+                                <li><code>201</code> - Создано</li>
+                                <li><code>400</code> - Ошибка клиента</li>
+                                <li><code>404</code> - Не найдено</li>
+                                <li><code>500</code> - Ошибка сервера</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="http-methods-detail">
+                    <h3>HTTP методы в REST</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Метод</th>
+                                <th>Описание</th>
+                                <th>Идемпотентность</th>
+                                <th>Безопасность</th>
+                                <th>Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>GET</strong></td>
+                                <td>Получение ресурса или списка ресурсов</td>
+                                <td>✅ Да</td>
+                                <td>✅ Да</td>
+                                <td><code>GET /api/users</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>POST</strong></td>
+                                <td>Создание нового ресурса</td>
+                                <td>❌ Нет</td>
+                                <td>❌ Нет</td>
+                                <td><code>POST /api/users</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>PUT</strong></td>
+                                <td>Полное обновление ресурса</td>
+                                <td>✅ Да</td>
+                                <td>❌ Нет</td>
+                                <td><code>PUT /api/users/1</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>PATCH</strong></td>
+                                <td>Частичное обновление ресурса</td>
+                                <td>❌ Нет</td>
+                                <td>❌ Нет</td>
+                                <td><code>PATCH /api/users/1</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>DELETE</strong></td>
+                                <td>Удаление ресурса</td>
+                                <td>✅ Да</td>
+                                <td>❌ Нет</td>
+                                <td><code>DELETE /api/users/1</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>HEAD</strong></td>
+                                <td>Получение заголовков ресурса</td>
+                                <td>✅ Да</td>
+                                <td>✅ Да</td>
+                                <td><code>HEAD /api/users</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OPTIONS</strong></td>
+                                <td>Получение доступных методов</td>
+                                <td>✅ Да</td>
+                                <td>✅ Да</td>
+                                <td><code>OPTIONS /api/users</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Flask RESTful -->
+            <section id="flask-rest" class="content-section">
+                <h2 class="section-heading">🚀 Flask и Flask-RESTful</h2>
+
+                <div class="drf-introduction">
+                    <h3>Что такое Flask-RESTful?</h3>
+                    <p><strong>Flask-RESTful</strong> — это расширение для Flask, которое упрощает создание RESTful API. Оно предоставляет удобные абстракции для обработки запросов, валидации данных и маршрутизации.</p>
+
+                    <div class="info-box">
+                        <strong>🎯 Основные возможности Flask-RESTful:</strong> Ресурсы (Resources), Парсинг запросов (reqparse), Маршалинг (marshal), Аутентификация, Документация через Swagger (Flask-RESTX).
+                    </div>
+
+                    <div class="drf-features">
+                        <h4>Преимущества Flask и Flask-RESTful:</h4>
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <h5>🔧 Минималистичный</h5>
+                                <p>Легковесный фреймворк с минимальными настройками</p>
+                            </div>
+                            <div class="feature-card">
+                                <h5>👁️ Гибкая маршрутизация</h5>
+                                <p>Декораторы для определения API endpoints</p>
+                            </div>
+                            <div class="feature-card">
+                                <h5>🛡️ Расширяемость</h5>
+                                <p>Множество расширений для аутентификации, валидации и т.д.</p>
+                            </div>
+                            <div class="feature-card">
+                                <h5>📚 Flask-RESTX</h5>
+                                <p>Автоматическая генерация Swagger документации</p>
+                            </div>
+                            <div class="feature-card">
+                                <h5>🧪 Простота тестирования</h5>
+                                <p>Встроенный тестовый клиент Flask</p>
+                            </div>
+                            <div class="feature-card">
+                                <h5>🔌 Микросервисы</h5>
+                                <p>Идеально подходит для микросервисной архитектуры</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="installation-setup">
+                    <h3>Установка и настройка Flask-RESTful</h3>
+
+                    <div class="code-example">
+                        <h4>1. Установка пакетов</h4>
+                        <pre><code class="language-bash"># Установка Flask и Flask-RESTful
+pip install flask flask-restful
+
+# Для работы с базой данных
+pip install flask-sqlalchemy flask-migrate
+
+# Для аутентификации
+pip install flask-jwt-extended flask-bcrypt
+
+# Для документации Swagger
+pip install flask-restx
+
+# Для CORS поддержки
+pip install flask-cors</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>2. Базовая структура приложения</h4>
+                        <pre><code class="language-python"># app.py
+from flask import Flask
+from flask_restful import Api, Resource
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from flask_cors import CORS
+
+# Инициализация приложения
+app = Flask(__name__)
+api = Api(app)
+CORS(app)  # Включение CORS
+
+# Конфигурация базы данных
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config['SECRET_KEY'] = 'your-secret-key-here'
+
+# Инициализация базы данных
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
+
+# Модель (пример)
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+
+# Ресурс API (пример)
+class UserResource(Resource):
+    def get(self, user_id):
+        return {'message': f'Get user {user_id}'}
+
+    def put(self, user_id):
+        return {'message': f'Update user {user_id}'}
+
+    def delete(self, user_id):
+        return {'message': f'Delete user {user_id}'}
+
+# Регистрация ресурсов
+api.add_resource(UserResource, '/users/&lt;int:user_id>')
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>3. Конфигурация проекта</h4>
+                        <pre><code class="language-python"># config.py
+import os
+from datetime import timedelta
+
+class Config:
+    # Базовые настройки
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
+    DEBUG = False
+    TESTING = False
+
+    # Настройки базы данных
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
+        'sqlite:///app.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Настройки JWT
+    JWT_SECRET_KEY = os.environ.get('JWT_SECRET_KEY') or 'jwt-secret-key'
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)
+
+    # Настройки CORS
+    CORS_ORIGINS = os.environ.get('CORS_ORIGINS', '*').split(',')
+
+    # Лимиты запросов
+    RATELIMIT_DEFAULT = "200 per day, 50 per hour"
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///dev.db'
+
+class ProductionConfig(Config):
+    SECRET_KEY = os.environ['SECRET_KEY']
+    SQLALCHEMY_DATABASE_URI = os.environ['DATABASE_URL']
+
+class TestingConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = 'sqlite:///test.db'</code></pre>
+                    </div>
+                </div>
+
+                <div class="project-structure">
+                    <h3>Структура проекта API на Flask</h3>
+                    <pre><code>flask_api_project/
+├── app.py
+├── config.py
+├── requirements.txt
+├── migrations/
+├── instance/
+└── api/
+    ├── __init__.py
+    ├── models.py          # Модели базы данных
+    ├── resources/         # Ресурсы API
+    │   ├── __init__.py
+    │   ├── users.py
+    │   ├── articles.py
+    │   └── auth.py
+    ├── schemas/          # Схемы валидации/сериализации
+    │   ├── __init__.py
+    │   ├── user_schema.py
+    │   └── article_schema.py
+    ├── auth.py           # Аутентификация и авторизация
+    ├── utils.py          # Вспомогательные функции
+    └── errors.py         # Обработка ошибок</code></pre>
+                </div>
+            </section>
+
+            <!-- Первое API -->
+            <section id="first-api" class="content-section">
+                <h2 class="section-heading">🎯 Создание первого API на Flask</h2>
+
+                <div class="first-api-tutorial">
+                    <h3>Пошаговое создание простого API</h3>
+
+                    <div class="step-by-step">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Создание моделей</h4>
+                                <pre><code class="language-python"># api/models.py
+from flask_sqlalchemy import SQLAlchemy
+from datetime import datetime
+import uuid
+
+db = SQLAlchemy()
+
+def generate_uuid():
+    return str(uuid.uuid4())
+
+class User(db.Model):
+    """Модель пользователя"""
+    __tablename__ = 'users'
+
+    id = db.Column(db.Integer, primary_key=True)
+    public_id = db.Column(db.String(36), unique=True, default=generate_uuid)
+    username = db.Column(db.String(80), unique=True, nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password_hash = db.Column(db.String(128))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    is_active = db.Column(db.Boolean, default=True)
+
+    articles = db.relationship('Article', backref='author', lazy=True)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'public_id': self.public_id,
+            'username': self.username,
+            'email': self.email,
+            'created_at': self.created_at.isoformat(),
+            'article_count': len(self.articles)
+        }
+
+class Article(db.Model):
+    """Модель статьи блога"""
+    __tablename__ = 'articles'
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    author_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    is_published = db.Column(db.Boolean, default=False)
+    views = db.Column(db.Integer, default=0)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'title': self.title,
+            'content': self.content,
+            'author': self.author.to_dict() if self.author else None,
+            'author_id': self.author_id,
+            'created_at': self.created_at.isoformat(),
+            'updated_at': self.updated_at.isoformat(),
+            'is_published': self.is_published,
+            'views': self.views
+        }</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Создание схем валидации</h4>
+                                <pre><code class="language-python"># api/schemas/article_schema.py
+from marshmallow import Schema, fields, validate, validates, ValidationError
+
+class ArticleSchema(Schema):
+    """Схема для валидации и сериализации статей"""
+    id = fields.Int(dump_only=True)
+    title = fields.Str(required=True, validate=validate.Length(min=5, max=200))
+    content = fields.Str(required=True)
+    author_id = fields.Int(required=True, load_only=True)
+    author = fields.Nested('UserSchema', dump_only=True)
+    created_at = fields.DateTime(dump_only=True)
+    updated_at = fields.DateTime(dump_only=True)
+    is_published = fields.Bool()
+    views = fields.Int(dump_only=True)
+
+    @validates('title')
+    def validate_title(self, value):
+        """Кастомная валидация заголовка"""
+        forbidden_words = ['спам', 'реклама', 'мошенничество']
+        for word in forbidden_words:
+            if word in value.lower():
+                raise ValidationError(f'Заголовок содержит запрещенное слово: {word}')
+
+class UserSchema(Schema):
+    """Схема для пользователя"""
+    id = fields.Int(dump_only=True)
+    public_id = fields.Str(dump_only=True)
+    username = fields.Str(required=True, validate=validate.Length(min=3, max=80))
+    email = fields.Email(required=True)
+    password = fields.Str(required=True, load_only=True, validate=validate.Length(min=6))
+    created_at = fields.DateTime(dump_only=True)
+    is_active = fields.Bool(dump_only=True)
+    article_count = fields.Int(dump_only=True)</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Создание ресурсов API</h4>
+                                <pre><code class="language-python"># api/resources/articles.py
+from flask_restful import Resource, reqparse, abort
+from flask import request, jsonify
+from api.models import db, Article, User
+from api.schemas.article_schema import ArticleSchema
+from api.auth import token_required
+
+article_schema = ArticleSchema()
+articles_schema = ArticleSchema(many=True)
+
+class ArticleListResource(Resource):
+    """Ресурс для работы со списком статей"""
+
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('title', type=str, required=True, help='Title is required')
+        self.parser.add_argument('content', type=str, required=True, help='Content is required')
+        self.parser.add_argument('author_id', type=int, required=True, help='Author ID is required')
+        self.parser.add_argument('is_published', type=bool, default=False)
+
+    def get(self):
+        """Получение списка статей"""
+        # Фильтрация
+        author_id = request.args.get('author_id')
+        is_published = request.args.get('is_published')
+        search = request.args.get('search')
+
+        query = Article.query
+
+        if author_id:
+            query = query.filter_by(author_id=author_id)
+        if is_published:
+            query = query.filter_by(is_published=(is_published.lower() == 'true'))
+        if search:
+            query = query.filter(Article.title.ilike(f'%{search}%'))
+
+        # Пагинация
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 10, type=int)
+
+        pagination = query.paginate(page=page, per_page=per_page, error_out=False)
+        articles = pagination.items
+
+        return {
+            'articles': articles_schema.dump(articles),
+            'total': pagination.total,
+            'pages': pagination.pages,
+            'current_page': page
+        }
+
+    @token_required
+    def post(self, current_user):
+        """Создание новой статьи"""
+        args = self.parser.parse_args()
+
+        # Создание статьи
+        article = Article(
+            title=args['title'],
+            content=args['content'],
+            author_id=current_user.id,
+            is_published=args['is_published']
+        )
+
+        db.session.add(article)
+        db.session.commit()
+
+        return article_schema.dump(article), 201
+
+class ArticleResource(Resource):
+    """Ресурс для работы с отдельной статьей"""
+
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('title', type=str)
+        self.parser.add_argument('content', type=str)
+        self.parser.add_argument('is_published', type=bool)
+
+    def get(self, article_id):
+        """Получение статьи по ID"""
+        article = Article.query.get_or_404(article_id)
+
+        # Увеличение счетчика просмотров
+        article.views += 1
+        db.session.commit()
+
+        return article_schema.dump(article)
+
+    @token_required
+    def put(self, article_id, current_user):
+        """Полное обновление статьи"""
+        article = Article.query.get_or_404(article_id)
+
+        # Проверка прав
+        if article.author_id != current_user.id and not current_user.is_admin:
+            abort(403, message="You don't have permission to update this article")
+
+        args = self.parser.parse_args()
+
+        # Обновление полей
+        article.title = args.get('title', article.title)
+        article.content = args.get('content', article.content)
+        article.is_published = args.get('is_published', article.is_published)
+
+        db.session.commit()
+
+        return article_schema.dump(article)
+
+    @token_required
+    def delete(self, article_id, current_user):
+        """Удаление статьи"""
+        article = Article.query.get_or_404(article_id)
+
+        # Проверка прав
+        if article.author_id != current_user.id and not current_user.is_admin:
+            abort(403, message="You don't have permission to delete this article")
+
+        db.session.delete(article)
+        db.session.commit()
+
+        return {'message': 'Article deleted successfully'}, 200
+
+    @token_required
+    def patch(self, article_id, current_user):
+        """Частичное обновление статьи"""
+        article = Article.query.get_or_404(article_id)
+
+        if article.author_id != current_user.id and not current_user.is_admin:
+            abort(403, message="You don't have permission to update this article")
+
+        args = self.parser.parse_args()
+
+        # Обновляем только переданные поля
+        for key, value in args.items():
+            if value is not None:
+                setattr(article, key, value)
+
+        db.session.commit()
+
+        return article_schema.dump(article)</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Аутентификация и авторизация</h4>
+                                <pre><code class="language-python"># api/auth.py
+from functools import wraps
+from flask import request, jsonify
+from flask_jwt_extended import (
+    create_access_token, create_refresh_token,
+    jwt_required, get_jwt_identity, verify_jwt_in_request,
+    get_jwt
+)
+import jwt
+from datetime import datetime, timedelta
+from api.models import User
+import bcrypt
+
+def token_required(f):
+    """Декоратор для проверки JWT токена"""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        verify_jwt_in_request()
+        current_user_id = get_jwt_identity()
+        current_user = User.query.get(current_user_id)
+
+        if not current_user or not current_user.is_active:
+            return jsonify({'message': 'Invalid or expired token'}), 401
+
+        return f(current_user=current_user, *args, **kwargs)
+    return decorated
+
+def admin_required(f):
+    """Декоратор для проверки прав администратора"""
+    @wraps(f)
+    @token_required
+    def decorated(current_user, *args, **kwargs):
+        if not current_user.is_admin:
+            return jsonify({'message': 'Admin access required'}), 403
+        return f(current_user=current_user, *args, **kwargs)
+    return decorated
+
+def hash_password(password):
+    """Хеширование пароля"""
+    salt = bcrypt.gensalt()
+    hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
+    return hashed.decode('utf-8')
+
+def check_password(password, hashed):
+    """Проверка пароля"""
+    return bcrypt.checkpw(password.encode('utf-8'), hashed.encode('utf-8'))
+
+class AuthResource(Resource):
+    """Ресурс для аутентификации"""
+
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('username', type=str, required=True)
+        self.parser.add_argument('password', type=str, required=True)
+
+    def post(self):
+        """Аутентификация пользователя"""
+        args = self.parser.parse_args()
+
+        user = User.query.filter_by(username=args['username']).first()
+
+        if not user or not check_password(args['password'], user.password_hash):
+            return {'message': 'Invalid credentials'}, 401
+
+        if not user.is_active:
+            return {'message': 'Account is disabled'}, 403
+
+        # Создание токенов
+        access_token = create_access_token(
+            identity=user.id,
+            additional_claims={'role': 'admin' if user.is_admin else 'user'}
+        )
+        refresh_token = create_refresh_token(identity=user.id)
+
+        return {
+            'access_token': access_token,
+            'refresh_token': refresh_token,
+            'user': user.to_dict()
+        }, 200</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Настройка маршрутов</h4>
+                                <pre><code class="language-python"># api/__init__.py
+from flask import Blueprint
+from flask_restful import Api
+from .resources.articles import ArticleListResource, ArticleResource
+from .resources.users import UserListResource, UserResource
+from .resources.auth import AuthResource, RefreshTokenResource
+from .resources.admin import AdminResource
+
+# Создание Blueprint для API
+api_bp = Blueprint('api', __name__, url_prefix='/api')
+api = Api(api_bp)
+
+# Регистрация ресурсов
+api.add_resource(ArticleListResource, '/articles/')
+api.add_resource(ArticleResource, '/articles/&lt;int:article_id>')
+api.add_resource(UserListResource, '/users/')
+api.add_resource(UserResource, '/users/&lt;int:user_id>')
+api.add_resource(AuthResource, '/auth/login')
+api.add_resource(RefreshTokenResource, '/auth/refresh')
+api.add_resource(AdminResource, '/admin/stats')
+
+# Дополнительные маршруты
+@api_bp.route('/articles/published/')
+def get_published_articles():
+    """Получение опубликованных статей"""
+    from .models import Article
+    from .schemas.article_schema import articles_schema
+
+    articles = Article.query.filter_by(is_published=True).all()
+    return {'articles': articles_schema.dump(articles)}
+
+@api_bp.route('/articles/&lt;int:article_id>/publish/', methods=['POST'])
+@token_required
+def publish_article(current_user, article_id):
+    """Публикация статьи"""
+    from .models import Article, db
+
+    article = Article.query.get_or_404(article_id)
+
+    if article.author_id != current_user.id and not current_user.is_admin:
+        return {'message': 'Permission denied'}, 403
+
+    article.is_published = True
+    db.session.commit()
+
+    return {'message': 'Article published successfully'}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Главный файл приложения</h4>
+                                <pre><code class="language-python"># app.py
+from flask import Flask, jsonify
+from flask_jwt_extended import JWTManager
+from flask_cors import CORS
+from flask_migrate import Migrate
+from api import api_bp, db
+from api.models import User, Article
+from config import Config
+
+def create_app(config_class=Config):
+    """Фабрика приложений"""
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+
+    # Инициализация расширений
+    db.init_app(app)
+    Migrate(app, db)
+    JWTManager(app)
+    CORS(app)
+
+    # Регистрация Blueprint
+    app.register_blueprint(api_bp)
+
+    # Обработчики ошибок
+    @app.errorhandler(404)
+    def not_found(error):
+        return jsonify({'error': 'Not found'}), 404
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        db.session.rollback()
+        return jsonify({'error': 'Internal server error'}), 500
+
+    @app.errorhandler(400)
+    def bad_request(error):
+        return jsonify({'error': 'Bad request'}), 400
+
+    # CLI команды
+    @app.cli.command('init-db')
+    def init_db():
+        """Инициализация базы данных"""
+        db.create_all()
+        print('Database initialized.')
+
+    @app.cli.command('create-admin')
+    def create_admin():
+        """Создание администратора"""
+        admin = User(
+            username='admin',
+            email='admin@example.com',
+            password_hash=hash_password('admin123'),
+            is_admin=True
+        )
+        db.session.add(admin)
+        db.session.commit()
+        print('Admin user created.')
+
+    return app
+
+if __name__ == '__main__':
+    app = create_app()
+    app.run(debug=True)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="api-testing">
+                    <h3>Тестирование API</h3>
+
+                    <div class="testing-examples">
+                        <div class="test-card">
+                            <h4>1. Использование браузера или Postman</h4>
+                            <p>Тестирование через браузер или Postman:</p>
+                            <pre><code>http://localhost:5000/api/articles/
+http://localhost:5000/api/users/1</code></pre>
+                            <p>Для авторизации добавьте заголовок: <code>Authorization: Bearer YOUR_TOKEN</code></p>
+                        </div>
+
+                        <div class="test-card">
+                            <h4>2. Использование curl</h4>
+                            <pre><code class="language-bash"># Получение списка статей
+curl -X GET http://localhost:5000/api/articles/
+
+# Аутентификация
+curl -X POST http://localhost:5000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username": "admin", "password": "admin123"}'
+
+# Создание статьи с токеном
+curl -X POST http://localhost:5000/api/articles/ \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"title": "Новая статья", "content": "Текст...", "author_id": 1}'
+
+# Обновление статьи
+curl -X PUT http://localhost:5000/api/articles/1 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"title": "Обновленный заголовок"}'
+
+# Удаление статьи
+curl -X DELETE http://localhost:5000/api/articles/1 \
+  -H "Authorization: Bearer YOUR_TOKEN"</code></pre>
+                        </div>
+
+                        <div class="test-card">
+                            <h4>3. Использование Python requests</h4>
+                            <pre><code class="language-python">import requests
+import json
+
+BASE_URL = "http://localhost:5000/api"
+
+# Аутентификация
+def login(username, password):
+    response = requests.post(
+        f"{BASE_URL}/auth/login",
+        json={'username': username, 'password': password}
+    )
+    if response.status_code == 200:
+        data = response.json()
+        return data['access_token']
+    return None
+
+# Примеры запросов
+token = login('admin', 'admin123')
+headers = {
+    'Authorization': f'Bearer {token}',
+    'Content-Type': 'application/json'
+}
+
+# GET запрос
+response = requests.get(f"{BASE_URL}/articles/", headers=headers)
+if response.status_code == 200:
+    articles = response.json()
+    print(f"Найдено статей: {articles['total']}")
+
+# POST запрос
+new_article = {
+    'title': 'Новая статья через API',
+    'content': 'Содержание статьи...',
+    'author_id': 1,
+    'is_published': True
+}
+response = requests.post(
+    f"{BASE_URL}/articles/",
+    headers=headers,
+    json=new_article
+)
+if response.status_code == 201:
+    print("Статья создана!")
+    article_data = response.json()
+
+    # PUT запрос
+    update_data = {'title': 'Обновленный заголовок'}
+    response = requests.put(
+        f"{BASE_URL}/articles/{article_data['id']}",
+        headers=headers,
+        json=update_data
+    )</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="api-responses">
+                    <h3>Примеры ответов API</h3>
+
+                    <div class="response-examples">
+                        <div class="response-card">
+                            <h4>GET /api/articles/ (список)</h4>
+                            <pre><code class="language-json">{
+  "articles": [
+    {
+      "id": 1,
+      "title": "Введение в Flask RESTful",
+      "content": "Полное руководство...",
+      "author": {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@example.com",
+        "created_at": "2024-01-15T10:30:00",
+        "article_count": 5
+      },
+      "created_at": "2024-01-15T10:30:00",
+      "updated_at": "2024-01-16T14:20:00",
+      "is_published": true,
+      "views": 150
+    }
+  ],
+  "total": 42,
+  "pages": 5,
+  "current_page": 1
+}</code></pre>
+                        </div>
+
+                        <div class="response-card">
+                            <h4>POST /api/articles/ (создание)</h4>
+                            <p>Успешный ответ (201 Created):</p>
+                            <pre><code class="language-json">{
+  "id": 3,
+  "title": "Новая статья",
+  "content": "Содержание новой статьи...",
+  "author": {
+    "id": 1,
+    "username": "admin",
+    "email": "admin@example.com",
+    "created_at": "2024-01-15T10:30:00",
+    "article_count": 6
+  },
+  "created_at": "2024-01-17T11:45:00",
+  "updated_at": "2024-01-17T11:45:00",
+  "is_published": false,
+  "views": 0
+}</code></pre>
+
+                            <p>Ошибка валидации (400 Bad Request):</p>
+                            <pre><code class="language-json">{
+  "error": "Bad request",
+  "message": {
+    "title": ["Length must be between 5 and 200."],
+    "content": ["This field is required."]
+  }
+}</code></pre>
+                        </div>
+
+                        <div class="response-card">
+                            <h4>Ошибки API</h4>
+                            <p>404 Not Found:</p>
+                            <pre><code class="language-json">{
+  "error": "Not found",
+  "message": "Article not found"
+}</code></pre>
+
+                            <p>403 Forbidden (нет прав):</p>
+                            <pre><code class="language-json">{
+  "error": "Forbidden",
+  "message": "You don't have permission to update this article"
+}</code></pre>
+
+                            <p>401 Unauthorized (нет аутентификации):</p>
+                            <pre><code class="language-json">{
+  "error": "Unauthorized",
+  "message": "Missing or invalid token"
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Сериализация -->
+            <section id="serializers" class="content-section">
+                <h2 class="section-heading">🔧 Сериализация в Flask-RESTful</h2>
+
+                <div class="serializers-intro">
+                    <h3>Сериализация в Flask</h3>
+                    <p>В Flask-RESTful сериализация данных обычно выполняется с помощью библиотек <strong>Marshmallow</strong> или встроенных методов моделей. Сериализаторы преобразуют сложные типы данных (объекты SQLAlchemy) в JSON и выполняют валидацию входящих данных.</p>
+
+                    <div class="serialization-flow">
+                        <h4>Процесс сериализации/десериализации:</h4>
+                        <div class="flow">
+                            <div class="flow-item">
+                                <div class="flow-box">Модель SQLAlchemy</div>
+                                <div class="flow-arrow">→</div>
+                            </div>
+                            <div class="flow-item">
+                                <div class="flow-box">Схема Marshmallow</div>
+                                <div class="flow-arrow">→</div>
+                            </div>
+                            <div class="flow-item">
+                                <div class="flow-box">JSON/XML</div>
+                                <div class="flow-arrow">↔</div>
+                            </div>
+                            <div class="flow-item">
+                                <div class="flow-box">Клиент</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="serializer-types">
+                    <h3>Методы сериализации в Flask</h3>
+
+                    <div class="serializer-grid">
+                        <div class="serializer-card">
+                            <h4>Marshmallow схемы</h4>
+                            <p>Полнофункциональная сериализация и валидация</p>
+                            <pre><code class="language-python">from marshmallow import Schema, fields, validate
+
+class ProductSchema(Schema):
+    id = fields.Int(dump_only=True)
+    name = fields.Str(required=True, validate=validate.Length(max=100))
+    price = fields.Float(required=True, validate=validate.Range(min=0))
+    category = fields.Str()
+    in_stock = fields.Bool(default=True)
+    created_at = fields.DateTime(dump_only=True)
+
+    # Вложенные схемы
+    supplier = fields.Nested('SupplierSchema', dump_only=True)
+
+# Использование
+schema = ProductSchema()
+data = schema.dump(product)  # Сериализация
+result = schema.load(request.json)  # Десериализация</code></pre>
+                        </div>
+
+                        <div class="serializer-card">
+                            <h4>Методы моделей</h4>
+                            <p>Простые методы в моделях SQLAlchemy</p>
+                            <pre><code class="language-python">class Product(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100))
+    price = db.Column(db.Float)
+
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'name': self.name,
+            'price': self.price,
+            'discounted_price': self.price * 0.9 if self.price > 100 else self.price
+        }
+
+    def to_json(self):
+        import json
+        return json.dumps(self.to_dict(), default=str)
+
+# Использование
+products = Product.query.all()
+result = [p.to_dict() for p in products]</code></pre>
+                        </div>
+
+                        <div class="serializer-card">
+                            <h4>Flask-RESTful marshal</h4>
+                            <p>Встроенная сериализация в Flask-RESTful</p>
+                            <pre><code class="language-python">from flask_restful import fields, marshal
+
+resource_fields = {
+    'id': fields.Integer,
+    'name': fields.String,
+    'price': fields.Float,
+    'url': fields.Url('product_detail'),
+    'category': fields.Nested({
+        'id': fields.Integer,
+        'name': fields.String
+    }),
+    'tags': fields.List(fields.String)
+}
+
+# Сериализация
+product = Product.query.get(1)
+data = marshal(product, resource_fields)
+
+# Для списка
+products = Product.query.all()
+data = marshal(products, resource_fields)</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="serializer-fields">
+                    <h3>Поля Marshmallow</h3>
+
+                    <div class="fields-grid">
+                        <div class="field-card">
+                            <h4>Базовые поля</h4>
+                            <pre><code class="language-python">fields.String(validate=validate.Length(max=100))
+fields.Integer(validate=validate.Range(min=0))
+fields.Float(validate=validate.Range(min=0))
+fields.Boolean()
+fields.DateTime(format='%Y-%m-%d %H:%M:%S')
+fields.Date(format='%Y-%m-%d')
+fields.Time(format='%H:%M:%S')
+fields.Email()
+fields.URL()</code></pre>
+                        </div>
+
+                        <div class="field-card">
+                            <h4>Специальные поля</h4>
+                            <pre><code class="language-python">fields.UUID()
+fields.Decimal(places=2)
+fields.List(fields.String)
+fields.Dict()
+fields.Method('get_full_name')
+fields.Function(lambda obj: obj.price * 0.9)
+fields.Constant('active')
+fields.Raw()  # Любые данные</code></pre>
+                        </div>
+
+                        <div class="field-card">
+                            <h4>Валидаторы</h4>
+                            <pre><code class="language-python">validate.Length(min=1, max=100)
+validate.Range(min=0, max=100)
+validate.OneOf(['active', 'inactive'])
+validate.Email()
+validate.URL()
+validate.Regexp(r'^[A-Z][a-z]*$')
+validate.NoneOf(['admin', 'root'])
+validate.Predicate(lambda x: x > 0)</code></pre>
+                        </div>
+
+                        <div class="field-card">
+                            <h4>Методные поля</h4>
+                            <pre><code class="language-python">class ProductSchema(Schema):
+    name = fields.String()
+    price = fields.Float()
+
+    # Вычисляемое поле
+    tax = fields.Method('calculate_tax')
+    formatted_price = fields.Function(
+        lambda obj: f"${obj.price:.2f}"
+    )
+
+    def calculate_tax(self, obj):
+        return obj.price * 0.2
+
+    # Поле с условием
+    discount = fields.Method(
+        serialize='get_discount',
+        deserialize='load_discount'
+    )
+
+    def get_discount(self, obj):
+        return obj.discount if hasattr(obj, 'discount') else None
+
+    def load_discount(self, value):
+        return float(value)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Маршрутизация -->
+            <section id="viewsets" class="content-section">
+                <h2 class="section-heading">👁️ Ресурсы и Маршрутизация</h2>
+
+                <div class="viewsets-intro">
+                    <h3>Ресурсы в Flask-RESTful</h3>
+                    <p><strong>Ресурсы (Resources)</strong> — это классы в Flask-RESTful, которые представляют собой конечные точки API. Каждый метод класса (get, post, put, delete, patch) обрабатывает соответствующий HTTP метод для данного ресурса.</p>
+
+                    <div class="info-box">
+                        <strong>🎯 Преимущества Resources:</strong> Чистая организация кода, автоматическая обработка HTTP методов, встроенная валидация, удобное тестирование.
+                    </div>
+                </div>
+
+                <div class="viewset-types">
+                    <h3>Типы ресурсов и маршрутизация</h3>
+
+                    <div class="viewset-grid">
+                        <div class="viewset-card">
+                            <h4>Базовый ресурс</h4>
+                            <p>Простейший Resource с методами</p>
+                            <pre><code class="language-python">from flask_restful import Resource
+
+class UserResource(Resource):
+    def get(self, user_id):
+        user = User.query.get_or_404(user_id)
+        return user.to_dict()
+
+    def put(self, user_id):
+        user = User.query.get_or_404(user_id)
+        data = request.get_json()
+        # Обновление пользователя
+        return user.to_dict()
+
+    def delete(self, user_id):
+        user = User.query.get_or_404(user_id)
+        db.session.delete(user)
+        db.session.commit()
+        return {'message': 'User deleted'}
+
+# Регистрация
+api.add_resource(UserResource, '/users/&lt;int:user_id>')</code></pre>
+                        </div>
+
+                        <div class="viewset-card">
+                            <h4>Ресурс списка</h4>
+                            <p>Для работы с коллекциями</p>
+                            <pre><code class="language-python">class UserListResource(Resource):
+    def get(self):
+        users = User.query.all()
+        return [user.to_dict() for user in users]
+
+    def post(self):
+        data = request.get_json()
+        user = User(**data)
+        db.session.add(user)
+        db.session.commit()
+        return user.to_dict(), 201
+
+# Регистрация
+api.add_resource(UserListResource, '/users/')</code></pre>
+                        </div>
+
+                        <div class="viewset-card">
+                            <h4>Ресурс с reqparse</h4>
+                            <p>С встроенной валидацией запросов</p>
+                            <pre><code class="language-python">from flask_restful import reqparse
+
+class ProductResource(Resource):
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('name', type=str, required=True)
+        self.parser.add_argument('price', type=float, required=True)
+        self.parser.add_argument('category', type=str)
+        self.parser.add_argument('in_stock', type=bool, default=True)
+
+    def post(self):
+        args = self.parser.parse_args()
+        product = Product(**args)
+        db.session.add(product)
+        db.session.commit()
+        return product.to_dict(), 201</code></pre>
+                        </div>
+
+                        <div class="viewset-card">
+                            <h4>Вложенные ресурсы</h4>
+                            <p>Иерархические ресурсы</p>
+                            <pre><code class="language-python">class UserPostsResource(Resource):
+    def get(self, user_id):
+        user = User.query.get_or_404(user_id)
+        posts = Post.query.filter_by(user_id=user_id).all()
+        return [post.to_dict() for post in posts]
+
+    def post(self, user_id):
+        data = request.get_json()
+        post = Post(user_id=user_id, **data)
+        db.session.add(post)
+        db.session.commit()
+        return post.to_dict(), 201
+
+class PostCommentsResource(Resource):
+    def get(self, user_id, post_id):
+        comments = Comment.query.filter_by(
+            user_id=user_id, post_id=post_id
+        ).all()
+        return [c.to_dict() for c in comments]
+
+# Регистрация вложенных ресурсов
+api.add_resource(UserPostsResource, '/users/&lt;int:user_id>/posts/')
+api.add_resource(PostCommentsResource,
+                 '/users/&lt;int:user_id>/posts/&lt;int:post_id>/comments/')</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="routers-section">
+                    <h3>Маршрутизация в Flask</h3>
+
+                    <div class="router-types">
+                        <div class="router-card">
+                            <h4>Blueprint для API</h4>
+                            <p>Организация API в модули</p>
+                            <pre><code class="language-python"># Создание Blueprint
+api_v1 = Blueprint('api_v1', __name__, url_prefix='/api/v1')
+
+# Регистрация ресурсов в Blueprint
+api = Api(api_v1)
+api.add_resource(UserResource, '/users/&lt;int:user_id>')
+api.add_resource(UserListResource, '/users/')
+
+# Дополнительные маршруты в Blueprint
+@api_v1.route('/stats/')
+def get_stats():
+    return {'users': User.query.count(), 'posts': Post.query.count()}
+
+# Регистрация Blueprint в приложении
+app.register_blueprint(api_v1)</code></pre>
+                        </div>
+
+                        <div class="router-card">
+                            <h4>Динамическая маршрутизация</h4>
+                            <p>URL с параметрами и конвертерами</p>
+                            <pre><code class="language-python"># Разные типы параметров
+api.add_resource(Resource, '/path/&lt;int:id>')
+api.add_resource(Resource, '/path/&lt;string:name>')
+api.add_resource(Resource, '/path/&lt;float:price>')
+api.add_resource(Resource, '/path/&lt;uuid:uuid>')
+api.add_resource(Resource, '/path/&lt;path:filepath>')
+
+# Несколько параметров
+api.add_resource(Resource, '/users/&lt;int:user_id>/posts/&lt;int:post_id>')
+
+# Опциональные параметры
+@api_v1.route('/search/&lt;query>/')
+@api_v1.route('/search/&lt;query>/&lt;int:page>')
+def search(query, page=1):
+    return {'query': query, 'page': page}</code></pre>
+                        </div>
+
+                        <div class="router-card">
+                            <h4>Кастомные маршруты</h4>
+                            <p>Дополнительные методы и действия</p>
+                            <pre><code class="language-python">class ArticleResource(Resource):
+    # Стандартные методы
+    def get(self, article_id): ...
+    def put(self, article_id): ...
+    def delete(self, article_id): ...
+
+    # Дополнительные методы
+    def patch(self, article_id):
+        """Частичное обновление"""
+        return {'method': 'PATCH'}
+
+    def post(self, article_id):
+        """Действие над статьей (не создание)"""
+        return {'action': 'post to existing resource'}
+
+# Отдельные маршруты для действий
+@api_v1.route('/articles/&lt;int:article_id>/publish/', methods=['POST'])
+@token_required
+def publish_article(current_user, article_id):
+    article = Article.query.get_or_404(article_id)
+    article.is_published = True
+    db.session.commit()
+    return {'message': 'Published'}
+
+@api_v1.route('/articles/&lt;int:article_id>/like/', methods=['POST'])
+def like_article(article_id):
+    article = Article.query.get_or_404(article_id)
+    article.likes += 1
+    db.session.commit()
+    return {'likes': article.likes}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-actions">
+                    <h3>Расширенные возможности маршрутизации</h3>
+
+                    <div class="code-example">
+                        <pre><code class="language-python"># Версионирование API
+api_v1 = Blueprint('api_v1', __name__, url_prefix='/api/v1')
+api_v2 = Blueprint('api_v2', __name__, url_prefix='/api/v2')
+
+# API v1 (устаревшее)
+@api_v1.route('/users/')
+def get_users_v1():
+    return {'users': []}
+
+# API v2 (новое)
+@api_v2.route('/users/')
+def get_users_v2():
+    return {'users': [], 'metadata': {'version': '2.0'}}
+
+# Группировка ресурсов
+class UserAPI(Resource):
+    def get(self, user_id): ...
+    def put(self, user_id): ...
+
+class UserListAPI(Resource):
+    def get(self): ...
+    def post(self): ...
+
+# Регистрация группы
+api.add_resource(UserAPI, '/users/&lt;int:user_id>')
+api.add_resource(UserListAPI, '/users/')
+
+# Маршруты для поиска и фильтрации
+@api_v1.route('/articles/search/')
+def search_articles():
+    query = request.args.get('q', '')
+    category = request.args.get('category')
+    author = request.args.get('author')
+    page = request.args.get('page', 1, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+
+    # Построение запроса
+    base_query = Article.query
+
+    if query:
+        base_query = base_query.filter(
+            db.or_(
+                Article.title.ilike(f'%{query}%'),
+                Article.content.ilike(f'%{query}%')
+            )
+        )
+
+    if category:
+        base_query = base_query.filter_by(category=category)
+
+    if author:
+        base_query = base_query.filter_by(author_id=author)
+
+    # Пагинация
+    pagination = base_query.paginate(page=page, per_page=per_page)
+
+    return {
+        'articles': [a.to_dict() for a in pagination.items],
+        'total': pagination.total,
+        'pages': pagination.pages,
+        'current_page': page
+    }
+
+# WebSocket endpoint (с Flask-SocketIO)
+@socketio.on('chat_message')
+def handle_chat_message(data):
+    emit('chat_message', data, broadcast=True)
+
+# GraphQL endpoint (с Flask-GraphQL)
+@app.route('/graphql', methods=['POST'])
+def graphql():
+    data = request.get_json()
+    result = schema.execute(
+        data['query'],
+        variable_values=data.get('variables')
+    )
+    return jsonify(result.data)</code></pre>
+                    </div>
+
+                    <div class="action-urls">
+                        <h4>Примеры созданных URL:</h4>
+                        <ul>
+                            <li><code>GET /api/v1/users/</code> - список пользователей (v1)</li>
+                            <li><code>GET /api/v2/users/</code> - список пользователей (v2)</li>
+                            <li><code>POST /api/articles/1/publish/</code> - публикация статьи</li>
+                            <li><code>POST /api/articles/1/like/</code> - лайк статьи</li>
+                            <li><code>GET /api/articles/search/?q=django</code> - поиск статей</li>
+                            <li><code>GET /api/users/1/posts/</code> - посты пользователя</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic4-3-theory.html" class="nav-button prev">← Работа с файлами</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Введение в REST API.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>

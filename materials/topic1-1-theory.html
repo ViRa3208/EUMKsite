@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 1.1 - Философия и преимущества Flask | Веб-разработка на Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#what-is-flask" class="nav-link">Что такое Flask</a>
+                    <a href="#philosophy" class="nav-link">Философия Flask</a>
+                    <a href="#advantages" class="nav-link">Преимущества</a>
+                    <a href="#architecture" class="nav-link">Архитектура</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="#">Раздел 1</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Тема 1.1</span>
+        </div>
+
+        <!-- Заголовок темы -->
+        <header class="theory-header">
+            <h1 class="theory-title">Тема 1.1: Философия и преимущества Flask</h1>
+            <p class="theory-subtitle">Знакомство с микрофреймворком, принципы разработки, история и сферы применения</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Секция 1: Что такое Flask -->
+            <section id="what-is-flask" class="content-section">
+                <h2 class="section-heading">Что такое Flask?</h2>
+                
+                <div class="text-content">
+                    <p><strong>Flask</strong> — это легковесный веб-фреймворк на языке Python, который следует философии "минимализма" и "расширяемости". Фреймворк был создан в 2010 году Армином Ронахером и является частью проекта Pallets.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Интересный факт:</strong> Flask был разработан как первоапрельская шутка, но оказался настолько удачной идеей, что стал полноценным проектом. Название "Flask" (колба) связано с идеей "микросервисов" и химическими экспериментами.
+                    </div>
+
+                    <p>Flask предоставляет только базовый функционал для веб-разработки, позволяя разработчикам добавлять именно те компоненты, которые нужны для конкретного проекта. Это делает его идеальным выбором для небольших приложений, API и микросервисов.</p>
+
+                    <div class="image-container">
+                        <img src="../images/flask-logo.svg" alt="Логотип Flask" class="theory-image">
+                        <p class="image-caption">Рис. 1.1 - Логотип фреймворка Flask</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 2: Философия Flask -->
+            <section id="philosophy" class="content-section">
+                <h2 class="section-heading">Философия Flask</h2>
+                
+                <div class="text-content">
+                    <h3>Ключевые принципы разработки:</h3>
+                    
+                    <ul class="content-list">
+                        <li><strong>Минимализм и простота</strong> — Flask предоставляет только самое необходимое, оставляя выбор инструментов разработчику</li>
+                        <li><strong>"Сделай сам" (DIY)</strong> — вы сами решаете, какие компоненты и библиотеки использовать</li>
+                        <li><strong>Гибкость и расширяемость</strong> — можно легко добавлять любые нужные функции через расширения</li>
+                        <li><strong>Удобство разработки</strong> — минимальная конфигурация, быстрый старт проекта</li>
+                        <li><strong>Явное лучше неявного</strong> — код должен быть понятным и предсказуемым</li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Важно:</strong> Flask отлично подходит для небольших и средних проектов, API и микросервисов. Для крупных монолитных приложений с большим количеством стандартных компонентов могут быть более подходящие "полноценные" фреймворки.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 3: Преимущества Flask -->
+            <section id="advantages" class="content-section">
+                <h2 class="section-heading">Преимущества Flask</h2>
+                
+                <div class="text-content">
+                    <p>Основные преимущества, которые делают Flask популярным выбором для веб-разработки:</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h4>🚀 Быстрый старт</h4>
+                            <p>Можно создать работающее приложение всего в несколько строк кода</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>⚡ Легковесность</h4>
+                            <p>Маленький размер и минимальные зависимости</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🔧 Гибкость</h4>
+                            <p>Выбирайте только те компоненты, которые нужны вашему проекту</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>📚 Богатая экосистема</h4>
+                            <p>Огромное количество расширений для любых задач</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🐍 Мощь Python</h4>
+                            <p>Все преимущества Python: читаемость, большое сообщество, богатые библиотеки</p>
+                        </div>
+                        <div class="feature-card">
+                            <h4>🎯 Идеален для API</h4>
+                            <p>Отличная поддержка REST API и микросервисной архитектуры</p>
+                        </div>
+                    </div>
+
+                    <h3>Кто использует Flask?</h3>
+                    
+                    <div class="companies-list">
+                        <div class="company-item">
+                            <strong>LinkedIn</strong> — некоторые внутренние сервисы и API
+                        </div>
+                        <div class="company-item">
+                            <strong>Pinterest</strong> — первоначальная версия была на Flask
+                        </div>
+                        <div class="company-item">
+                            <strong>Netflix</strong> — используется для некоторых микросервисов
+                        </div>
+                        <div class="company-item">
+                            <strong>Uber</strong> — отдельные внутренние инструменты
+                        </div>
+                        <div class="company-item">
+                            <strong>Airbnb</strong> — некоторые сервисы и прототипы
+                        </div>
+                        <div class="company-item">
+                            <strong>MIT</strong> — образовательные проекты и курсы
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 4: Архитектура Flask -->
+            <section id="architecture" class="content-section">
+                <h2 class="section-heading">Архитектура Flask</h2>
+                
+                <div class="text-content">
+                    <p>Flask использует архитектуру на основе декораторов и функций, что делает его очень простым и понятным:</p>
+
+                    <div class="architecture-diagram">
+                        <div class="architecture-component">
+                            <h4>Маршрутизация (Routing)</h4>
+                            <p>Определение URL-адресов и их обработчиков через декораторы</p>
+                            <pre><code class="language-python">@app.route('/')
+def home():
+    return 'Главная страница'</code></pre>
+                        </div>
+                        
+                        <div class="architecture-component">
+                            <h4>Представления (Views)</h4>
+                            <p>Функции, обрабатывающие запросы и возвращающие ответы</p>
+                            <pre><code class="language-python">@app.route('/user/<username>')
+def show_user(username):
+    return f'Пользователь: {username}'</code></pre>
+                        </div>
+                        
+                        <div class="architecture-component">
+                            <h4>Шаблоны (Templates)</h4>
+                            <p>Jinja2 для динамической генерации HTML</p>
+                            <pre><code class="language-html"><!-- templates/home.html -->
+{% extends "base.html" %}
+{% block content %}
+  <h1>Привет, {{ name }}!</h1>
+{% endblock %}</code></pre>
+                        </div>
+
+                        <div class="architecture-component">
+                            <h4>Расширения (Extensions)</h4>
+                            <p>Дополнительные возможности через плагины</p>
+                            <pre><code class="language-python"># Flask-SQLAlchemy для работы с БД
+# Flask-Login для аутентификации
+# Flask-WTF для форм</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>💡 Ключевое отличие:</strong> В отличие от Django с его "батарейками включены", Flask следует принципу "микроядра" — предоставляет только минимальный функционал, а все дополнительные возможности добавляются через расширения по мере необходимости.
+                    </div>
+
+                    <h3>Рабочий процесс (Workflow):</h3>
+                    <ol class="content-list numbered">
+                        <li>Пользователь отправляет HTTP-запрос на URL</li>
+                        <li>Flask находит соответствующий обработчик по маршруту</li>
+                        <li>Выполняется функция-представление (view function)</li>
+                        <li>Функция может работать с базой данных, API, файлами</li>
+                        <li>Данные передаются в шаблон Jinja2 (если нужно)</li>
+                        <li>Формируется HTTP-ответ (HTML, JSON, файл и т.д.)</li>
+                        <li>Ответ отправляется пользователю</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Секция 5: Первый пример кода -->
+            <section id="first-example" class="content-section">
+                <h2 class="section-heading">Первый пример: Минимальное приложение</h2>
+                
+                <div class="text-content">
+                    <p>Давайте посмотрим на минимальный пример Flask-приложения:</p>
+
+                    <div class="code-example">
+                        <h4>Минимальное Flask приложение (app.py)</h4>
+                        <pre><code class="language-python">from flask import Flask
+
+# Создание экземпляра приложения
+app = Flask(__name__)
+
+# Определение маршрута и обработчика
+@app.route('/')
+def hello_world():
+    """Простая функция, возвращающая 'Hello, World!'"""
+    return 'Hello, World!'
+
+@app.route('/time')
+def current_time():
+    """Показывает текущее время"""
+    from datetime import datetime
+    now = datetime.now()
+    return f"Текущее время: {now.strftime('%H:%M:%S')}"
+
+@app.route('/user/&lt;username&gt;')
+def show_user(username):
+    """Динамический маршрут с параметром"""
+    return f'Привет, {username}!'
+
+# Запуск приложения
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                        <p><strong>Для запуска:</strong> Сохраните код в файл <code>app.py</code> и выполните <code>python app.py</code></p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Более сложный пример с шаблонами</h4>
+                        <pre><code class="language-python">from flask import Flask, render_template, request, redirect, url_for
+from datetime import datetime
+
+app = Flask(__name__)
+
+# Главная страница с шаблоном
+@app.route('/')
+def home_page():
+    context = {
+        'title': 'Главная страница',
+        'message': 'Добро пожаловать в Flask!',
+        'year': datetime.now().year,
+        'users': ['Анна', 'Борис', 'Виктор']
+    }
+    return render_template('home.html', **context)
+
+# Обработка POST-запросов
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        # Обработка данных формы
+        return redirect(url_for('home_page'))
+    return render_template('login.html')
+
+# API endpoint
+@app.route('/api/data')
+def api_data():
+    return {
+        'status': 'success',
+        'data': [1, 2, 3, 4, 5],
+        'timestamp': datetime.now().isoformat()
+    }
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Структура проекта Flask</h4>
+                        <pre><code class="language-bash"># Базовая структура проекта:
+my_flask_app/
+├── app.py                    # Основной файл приложения
+├── requirements.txt          # Зависимости проекта
+├── config.py                # Конфигурация приложения
+├── .env                     # Переменные окружения
+├── .gitignore
+│
+├── static/                  # Статические файлы
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── main.js
+│   └── images/
+│
+└── templates/               # Шаблоны Jinja2
+    ├── base.html           # Базовый шаблон
+    ├── home.html           # Главная страница
+    ├── login.html          # Страница входа
+    └── includes/           # Включаемые шаблоны
+        └── header.html</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Файл зависимостей (requirements.txt)</h4>
+                        <pre><code class="language-bash"># Основные зависимости Flask проекта
+Flask==2.3.3
+python-dotenv==1.0.0
+
+# Популярные расширения Flask
+Flask-SQLAlchemy==3.0.5        # ORM для работы с БД
+Flask-WTF==1.1.1               # Формы и валидация
+Flask-Login==0.6.2             # Аутентификация пользователей
+Flask-Migrate==4.0.4           # Миграции базы данных
+Flask-CORS==4.0.0              # CORS для API
+Flask-RESTful==0.3.10          # REST API фреймворк
+Flask-JWT-Extended==4.5.3      # JWT аутентификация</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 6: Сравнение Flask и Django -->
+            <section id="comparison" class="content-section">
+                <h2 class="section-heading">Flask vs Django: Когда что выбирать?</h2>
+                
+                <div class="text-content">
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Критерий</th>
+                                    <th>Flask</th>
+                                    <th>Django</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Философия</strong></td>
+                                    <td>Минимализм, "сделай сам"</td>
+                                    <td>"Батарейки включены"</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Сложность</strong></td>
+                                    <td>Проще для начинающих</td>
+                                    <td>Более крутая кривая обучения</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Гибкость</strong></td>
+                                    <td>Высокая, выбор архитектуры за вами</td>
+                                    <td>Стандартизированная архитектура</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Размер проекта</strong></td>
+                                    <td>Идеален для малых/средних проектов, API</td>
+                                    <td>Лучше для крупных монолитов</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Скорость разработки</strong></td>
+                                    <td>Быстрый старт, медленнее на больших проектах</td>
+                                    <td>Медленный старт, быстрее на больших проектах</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Сообщество</strong></td>
+                                    <td>Большое, много расширений</td>
+                                    <td>Огромное, множество готовых решений</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Лучшее для</strong></td>
+                                    <td>API, микросервисы, прототипы, небольшие сайты</td>
+                                    <td>Корпоративные приложения, CMS, большие проекты</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>🎯 Рекомендация:</strong> Начинайте с Flask если вы новичок в веб-разработке, создаете API или небольшой проект. Выбирайте Django если вам нужен полноценный фреймворк со всем готовым для большого корпоративного приложения.
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Панель навигации между темами -->
+        <div class="theory-navigation">
+            <a href="../index.html" class="nav-button prev">← На главную</a>
+            <a href="topic1-2-theory.html" class="nav-button next">Следующая тема: Настройка окружения →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-разработка на Flask". Материал подготовлен для учебных целей.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+</body>
+</html>
+[file content end]

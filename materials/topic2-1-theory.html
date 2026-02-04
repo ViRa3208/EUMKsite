@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модели Flask и SQLAlchemy | Фреймворк Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#overview" class="nav-link">Обзор</a>
+                    <a href="#models" class="nav-link">Модели</a>
+                    <a href="#orm" class="nav-link">SQLAlchemy</a>
+                    <a href="#migrations" class="nav-link">Миграции</a>
+                    <a href="#examples" class="nav-link">Примеры</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic1-questions.html">Введение в Flask</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Модели и SQLAlchemy</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Модели Flask и система SQLAlchemy ORM</h1>
+            <p class="theory-subtitle">Раздел 2: Работа с данными в Flask</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section id="overview" class="content-section">
+                <h2 class="section-heading">📚 Введение в модели Flask с SQLAlchemy</h2>
+                <div class="text-content">
+                    <p>В Flask работа с данными осуществляется через SQLAlchemy — мощную ORM (Object-Relational Mapping) для Python. SQLAlchemy позволяет работать с базами данных как с Python-объектами, что значительно упрощает разработку.</p>
+                    
+                    <div class="info-box">
+                        <strong>📌 Основные принципы:</strong>
+                        <ul>
+                            <li>Каждая модель соответствует таблице в базе данных</li>
+                            <li>Атрибуты класса соответствуют колонкам таблицы</li>
+                            <li>Объекты модели соответствуют строкам в таблице</li>
+                            <li>SQLAlchemy автоматически генерирует SQL-запросы</li>
+                            <li>Flask-SQLAlchemy предоставляет удобную интеграцию с Flask</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Создание моделей -->
+            <section id="models" class="content-section">
+                <h2 class="section-heading">🗂️ Создание моделей с Flask-SQLAlchemy</h2>
+                
+                <div class="text-content">
+                    <h3>Настройка SQLAlchemy в Flask</h3>
+                    
+                    <div class="code-example">
+                        <h4>Инициализация Flask-SQLAlchemy</h4>
+                        <pre><code class="language-python"># app/__init__.py
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+
+db = SQLAlchemy()
+migrate = Migrate()
+
+def create_app(config_class='config.Config'):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    
+    # Инициализация SQLAlchemy
+    db.init_app(app)
+    migrate.init_app(app, db)
+    
+    return app</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Файл конфигурации config.py</h4>
+                        <pre><code class="language-python"># config.py
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
+    
+    # Настройки базы данных
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
+        'sqlite:///app.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ECHO = True  # Вывод SQL запросов в консоль (для разработки)</code></pre>
+                    </div>
+
+                    <h3>Базовый пример модели блога</h3>
+                    
+                    <div class="code-example">
+                        <h4>app/models.py</h4>
+                        <pre><code class="language-python">from datetime import datetime
+from . import db
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
+
+# Ассоциативная таблица для связи многие-ко-многим
+post_tags = db.Table('post_tags',
+    db.Column('post_id', db.Integer, db.ForeignKey('post.id'), primary_key=True),
+    db.Column('tag_id', db.Integer, db.ForeignKey('tag.id'), primary_key=True)
+)
+
+class User(db.Model, UserMixin):
+    """Модель пользователя"""
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    email = db.Column(db.String(120), unique=True, nullable=False, index=True)
+    password_hash = db.Column(db.String(256))
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    is_active = db.Column(db.Boolean, default=True)
+    is_admin = db.Column(db.Boolean, default=False)
+    
+    # Связи
+    posts = db.relationship('Post', backref='author', lazy='dynamic')
+    comments = db.relationship('Comment', backref='author', lazy='dynamic')
+    
+    def set_password(self, password):
+        """Хеширование пароля"""
+        self.password_hash = generate_password_hash(password)
+    
+    def check_password(self, password):
+        """Проверка пароля"""
+        return check_password_hash(self.password_hash, password)
+    
+    def __repr__(self):
+        return f'&lt;User {self.username}>'
+
+class Category(db.Model):
+    """Модель категории статей"""
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    slug = db.Column(db.String(100), unique=True, nullable=False)
+    description = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    # Связи
+    posts = db.relationship('Post', backref='category', lazy='dynamic')
+    
+    def __repr__(self):
+        return f'&lt;Category {self.name}>'
+
+class Post(db.Model):
+    """Модель статьи блога"""
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    slug = db.Column(db.String(200), unique=True, nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    excerpt = db.Column(db.String(300))
+    author_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    category_id = db.Column(db.Integer, db.ForeignKey('category.id'), nullable=False)
+    status = db.Column(db.String(20), default='draft', nullable=False)  # draft, published, archived
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    published_at = db.Column(db.DateTime)
+    views = db.Column(db.Integer, default=0)
+    
+    # Связи
+    tags = db.relationship('Tag', secondary=post_tags, 
+                          backref=db.backref('posts', lazy='dynamic'))
+    comments = db.relationship('Comment', backref='post', lazy='dynamic',
+                              cascade='all, delete-orphan')
+    
+    def __repr__(self):
+        return f'&lt;Post {self.title}>'
+    
+    def publish(self):
+        """Публикация статьи"""
+        self.status = 'published'
+        self.published_at = datetime.utcnow()
+    
+    @property
+    def is_published(self):
+        """Проверка, опубликована ли статья"""
+        return self.status == 'published' and self.published_at is not None
+
+class Tag(db.Model):
+    """Модель тега"""
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(50), nullable=False, unique=True)
+    slug = db.Column(db.String(50), nullable=False, unique=True)
+    
+    def __repr__(self):
+        return f'&lt;Tag {self.name}>'
+
+class Comment(db.Model):
+    """Модель комментария"""
+    id = db.Column(db.Integer, primary_key=True)
+    post_id = db.Column(db.Integer, db.ForeignKey('post.id'), nullable=False)
+    author_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    is_approved = db.Column(db.Boolean, default=False)
+    
+    def __repr__(self):
+        return f'&lt;Comment {self.id}>'</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Типы полей SQLAlchemy -->
+            <section id="field-types" class="content-section">
+                <h2 class="section-heading">🏷️ Типы полей SQLAlchemy</h2>
+                
+                <div class="table-container">
+                    <table class="theory-table">
+                        <thead>
+                            <tr>
+                                <th>Тип поля</th>
+                                <th>Описание</th>
+                                <th>Пример SQLAlchemy</th>
+                                <th>Эквивалент SQL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>String</code></td>
+                                <td>Строковое поле с ограничением длины</td>
+                                <td><code>db.String(100)</code></td>
+                                <td><code>VARCHAR(100)</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>Text</code></td>
+                                <td>Текстовое поле большой длины</td>
+                                <td><code>db.Text()</code></td>
+                                <td><code>TEXT</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>Integer</code></td>
+                                <td>Целочисленное поле</td>
+                                <td><code>db.Integer()</code></td>
+                                <td><code>INTEGER</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>Boolean</code></td>
+                                <td>Логическое поле</td>
+                                <td><code>db.Boolean()</code></td>
+                                <td><code>BOOLEAN</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>DateTime</code></td>
+                                <td>Поле даты и времени</td>
+                                <td><code>db.DateTime()</code></td>
+                                <td><code>DATETIME</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>Float</code></td>
+                                <td>Число с плавающей точкой</td>
+                                <td><code>db.Float()</code></td>
+                                <td><code>FLOAT</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>Numeric</code></td>
+                                <td>Точные десятичные числа</td>
+                                <td><code>db.Numeric(10, 2)</code></td>
+                                <td><code>NUMERIC(10, 2)</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>ForeignKey</code></td>
+                                <td>Внешний ключ</td>
+                                <td><code>db.ForeignKey('user.id')</code></td>
+                                <td><code>FOREIGN KEY</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Работа с SQLAlchemy ORM -->
+            <section id="orm" class="content-section">
+                <h2 class="section-heading">🔍 Работа с SQLAlchemy ORM</h2>
+                
+                <div class="text-content">
+                    <h3>Основные операции CRUD</h3>
+                    
+                    <div class="code-example">
+                        <h4>Создание объектов (Create)</h4>
+                        <pre><code class="language-python"># Создание пользователя
+user = User(username='john', email='john@example.com')
+user.set_password('password123')
+db.session.add(user)
+db.session.commit()
+
+# Создание категории
+category = Category(name='Программирование', slug='programming')
+db.session.add(category)
+db.session.commit()
+
+# Создание статьи
+post = Post(
+    title='Первая статья',
+    slug='first-post',
+    content='Текст статьи...',
+    author_id=user.id,
+    category_id=category.id,
+    status='published'
+)
+db.session.add(post)
+db.session.commit()</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Чтение данных (Read)</h4>
+                        <pre><code class="language-python"># Получить все статьи
+posts = Post.query.all()
+
+# Получить опубликованные статьи
+published_posts = Post.query.filter_by(status='published').all()
+
+# Получить конкретную статью
+post = Post.query.get(1)  # по ID
+post = Post.query.filter_by(slug='first-post').first()
+
+# Сортировка и ограничение
+recent_posts = Post.query.order_by(Post.created_at.desc()).limit(5).all()
+
+# Сложные запросы с join
+from sqlalchemy import func
+
+# Статьи с количеством комментариев
+posts_with_comments = db.session.query(
+    Post, 
+    func.count(Comment.id).label('comment_count')
+).outerjoin(Comment).group_by(Post.id).all()
+
+# Поиск по нескольким полям
+search_results = Post.query.filter(
+    db.or_(
+        Post.title.ilike('%python%'),
+        Post.content.ilike('%python%')
+    ),
+    Post.status == 'published'
+).all()</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Обновление данных (Update)</h4>
+                        <pre><code class="language-python"># Обновление одного объекта
+post = Post.query.get(1)
+post.title = 'Обновленный заголовок'
+post.views += 1
+db.session.commit()
+
+# Массовое обновление
+Post.query.filter_by(status='draft').update({'status': 'published'})
+db.session.commit()
+
+# Использование SQLAlchemy Core для производительности
+from sqlalchemy import update
+stmt = update(Post).where(Post.views < 10).values(views=Post.views + 1)
+db.session.execute(stmt)
+db.session.commit()</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Удаление данных (Delete)</h4>
+                        <pre><code class="language-python"># Удаление одного объекта
+post = Post.query.get(1)
+db.session.delete(post)
+db.session.commit()
+
+# Массовое удаление (осторожно!)
+Post.query.filter_by(status='archived').delete()
+db.session.commit()
+
+# Каскадное удаление (если настроено в модели)
+user = User.query.get(1)
+db.session.delete(user)  # удалит все связанные посты и комментарии
+db.session.commit()</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Работа с отношениями</h4>
+                        <pre><code class="language-python"># Получить все статьи пользователя
+user = User.query.get(1)
+user_posts = user.posts.all()
+
+# Добавить тег к статье
+post = Post.query.get(1)
+tag = Tag(name='Python', slug='python')
+post.tags.append(tag)
+db.session.commit()
+
+# Получить статьи по категории
+category = Category.query.filter_by(slug='programming').first()
+programming_posts = category.posts.all()
+
+# Пагинация
+page = request.args.get('page', 1, type=int)
+posts = Post.query.filter_by(status='published')\
+    .order_by(Post.published_at.desc())\
+    .paginate(page=page, per_page=10, error_out=False)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Миграции -->
+            <section id="migrations" class="content-section">
+                <h2 class="section-heading">🔄 Миграции базы данных с Flask-Migrate</h2>
+                
+                <div class="text-content">
+                    <p>Flask-Migrate предоставляет систему миграций для управления изменениями схемы базы данных.</p>
+                    
+                    <div class="code-example">
+                        <h4>Настройка Flask-Migrate</h4>
+                        <pre><code class="language-python"># app/__init__.py
+from flask_migrate import Migrate
+from .models import db
+
+migrate = Migrate()
+
+def create_app():
+    app = Flask(__name__)
+    # ... конфигурация ...
+    db.init_app(app)
+    migrate.init_app(app, db)
+    return app</code></pre>
+                    </div>
+                    
+                    <div class="code-example">
+                        <h4>Команды для работы с миграциями</h4>
+                        <pre><code class="language-bash"># Инициализация системы миграций
+flask db init
+
+# Создание миграции после изменения моделей
+flask db migrate -m "Initial migration"
+
+# Применение миграций к базе данных
+flask db upgrade
+
+# Просмотр истории миграций
+flask db history
+
+# Откат на одну миграцию назад
+flask db downgrade
+
+# Откат к конкретной версии
+flask db downgrade abc123
+
+# Создание миграции для заполнения данных
+flask db migrate -m "Add initial categories"</code></pre>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>📌 Лучшие практики миграций:</strong>
+                        <ul>
+                            <li>Всегда создавайте миграции после изменения моделей</li>
+                            <li>Тестируйте миграции на тестовой базе данных</li>
+                            <li>Используйте <code>flask db migrate</code> а не редактируйте миграции вручную</li>
+                            <li>Храните миграции в системе контроля версий</li>
+                            <li>Создавайте резервные копии перед применением миграций на продакшне</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Практические примеры -->
+            <section id="examples" class="content-section">
+                <h2 class="section-heading">💡 Продвинутые примеры</h2>
+                
+                <div class="code-example">
+                    <h4>Пример 1: Гибридные свойства и методы</h4>
+                    <pre><code class="language-python">from sqlalchemy.ext.hybrid import hybrid_property
+from sqlalchemy import select, func
+
+class Post(db.Model):
+    # ... базовые поля ...
+    
+    @hybrid_property
+    def word_count(self):
+        """Количество слов в статье"""
+        return len(self.content.split())
+    
+    @word_count.expression
+    def word_count(cls):
+        """Выражение для запроса количества слов"""
+        return func.length(cls.content) - func.length(func.replace(cls.content, ' ', '')) + 1
+    
+    @property
+    def reading_time(self):
+        """Время чтения статьи (приблизительно)"""
+        words_per_minute = 200
+        return max(1, self.word_count // words_per_minute)
+    
+    def increment_views(self):
+        """Увеличить счетчик просмотров"""
+        self.views = Post.views + 1
+        db.session.commit()</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>Пример 2: События модели (hooks)</h4>
+                    <pre><code class="language-python">from datetime import datetime
+
+class Post(db.Model):
+    # ... поля ...
+    
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # Автоматически генерируем slug из заголовка
+        if not self.slug and self.title:
+            from slugify import slugify
+            self.slug = slugify(self.title)
+    
+    def before_insert(self):
+        """Вызывается перед вставкой в БД"""
+        if self.status == 'published' and not self.published_at:
+            self.published_at = datetime.utcnow()
+    
+    def after_update(self):
+        """Вызывается после обновления"""
+        # Отправляем уведомление подписчикам
+        if self.status == 'published':
+            self.notify_subscribers()</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>Пример 3: Сложные запросы с подзапросами</h4>
+                    <pre><code class="language-python">from sqlalchemy import desc, case, literal_column
+
+# Статьи с последним комментарием
+subquery = db.session.query(
+    Comment.post_id,
+    func.max(Comment.created_at).label('last_comment')
+).group_by(Comment.post_id).subquery()
+
+posts_with_last_comment = db.session.query(
+    Post,
+    subquery.c.last_comment
+).outerjoin(subquery, Post.id == subquery.c.post_id)\
+ .order_by(desc(subquery.c.last_comment))\
+ .all()
+
+# Рейтинг статей на основе просмотров и комментариев
+popular_posts = db.session.query(
+    Post,
+    (Post.views * 0.7 + func.count(Comment.id) * 0.3).label('score')
+).outerjoin(Comment)\
+ .group_by(Post.id)\
+ .order_by(desc('score'))\
+ .limit(10)\
+ .all()</code></pre>
+                </div>
+
+                <div class="code-example">
+                    <h4>Пример 4: Транзакции и обработка ошибок</h4>
+                    <pre><code class="language-python">from sqlalchemy.exc import SQLAlchemyError
+
+def create_post_with_tags(title, content, tag_names):
+    """Создание статьи с тегами в транзакции"""
+    try:
+        # Начало транзакции
+        with db.session.begin():
+            # Создание статьи
+            post = Post(title=title, content=content, status='draft')
+            db.session.add(post)
+            
+            # Создание или получение тегов
+            for tag_name in tag_names:
+                tag = Tag.query.filter_by(name=tag_name).first()
+                if not tag:
+                    tag = Tag(name=tag_name, slug=tag_name.lower().replace(' ', '-'))
+                    db.session.add(tag)
+                post.tags.append(tag)
+            
+            # Транзакция автоматически коммитится при успешном выполнении
+            return post
+    
+    except SQLAlchemyError as e:
+        # Автоматический откат при ошибке
+        db.session.rollback()
+        print(f"Ошибка при создании статьи: {e}")
+        return None</code></pre>
+                </div>
+            </section>
+
+            <!-- Оптимизация производительности -->
+            <section id="optimization" class="content-section">
+                <h2 class="section-heading">⚡ Оптимизация производительности</h2>
+                
+                <div class="text-content">
+                    <div class="code-example">
+                        <h4>Предотвращение проблемы N+1 запросов</h4>
+                        <pre><code class="language-python"># ПЛОХО: N+1 запросов
+posts = Post.query.all()
+for post in posts:
+    print(post.author.username)  # отдельный запрос для каждого автора
+
+# ХОРОШО: eager loading
+from sqlalchemy.orm import joinedload, selectinload
+
+# Использование joinedload для ForeignKey
+posts = Post.query.options(joinedload(Post.author)).all()
+
+# Использование selectinload для Many-to-Many
+posts = Post.query.options(selectinload(Post.tags)).all()
+
+# Комбинированная загрузка
+posts = Post.query.options(
+    joinedload(Post.author),
+    joinedload(Post.category),
+    selectinload(Post.tags),
+    selectinload(Post.comments).joinedload(Comment.author)
+).all()</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Индексы для производительности</h4>
+                        <pre><code class="language-python">class Post(db.Model):
+    # ... поля ...
+    
+    __table_args__ = (
+        # Составной индекс для частых запросов
+        db.Index('idx_post_status_published', 'status', 'published_at'),
+        
+        # Индекс для поиска
+        db.Index('idx_post_title_search', db.func.lower(Post.title)),
+        
+        # Уникальный индекс
+        db.UniqueConstraint('slug', name='uq_post_slug'),
+    )</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic1-questions.html" class="nav-button prev">← Вопросы по Flask</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic2-questions.html" class="nav-button next">Вопросы по моделям →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Модели и SQLAlchemy.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+</body>
+</html>
+[file content end]

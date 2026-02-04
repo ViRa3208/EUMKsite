@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вопросы и задания - Раздел 5 | Базы данных в Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/sql.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#questions" class="nav-link">Вопросы</a>
+                    <a href="#exercises" class="nav-link">Упражнения</a>
+                    <a href="#example" class="nav-link">Пример решения</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Вопросы и задания к разделу 5</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Вопросы и задания</h1>
+            <p class="theory-subtitle">Раздел 5: Работа с базами данных в Flask</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Секция с вопросами -->
+            <section id="questions" class="content-section">
+                <h2 class="section-heading">📝 Контрольные вопросы</h2>
+                
+                <div class="questions-container">
+                    <!-- Вопрос 1 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">1</span>
+                            <h3 class="question-text">Что такое ORM и какие преимущества он предоставляет при работе с базами данных в Flask?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">2</span>
+                            <h3 class="question-text">Как настроить подключение к базе данных в Flask приложении? Какие параметры подключения являются обязательными?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">3</span>
+                            <h3 class="question-text">Какие типы отношений между таблицами поддерживает SQLAlchemy и как их реализовать?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">4</span>
+                            <h3 class="question-text">Что такое миграции базы данных и зачем они нужны? Как работать с Flask-Migrate?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">5</span>
+                            <h3 class="question-text">Как выполнять CRUD операции (Create, Read, Update, Delete) с использованием SQLAlchemy?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 6 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">6</span>
+                            <h3 class="question-text">Что такое сессии в SQLAlchemy и как правильно управлять транзакциями?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 7 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">7</span>
+                            <h3 class="question-text">Как выполнять сложные запросы с использованием фильтрации, сортировки, джойнов и агрегатных функций?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 8 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">8</span>
+                            <h3 class="question-text">Как оптимизировать запросы к базе данных и избежать проблемы N+1 запросов?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 9 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">9</span>
+                            <h3 class="question-text">Какие методы обеспечения безопасности при работе с базами данных необходимо реализовать?</h3>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 10 -->
+                    <div class="question-item">
+                        <div class="question-header">
+                            <span class="question-number">10</span>
+                            <h3 class="question-text">Как организовать работу с несколькими базами данных в одном Flask приложении?</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция с упражнениями -->
+            <section id="exercises" class="content-section">
+                <h2 class="section-heading">💻 Упражнения для самостоятельной работы</h2>
+                
+                <div class="exercises-container">
+                    <!-- Упражнение 1 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 1</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Создайте систему управления библиотекой книг с использованием SQLAlchemy:</p>
+                            <ul>
+                                <li>Модели: Книга (название, автор, год издания, ISBN, жанр)</li>
+                                <li>Модели: Автор (имя, фамилия, дата рождения, биография)</li>
+                                <li>Модели: Читатель (имя, email, дата регистрации)</li>
+                                <li>Реализуйте отношение "многие-ко-многим" между книгами и авторами</li>
+                                <li>Реализуйте отношение "один-ко-многим" для истории выдачи книг читателям</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 2 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 2</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Реализуйте систему электронной коммерции с товарами и заказами:</p>
+                            <ul>
+                                <li>Модели: Товар (название, описание, цена, категория, количество на складе)</li>
+                                <li>Модели: Заказ (номер, дата, статус, общая сумма)</li>
+                                <li>Модели: Позиция заказа (товар, количество, цена на момент покупки)</li>
+                                <li>Реализуйте каскадное удаление и обновление связанных записей</li>
+                                <li>Добавьте индексы для часто запрашиваемых полей</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 3 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 3</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Создайте систему блога со сложными запросами:</p>
+                            <ul>
+                                <li>Реализуйте пагинацию статей с сортировкой по дате</li>
+                                <li>Создайте запрос для получения популярных статей (по количеству просмотров)</li>
+                                <li>Реализуйте поиск статей по ключевым словам в заголовке и содержании</li>
+                                <li>Создайте агрегатные запросы: количество статей по месяцам, по авторам</li>
+                                <li>Оптимизируйте запросы с использованием <code>select_related</code> и <code>prefetch_related</code></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 4 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 4</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Реализуйте систему миграций и версионирования базы данных:</p>
+                            <ul>
+                                <li>Создайте первоначальные миграции для всех моделей</li>
+                                <li>Добавьте новое поле в существующую модель и создайте миграцию</li>
+                                <li>Измените тип существующего поля с сохранением данных</li>
+                                <li>Создайте кастомную миграцию для заполнения базы тестовыми данными</li>
+                                <li>Реализуйте откат миграций при необходимости</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Упражнение 5 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Упражнение 5</span>
+                        </div>
+                        <div class="exercise-description">
+                            <p>Оптимизация и безопасность работы с БД:</p>
+                            <ul>
+                                <li>Реализуйте кэширование часто запрашиваемых данных</li>
+                                <li>Настройте пул соединений с базой данных</li>
+                                <li>Реализуйте защиту от SQL-инъекций во всех запросах</li>
+                                <li>Создайте резервное копирование базы данных</li>
+                                <li>Реализуйте мониторинг производительности запросов</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📌 Задание:</strong> Выполните не менее трёх из предложенных упражнений и представьте решение. Для каждого упражнения создайте отдельную ветку в git и сделайте коммиты с понятными сообщениями.
+                </div>
+            </section>
+
+            <!-- Пример решения -->
+            <section id="example" class="content-section">
+                <h2 class="section-heading">🎯 Пример решения упражнения 1</h2>
+                
+                <div class="solution-container">
+                    <div class="solution-description">
+                        <p>Ниже представлено решение упражнения 1: система управления библиотекой книг</p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>1. Конфигурация базы данных (config.py)</h4>
+                        <pre><code class="language-python">import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
+    
+    # Настройки базы данных
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
+        'sqlite:///library.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ECHO = os.environ.get('SQLALCHEMY_ECHO', 'False').lower() == 'true'
+    
+    # Настройки пула соединений
+    SQLALCHEMY_POOL_SIZE = 10
+    SQLALCHEMY_MAX_OVERFLOW = 20
+    SQLALCHEMY_POOL_RECYCLE = 300  # переподключение через 5 минут
+    
+    # Пути для загрузки файлов
+    UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'uploads')
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>2. Инициализация приложения (__init__.py)</h4>
+                        <pre><code class="language-python">from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from config import Config
+
+db = SQLAlchemy()
+migrate = Migrate()
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    
+    # Инициализация расширений
+    db.init_app(app)
+    migrate.init_app(app, db)
+    
+    # Регистрация Blueprint'ов
+    from app.main import bp as main_bp
+    app.register_blueprint(main_bp)
+    
+    from app.books import bp as books_bp
+    app.register_blueprint(books_bp)
+    
+    from app.authors import bp as authors_bp
+    app.register_blueprint(authors_bp)
+    
+    # Создание таблиц при первом запуске
+    with app.app_context():
+        db.create_all()
+    
+    return app</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>3. Модели базы данных (models.py)</h4>
+                        <pre><code class="language-python">from datetime import datetime
+from . import db
+
+# Ассоциативная таблица для связи многие-ко-многим
+book_authors = db.Table('book_authors',
+    db.Column('book_id', db.Integer, db.ForeignKey('book.id'), primary_key=True),
+    db.Column('author_id', db.Integer, db.ForeignKey('author.id'), primary_key=True)
+)
+
+class Book(db.Model):
+    """Модель книги"""
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False, index=True)
+    isbn = db.Column(db.String(13), unique=True, nullable=False)
+    publication_year = db.Column(db.Integer, nullable=False)
+    genre = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    cover_image = db.Column(db.String(255), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Отношения
+    authors = db.relationship('Author', secondary=book_authors, 
+                             back_populates='books', lazy='dynamic')
+    borrow_records = db.relationship('BorrowRecord', back_populates='book', 
+                                     cascade='all, delete-orphan')
+    
+    def __repr__(self):
+        return f'&lt;Book {self.title}>'
+
+class Author(db.Model):
+    """Модель автора"""
+    id = db.Column(db.Integer, primary_key=True)
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
+    birth_date = db.Column(db.Date, nullable=True)
+    biography = db.Column(db.Text, nullable=True)
+    country = db.Column(db.String(100), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    # Отношения
+    books = db.relationship('Book', secondary=book_authors, 
+                           back_populates='authors', lazy='dynamic')
+    
+    def __repr__(self):
+        return f'&lt;Author {self.first_name} {self.last_name}>'
+    
+    @property
+    def full_name(self):
+        return f'{self.first_name} {self.last_name}'
+
+class Reader(db.Model):
+    """Модель читателя"""
+    id = db.Column(db.Integer, primary_key=True)
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False, index=True)
+    phone = db.Column(db.String(20), nullable=True)
+    registration_date = db.Column(db.DateTime, default=datetime.utcnow)
+    is_active = db.Column(db.Boolean, default=True)
+    
+    # Отношения
+    borrow_records = db.relationship('BorrowRecord', back_populates='reader',
+                                     cascade='all, delete-orphan')
+    
+    def __repr__(self):
+        return f'&lt;Reader {self.first_name} {self.last_name}>'
+
+class BorrowRecord(db.Model):
+    """Модель записи о выдаче книги"""
+    id = db.Column(db.Integer, primary_key=True)
+    book_id = db.Column(db.Integer, db.ForeignKey('book.id'), nullable=False)
+    reader_id = db.Column(db.Integer, db.ForeignKey('reader.id'), nullable=False)
+    borrow_date = db.Column(db.DateTime, default=datetime.utcnow)
+    return_date = db.Column(db.DateTime, nullable=True)
+    due_date = db.Column(db.DateTime, nullable=False)
+    status = db.Column(db.String(20), default='borrowed', 
+                      nullable=False, index=True)  # borrowed, returned, overdue
+    
+    # Отношения
+    book = db.relationship('Book', back_populates='borrow_records')
+    reader = db.relationship('Reader', back_populates='borrow_records')
+    
+    def __repr__(self):
+        return f'&lt;BorrowRecord Book:{self.book_id} Reader:{self.reader_id}>'</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>4. CRUD операции с книгами (books/views.py)</h4>
+                        <pre><code class="language-python">from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
+from flask_login import login_required
+from sqlalchemy import or_, func
+from datetime import datetime, timedelta
+from .. import db
+from ..models import Book, Author, BorrowRecord, Reader
+from ..forms import BookForm, SearchForm
+
+books_bp = Blueprint('books', __name__, url_prefix='/books')
+
+@books_bp.route('/')
+def list():
+    """Список всех книг с пагинацией"""
+    page = request.args.get('page', 1, type=int)
+    genre = request.args.get('genre')
+    year = request.args.get('year')
+    
+    query = Book.query
+    
+    # Фильтрация по жанру
+    if genre:
+        query = query.filter_by(genre=genre)
+    
+    # Фильтрация по году
+    if year:
+        query = query.filter_by(publication_year=year)
+    
+    # Пагинация с оптимизацией запросов
+    books = query.options(
+        db.joinedload(Book.authors)
+    ).order_by(Book.title).paginate(
+        page=page, per_page=20, error_out=False
+    )
+    
+    # Получение уникальных жанров и годов для фильтров
+    genres = db.session.query(Book.genre).distinct().all()
+    years = db.session.query(Book.publication_year).distinct().order_by(
+        Book.publication_year.desc()
+    ).all()
+    
+    return render_template('books/list.html', 
+                         books=books,
+                         genres=[g[0] for g in genres],
+                         years=[y[0] for y in years])
+
+@books_bp.route('/&lt;int:book_id>/')
+def detail(book_id):
+    """Детальная информация о книге"""
+    book = Book.query.options(
+        db.joinedload(Book.authors),
+        db.joinedload(Book.borrow_records).joinedload(BorrowRecord.reader)
+    ).get_or_404(book_id)
+    
+    # Похожие книги
+    similar_books = Book.query.filter(
+        Book.genre == book.genre,
+        Book.id != book.id
+    ).limit(5).all()
+    
+    return render_template('books/detail.html', 
+                         book=book, 
+                         similar_books=similar_books)
+
+@books_bp.route('/create/', methods=['GET', 'POST'])
+@login_required
+def create():
+    """Создание новой книги"""
+    form = BookForm()
+    
+    if form.validate_on_submit():
+        try:
+            book = Book(
+                title=form.title.data,
+                isbn=form.isbn.data,
+                publication_year=form.publication_year.data,
+                genre=form.genre.data,
+                description=form.description.data
+            )
+            
+            # Добавление авторов
+            for author_id in form.authors.data:
+                author = Author.query.get(author_id)
+                if author:
+                    book.authors.append(author)
+            
+            db.session.add(book)
+            db.session.commit()
+            
+            flash('Книга успешно добавлена!', 'success')
+            return redirect(url_for('books.detail', book_id=book.id))
+        
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Ошибка при добавлении книги: {str(e)}', 'danger')
+    
+    return render_template('books/form.html', form=form, title='Добавление книги')
+
+@books_bp.route('/&lt;int:book_id>/edit/', methods=['GET', 'POST'])
+@login_required
+def edit(book_id):
+    """Редактирование книги"""
+    book = Book.query.get_or_404(book_id)
+    form = BookForm(obj=book)
+    
+    if form.validate_on_submit():
+        try:
+            book.title = form.title.data
+            book.isbn = form.isbn.data
+            book.publication_year = form.publication_year.data
+            book.genre = form.genre.data
+            book.description = form.description.data
+            
+            # Обновление авторов
+            book.authors = []
+            for author_id in form.authors.data:
+                author = Author.query.get(author_id)
+                if author:
+                    book.authors.append(author)
+            
+            db.session.commit()
+            flash('Книга успешно обновлена!', 'success')
+            return redirect(url_for('books.detail', book_id=book.id))
+        
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Ошибка при обновлении книги: {str(e)}', 'danger')
+    
+    # Установка выбранных авторов
+    form.authors.data = [author.id for author in book.authors]
+    
+    return render_template('books/form.html', 
+                         form=form, 
+                         book=book,
+                         title='Редактирование книги')
+
+@books_bp.route('/&lt;int:book_id>/delete/', methods=['POST'])
+@login_required
+def delete(book_id):
+    """Удаление книги"""
+    book = Book.query.get_or_404(book_id)
+    
+    try:
+        db.session.delete(book)
+        db.session.commit()
+        flash('Книга успешно удалена!', 'success')
+    
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Ошибка при удалении книги: {str(e)}', 'danger')
+    
+    return redirect(url_for('books.list'))
+
+@books_bp.route('/search/', methods=['GET', 'POST'])
+def search():
+    """Поиск книг"""
+    form = SearchForm()
+    results = []
+    
+    if form.validate_on_submit():
+        query = form.query.data
+        
+        # Поиск по названию, ISBN, автору или описанию
+        results = Book.query.join(Book.authors).filter(
+            or_(
+                Book.title.ilike(f'%{query}%'),
+                Book.isbn.ilike(f'%{query}%'),
+                Book.description.ilike(f'%{query}%'),
+                Author.first_name.ilike(f'%{query}%'),
+                Author.last_name.ilike(f'%{query}%')
+            )
+        ).options(
+            db.joinedload(Book.authors)
+        ).order_by(Book.title).all()
+    
+    return render_template('books/search.html', form=form, results=results)
+
+@books_bp.route('/&lt;int:book_id>/borrow/', methods=['POST'])
+@login_required
+def borrow(book_id):
+    """Выдача книги читателю"""
+    book = Book.query.get_or_404(book_id)
+    reader_id = request.form.get('reader_id')
+    
+    if not reader_id:
+        flash('Выберите читателя', 'warning')
+        return redirect(url_for('books.detail', book_id=book_id))
+    
+    # Проверка, не выдана ли уже книга
+    active_borrow = BorrowRecord.query.filter_by(
+        book_id=book_id,
+        status='borrowed'
+    ).first()
+    
+    if active_borrow:
+        flash('Эта книга уже выдана другому читателю', 'warning')
+        return redirect(url_for('books.detail', book_id=book_id))
+    
+    try:
+        borrow_record = BorrowRecord(
+            book_id=book_id,
+            reader_id=reader_id,
+            borrow_date=datetime.utcnow(),
+            due_date=datetime.utcnow() + timedelta(days=14),  # срок 2 недели
+            status='borrowed'
+        )
+        
+        db.session.add(borrow_record)
+        db.session.commit()
+        
+        flash('Книга успешно выдана!', 'success')
+    
+    except Exception as e:
+        db.session.rollback()
+        flash(f'Ошибка при выдаче книги: {str(e)}', 'danger')
+    
+    return redirect(url_for('books.detail', book_id=book_id))
+
+@books_bp.route('/api/statistics/')
+def statistics():
+    """API для получения статистики библиотеки"""
+    try:
+        # Общее количество книг
+        total_books = db.session.query(func.count(Book.id)).scalar()
+        
+        # Количество книг по жанрам
+        books_by_genre = db.session.query(
+            Book.genre, func.count(Book.id)
+        ).group_by(Book.genre).all()
+        
+        # Количество авторов
+        total_authors = db.session.query(func.count(Author.id)).scalar()
+        
+        # Количество читателей
+        total_readers = db.session.query(func.count(Reader.id)).scalar()
+        
+        # Книги в выдаче
+        borrowed_books = db.session.query(func.count(BorrowRecord.id)).filter_by(
+            status='borrowed'
+        ).scalar()
+        
+        return jsonify({
+            'total_books': total_books,
+            'books_by_genre': dict(books_by_genre),
+            'total_authors': total_authors,
+            'total_readers': total_readers,
+            'borrowed_books': borrowed_books
+        })
+    
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>5. Создание миграций</h4>
+                        <pre><code class="language-bash"># Инициализация системы миграций
+flask db init
+
+# Создание начальной миграции
+flask db migrate -m "Initial migration"
+
+# Применение миграций
+flask db upgrade
+
+# Создание миграции для добавления нового поля
+flask db migrate -m "Add cover_image field to Book"
+
+# Откат последней миграции
+flask db downgrade</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>6. SQL запросы через SQLAlchemy</h4>
+                        <pre><code class="language-python"># Примеры сложных запросов
+
+# 1. Получение книг с авторами (решение проблемы N+1)
+books = Book.query.options(
+    db.joinedload(Book.authors)
+).all()
+
+# 2. Агрегатные запросы
+from sqlalchemy import func
+
+# Количество книг по годам
+books_by_year = db.session.query(
+    Book.publication_year,
+    func.count(Book.id)
+).group_by(Book.publication_year).order_by(Book.publication_year).all()
+
+# 3. Сложная фильтрация с джойнами
+popular_books = Book.query.join(BorrowRecord).filter(
+    BorrowRecord.borrow_date >= datetime.utcnow() - timedelta(days=30)
+).group_by(Book.id).order_by(
+    func.count(BorrowRecord.id).desc()
+).limit(10).all()
+
+# 4. Транзакции с обработкой ошибок
+from sqlalchemy.exc import SQLAlchemyError
+
+try:
+    # Начало транзакции
+    with db.session.begin():
+        book = Book(title="Новая книга", isbn="1234567890123")
+        db.session.add(book)
+        
+        author = Author(first_name="Иван", last_name="Иванов")
+        db.session.add(author)
+        
+        book.authors.append(author)
+        # Транзакция будет автоматически зафиксирована при успешном выполнении
+        
+except SQLAlchemyError as e:
+    # Автоматический откат при ошибке
+    flash(f'Ошибка при сохранении: {str(e)}', 'danger')
+
+# 5. Сырые SQL запросы (если необходимо)
+result = db.session.execute(
+    "SELECT * FROM book WHERE publication_year > :year",
+    {'year': 2000}
+)
+books = [dict(row) for row in result]</code></pre>
+                    </div>
+
+                    <div class="info-box success">
+                        <strong>✅ Лучшие практики работы с базами данных в Flask:</strong>
+                        <ul>
+                            <li>Всегда используйте параметризованные запросы для защиты от SQL-инъекций</li>
+                            <li>Используйте <code>joinedload()</code> и <code>selectinload()</code> для оптимизации запросов</li>
+                            <li>Реализуйте обработку ошибок и откат транзакций</li>
+                            <li>Используйте миграции для управления изменениями схемы БД</li>
+                            <li>Настройте индексы для часто запрашиваемых полей</li>
+                            <li>Используйте пагинацию для больших наборов данных</li>
+                            <li>Реализуйте кэширование результатов сложных запросов</li>
+                            <li>Настройте пул соединений для улучшения производительности</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic5-1-theory.html" class="nav-button prev">← К материалам раздела 5</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic6-1-theory.html" class="nav-button next">К материалам раздела 6 →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Упражнения для самостоятельной работы.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>
+[file content end]

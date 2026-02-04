@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Функции и декораторы представления | Flask Views</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#function-views" class="nav-link">Функции</a>
+                    <a href="#class-views" class="nav-link">Классы</a>
+                    <a href="#blueprints" class="nav-link">Blueprint</a>
+                    <a href="#decorators" class="nav-link">Декораторы</a>
+                    <a href="#examples" class="nav-link">Примеры</a>
+                    <a href="#best-practices" class="nav-link">Практики</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Функции и декораторы представления</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Функции и декораторы представления</h1>
+            <p class="theory-subtitle">Изучаем различные подходы к созданию представлений во Flask</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section class="content-section">
+                <h2 class="section-heading">📚 Введение в представления Flask</h2>
+                <div class="content-box">
+                    <p><strong>Представления (Views)</strong> во Flask — это функции, которые обрабатывают HTTP-запросы и возвращают HTTP-ответы. В отличие от Django, Flask использует декораторы для маршрутизации и более гибкий подход к созданию веб-приложений.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Основная задача представлений:</strong> Принять HTTP-запрос, обработать его (часто с использованием моделей), и вернуть HTTP-ответ (HTML страницу, JSON данные, редирект и т.д.).
+                    </div>
+
+                    <div class="views-comparison">
+                        <div class="view-type">
+                            <h3>Функциональные представления</h3>
+                            <ul>
+                                <li>✅ Простые и понятные</li>
+                                <li>✅ Лёгкие для небольших задач</li>
+                                <li>✅ Прямой доступ к request/response</li>
+                                <li>✅ Гибкость в использовании декораторов</li>
+                                <li>❌ Повторение кода для схожих представлений</li>
+                            </ul>
+                        </div>
+
+                        <div class="view-type">
+                            <h3>Классовые представления (расширения)</h3>
+                            <ul>
+                                <li>✅ Повторное использование кода</li>
+                                <li>✅ Наследование и миксины (через расширения)</li>
+                                <li>✅ Разделение ответственности (методы)</li>
+                                <li>❌ Требуют установки дополнительных расширений</li>
+                                <li>❌ Менее распространены в экосистеме Flask</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Функциональные представления -->
+            <section id="function-views" class="content-section">
+                <h2 class="section-heading">🔧 Функциональные представления</h2>
+
+                <div class="definition-box">
+                    <h3>Базовая структура представлений Flask</h3>
+                    <p>Во Flask представления — это обычные Python-функции, декорированные с помощью <code>@app.route()</code>.</p>
+
+                    <div class="code-example">
+                        <pre><code class="language-python"># app/views.py или app.py
+from flask import Flask, render_template, jsonify, request
+from .models import Article
+
+app = Flask(__name__)
+
+@app.route('/')
+def home_page():
+    """Простое представление для домашней страницы"""
+    return "Добро пожаловать на главную страницу!"
+
+@app.route('/articles/')
+def article_list():
+    """Список статей"""
+    articles = Article.query.filter_by(is_published=True).all()
+    return render_template('blog/article_list.html', articles=articles)
+
+@app.route('/article/&lt;int:article_id>/')
+def article_detail(article_id):
+    """Детальная страница статьи"""
+    article = Article.query.get_or_404(article_id)
+    return render_template('blog/article_detail.html', article=article)</code></pre>
+                    </div>
+
+                    <h4>Обработка различных HTTP методов</h4>
+                    <div class="code-example">
+                        <pre><code class="language-python">@app.route('/article/create/', methods=['GET', 'POST'])
+def create_article():
+    """Обработка GET и POST запросов"""
+    if request.method == 'POST':
+        # Обработка формы создания статьи
+        title = request.form.get('title')
+        content = request.form.get('content')
+
+        article = Article(
+            title=title,
+            content=content,
+            author=current_user
+        )
+        db.session.add(article)
+        db.session.commit()
+        return f"Статья '{article.title}' создана!"
+
+    # GET запрос - показать форму
+    return render_template('blog/create_article.html')</code></pre>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Полный пример с формой</h3>
+                    <pre><code class="language-python">from flask import Flask, render_template, redirect, url_for, flash, request
+from flask_login import login_required, current_user
+from .models import Article, db
+from .forms import ArticleForm
+
+app = Flask(__name__)
+
+@app.route('/article/create/', methods=['GET', 'POST'])
+@login_required
+def article_create():
+    """Создание новой статьи"""
+    form = ArticleForm()
+    if form.validate_on_submit():
+        article = Article(
+            title=form.title.data,
+            content=form.content.data,
+            author=current_user
+        )
+        db.session.add(article)
+        db.session.commit()
+        flash('Статья успешно создана!', 'success')
+        return redirect(url_for('article_detail', article_id=article.id))
+
+    return render_template('blog/article_form.html', form=form)
+
+@app.route('/article/&lt;int:article_id>/edit/', methods=['GET', 'POST'])
+@login_required
+def article_update(article_id):
+    """Редактирование существующей статьи"""
+    article = Article.query.get_or_404(article_id)
+
+    # Проверка прав доступа
+    if article.author != current_user:
+        abort(403)
+
+    form = ArticleForm(obj=article)
+    if form.validate_on_submit():
+        form.populate_obj(article)
+        db.session.commit()
+        flash('Статья успешно обновлена!', 'success')
+        return redirect(url_for('article_detail', article_id=article.id))
+
+    return render_template('blog/article_form.html', form=form)
+
+@app.route('/article/&lt;int:article_id>/delete/', methods=['POST'])
+@login_required
+def article_delete(article_id):
+    """Удаление статьи"""
+    article = Article.query.get_or_404(article_id)
+
+    # Проверка прав доступа
+    if article.author != current_user:
+        abort(403)
+
+    db.session.delete(article)
+    db.session.commit()
+    flash('Статья успешно удалена!', 'success')
+    return redirect(url_for('article_list'))</code></pre>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Преимущества функциональных представлений во Flask:</strong> Простота, гибкость, естественная интеграция с декораторами, минималистичный подход.
+                </div>
+            </section>
+
+            <!-- Классовые представления -->
+            <section id="class-views" class="content-section">
+                <h2 class="section-heading">🏗️ Классовые представления (через расширения)</h2>
+
+                <div class="definition-box">
+                    <h3>Использование Flask-Classful</h3>
+                    <p>Расширение Flask-Classful добавляет поддержку классов представлений в Flask, аналогично Django CBV.</p>
+
+                    <div class="code-example">
+                        <pre><code class="language-python">from flask import Flask, render_template
+from flask_classful import FlaskView, route
+
+app = Flask(__name__)
+
+class HomeView(FlaskView):
+    """Классовое представление для домашней страницы"""
+
+    def index(self):
+        """Обработка GET запроса для /"""
+        return "Добро пожаловать на главную страницу!"
+
+    @route('/about/')
+    def about(self):
+        """Дополнительный маршрут"""
+        return render_template('about.html')
+
+# Регистрация представления
+HomeView.register(app)</code></pre>
+                    </div>
+
+                    <h4>Пример CRUD операций с Flask-Classful</h4>
+                    <div class="code-example">
+                        <pre><code class="language-python">from flask import Flask, render_template, redirect, url_for, flash, request
+from flask_classful import FlaskView, route
+from flask_login import login_required, current_user
+from .models import Article, db
+from .forms import ArticleForm
+
+class ArticleView(FlaskView):
+    """Классовое представление для статей"""
+
+    def index(self):
+        """Список статей (GET /articles/)"""
+        articles = Article.query.filter_by(is_published=True).all()
+        return render_template('blog/article_list.html', articles=articles)
+
+    def get(self, article_id):
+        """Детальная страница статьи (GET /article/&lt;id>/)"""
+        article = Article.query.get_or_404(article_id)
+        return render_template('blog/article_detail.html', article=article)
+
+    @route('/create/', methods=['GET', 'POST'])
+    @login_required
+    def create(self):
+        """Создание новой статьи"""
+        form = ArticleForm()
+        if form.validate_on_submit():
+            article = Article(
+                title=form.title.data,
+                content=form.content.data,
+                author=current_user
+            )
+            db.session.add(article)
+            db.session.commit()
+            flash('Статья успешно создана!', 'success')
+            return redirect(url_for('ArticleView:get', article_id=article.id))
+
+        return render_template('blog/article_form.html', form=form)
+
+    @route('/&lt;int:article_id>/edit/', methods=['GET', 'POST'])
+    @login_required
+    def edit(self, article_id):
+        """Редактирование статьи"""
+        article = Article.query.get_or_404(article_id)
+
+        if article.author != current_user:
+            abort(403)
+
+        form = ArticleForm(obj=article)
+        if form.validate_on_submit():
+            form.populate_obj(article)
+            db.session.commit()
+            flash('Статья успешно обновлена!', 'success')
+            return redirect(url_for('ArticleView:get', article_id=article.id))
+
+        return render_template('blog/article_form.html', form=form)
+
+    @route('/&lt;int:article_id>/delete/', methods=['POST'])
+    @login_required
+    def delete(self, article_id):
+        """Удаление статьи"""
+        article = Article.query.get_or_404(article_id)
+
+        if article.author != current_user:
+            abort(403)
+
+        db.session.delete(article)
+        db.session.commit()
+        flash('Статья успешно удалена!', 'success')
+        return redirect(url_for('ArticleView:index'))
+
+# Регистрация представления
+ArticleView.register(app)</code></pre>
+                    </div>
+                </div>
+
+                <div class="methods-table">
+                    <h3>Основные методы Flask-Classful</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Метод</th>
+                                <th>URL</th>
+                                <th>Что делает</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>index()</code></td>
+                                <td><code>/</code></td>
+                                <td>Главная страница представления</td>
+                            </tr>
+                            <tr>
+                                <td><code>get(id)</code></td>
+                                <td><code>/&lt;id>/</code></td>
+                                <td>Детальная страница</td>
+                            </tr>
+                            <tr>
+                                <td><code>post()</code></td>
+                                <td><code>/</code> (POST)</td>
+                                <td>Создание нового объекта</td>
+                            </tr>
+                            <tr>
+                                <td><code>put(id)</code></td>
+                                <td><code>/&lt;id>/</code> (PUT)</td>
+                                <td>Обновление объекта</td>
+                            </tr>
+                            <tr>
+                                <td><code>delete(id)</code></td>
+                                <td><code>/&lt;id>/</code> (DELETE)</td>
+                                <td>Удаление объекта</td>
+                            </tr>
+                            <tr>
+                                <td><code>@route()</code></td>
+                                <td>Любой</td>
+                                <td>Кастомные маршруты</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Blueprint -->
+            <section id="blueprints" class="content-section">
+                <h2 class="section-heading">🚀 Blueprint (Модульная организация)</h2>
+
+                <div class="definition-box">
+                    <h3>Что такое Blueprint?</h3>
+                    <p><strong>Blueprint</strong> во Flask — это способ организации приложения на модули. Это аналог Django приложений, но более гибкий.</p>
+
+                    <div class="generic-views-grid">
+                        <div class="generic-card">
+                            <h4>Создание Blueprint</h4>
+                            <p>Модульная структура приложения</p>
+                            <pre><code class="language-python"># blog/__init__.py или blog/blueprint.py
+from flask import Blueprint, render_template
+
+# Создание Blueprint
+blog_bp = Blueprint('blog', __name__,
+                    template_folder='templates',
+                    static_folder='static',
+                    url_prefix='/blog')
+
+@blog_bp.route('/')
+def index():
+    return render_template('blog/index.html')
+
+@blog_bp.route('/&lt;int:article_id>/')
+def article_detail(article_id):
+    return render_template('blog/article_detail.html')</code></pre>
+                        </div>
+
+                        <div class="generic-card">
+                            <h4>Регистрация Blueprint</h4>
+                            <p>Подключение к основному приложению</p>
+                            <pre><code class="language-python"># app/__init__.py
+from flask import Flask
+from blog.blueprint import blog_bp
+from auth.blueprint import auth_bp
+
+def create_app():
+    app = Flask(__name__)
+
+    # Регистрация Blueprint
+    app.register_blueprint(blog_bp)
+    app.register_blueprint(auth_bp)
+
+    return app</code></pre>
+                        </div>
+
+                        <div class="generic-card">
+                            <h4>Blueprint с ресурсами</h4>
+                            <p>Организация сложных приложений</p>
+                            <pre><code class="language-python"># api/__init__.py
+from flask import Blueprint, jsonify
+from flask_restful import Api, Resource
+
+api_bp = Blueprint('api', __name__, url_prefix='/api')
+api = Api(api_bp)
+
+class ArticleResource(Resource):
+    def get(self):
+        return jsonify({'articles': []})
+
+    def post(self):
+        return jsonify({'message': 'Article created'})
+
+class ArticleDetailResource(Resource):
+    def get(self, article_id):
+        return jsonify({'article': {}})
+
+api.add_resource(ArticleResource, '/articles/')
+api.add_resource(ArticleDetailResource, '/articles/&lt;int:article_id>/')</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-box">
+                    <h3>Полная структура приложения с Blueprint</h3>
+                    <pre><code class="language-python"># Структура проекта:
+# myapp/
+# ├── app.py
+# ├── blog/
+# │   ├── __init__.py
+# │   ├── models.py
+# │   ├── forms.py
+# │   ├── views.py
+# │   ├── blueprint.py
+# │   └── templates/
+# │       └── blog/
+# └── auth/
+#     ├── __init__.py
+#     └── blueprint.py
+
+# blog/blueprint.py
+from flask import Blueprint, render_template, redirect, url_for, flash
+from flask_login import login_required, current_user
+from .models import Article, db
+from .forms import ArticleForm
+
+blog_bp = Blueprint('blog', __name__,
+                    template_folder='templates',
+                    url_prefix='/blog')
+
+@blog_bp.route('/')
+def index():
+    articles = Article.query.filter_by(is_published=True).all()
+    return render_template('blog/index.html', articles=articles)
+
+@blog_bp.route('/&lt;int:article_id>/')
+def detail(article_id):
+    article = Article.query.get_or_404(article_id)
+    return render_template('blog/detail.html', article=article)
+
+@blog_bp.route('/create/', methods=['GET', 'POST'])
+@login_required
+def create():
+    form = ArticleForm()
+    if form.validate_on_submit():
+        article = Article(
+            title=form.title.data,
+            content=form.content.data,
+            author=current_user
+        )
+        db.session.add(article)
+        db.session.commit()
+        flash('Статья создана!', 'success')
+        return redirect(url_for('blog.detail', article_id=article.id))
+    return render_template('blog/form.html', form=form)
+
+# app.py
+from flask import Flask
+from blog.blueprint import blog_bp
+from auth.blueprint import auth_bp
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'your-secret-key'
+
+# Регистрация Blueprint
+app.register_blueprint(blog_bp)
+app.register_blueprint(auth_bp)
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                </div>
+            </section>
+
+            <!-- Декораторы для представлений -->
+            <section id="decorators" class="content-section">
+                <h2 class="section-heading">🎭 Декораторы для представлений Flask</h2>
+
+                <div class="decorators-grid">
+                    <div class="decorator-card">
+                        <h3><code>@login_required</code></h3>
+                        <p>Требует авторизации пользователя</p>
+                        <pre><code class="language-python">from flask_login import login_required
+from flask import render_template
+
+@app.route('/profile/')
+@login_required
+def profile():
+    return render_template('profile.html')
+
+# Кастомный URL для логина
+@app.route('/secret/')
+@login_required
+def secret_page():
+    return render_template('secret.html')</code></pre>
+                    </div>
+
+                    <div class="decorator-card">
+                        <h3><code>@roles_required</code></h3>
+                        <p>Требует определённых ролей</p>
+                        <pre><code class="language-python">from flask_principal import RoleNeed, Permission
+from functools import wraps
+
+# Создание разрешений
+admin_permission = Permission(RoleNeed('admin'))
+editor_permission = Permission(RoleNeed('editor'))
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not admin_permission.can():
+            abort(403)
+        return f(*args, **kwargs)
+    return decorated_function
+
+@app.route('/admin/')
+@admin_required
+def admin_panel():
+    return render_template('admin.html')</code></pre>
+                    </div>
+
+                    <div class="decorator-card">
+                        <h3><code>@app.before_request</code></h3>
+                        <p>Выполняется перед каждым запросом</p>
+                        <pre><code class="language-python">from flask import g, request
+import time
+
+@app.before_request
+def before_request():
+    g.start_time = time.time()
+
+    # Проверка API ключа
+    if request.endpoint in ['api_data', 'api_user']:
+        api_key = request.headers.get('X-API-Key')
+        if not validate_api_key(api_key):
+            return jsonify({'error': 'Invalid API key'}), 401
+
+@app.after_request
+def after_request(response):
+    # Логирование времени выполнения
+    if hasattr(g, 'start_time'):
+        elapsed = time.time() - g.start_time
+        print(f"Request took {elapsed:.2f} seconds")
+    return response</code></pre>
+                    </div>
+
+                    <div class="decorator-card">
+                        <h3><code>@app.errorhandler</code></h3>
+                        <p>Обработка ошибок</p>
+                        <pre><code class="language-python">from flask import render_template, jsonify
+
+@app.errorhandler(404)
+def page_not_found(error):
+    if request.accept_mimetypes.accept_json:
+        return jsonify({'error': 'Not found'}), 404
+    return render_template('404.html'), 404
+
+@app.errorhandler(403)
+def forbidden(error):
+    return render_template('403.html'), 403
+
+@app.errorhandler(500)
+def internal_error(error):
+    db.session.rollback()
+    return render_template('500.html'), 500</code></pre>
+                    </div>
+
+                    <div class="decorator-card">
+                        <h3><code>@cache.cached</code></h3>
+                        <p>Кэширование представлений</p>
+                        <pre><code class="language-python">from flask_caching import Cache
+
+cache = Cache(app, config={'CACHE_TYPE': 'simple'})
+
+@app.route('/expensive/')
+@cache.cached(timeout=300)  # Кэшировать на 5 минут
+def expensive_view():
+    # Длительные вычисления
+    result = perform_expensive_calculation()
+    return jsonify(result)
+
+@app.route('/user/&lt;int:user_id>/')
+@cache.memoize(300)  # Кэшировать с параметрами
+def user_profile(user_id):
+    user = User.query.get_or_404(user_id)
+    return render_template('profile.html', user=user)</code></pre>
+                    </div>
+
+                    <div class="decorator-card">
+                        <h3>Создание собственных декораторов</h3>
+                        <p>Пример декоратора для проверки подписки</p>
+                        <pre><code class="language-python">from functools import wraps
+from flask import abort, jsonify
+
+def subscription_required(f):
+    """Декоратор для проверки подписки пользователя"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated:
+            if request.accept_mimetypes.accept_json:
+                return jsonify({'error': 'Authentication required'}), 401
+            abort(401)
+
+        if not current_user.has_active_subscription:
+            if request.accept_mimetypes.accept_json:
+                return jsonify({'error': 'Active subscription required'}), 403
+            abort(403)
+
+        return f(*args, **kwargs)
+    return decorated_function
+
+# Использование
+@app.route('/premium/')
+@login_required
+@subscription_required
+def premium_content():
+    return render_template('premium_content.html')</code></pre>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>💡 Цепочка декораторов:</strong> Декораторы применяются снизу вверх. Порядок важен: сначала <code>@app.route</code>, затем другие декораторы.
+                </div>
+            </section>
+
+            <!-- Примеры реальных представлений -->
+            <section id="examples" class="content-section">
+                <h2 class="section-heading">📝 Примеры реальных представлений</h2>
+
+                <div class="real-examples">
+                    <div class="example-box">
+                        <h3>Пример 1: Поиск статей</h3>
+                        <pre><code class="language-python">from flask import request, render_template
+from sqlalchemy import or_
+from .models import Article
+
+@app.route('/search/')
+def search_articles():
+    """Поиск статей по разным критериям"""
+    query = request.args.get('q', '')
+    category_id = request.args.get('category', '')
+    tag_name = request.args.get('tag', '')
+
+    articles = Article.query.filter_by(is_published=True)
+
+    # Поиск по тексту
+    if query:
+        articles = articles.filter(
+            or_(
+                Article.title.ilike(f'%{query}%'),
+                Article.content.ilike(f'%{query}%'),
+                Article.author.has(username=query)
+            )
+        )
+
+    # Фильтр по категории
+    if category_id:
+        articles = articles.filter_by(category_id=category_id)
+
+    # Фильтр по тегу
+    if tag_name:
+        articles = articles.filter(Article.tags.any(name=tag_name))
+
+    # Сортировка
+    sort_by = request.args.get('sort', 'created_at')
+    if sort_by.startswith('-'):
+        articles = articles.order_by(getattr(Article, sort_by[1:]).desc())
+    else:
+        articles = articles.order_by(getattr(Article, sort_by))
+
+    return render_template('blog/search_results.html',
+                          articles=articles.all(),
+                          query=query,
+                          category_id=category_id,
+                          tag_name=tag_name)</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Пример 2: API endpoint для статей</h3>
+                        <pre><code class="language-python">from flask import request, jsonify
+from flask_restful import Resource, Api, reqparse
+from flask_login import login_required, current_user
+from .models import Article, db
+
+api = Api(app)
+
+parser = reqparse.RequestParser()
+parser.add_argument('title', required=True, help='Title is required')
+parser.add_argument('content', required=True)
+parser.add_argument('is_published', type=bool, default=False)
+
+class ArticleListAPI(Resource):
+    """REST API для списка статей"""
+
+    def get(self):
+        """Получить список статей (GET /api/articles/)"""
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 10, type=int)
+
+        articles = Article.query.filter_by(is_published=True)
+        pagination = articles.paginate(page=page, per_page=per_page)
+
+        return {
+            'page': page,
+            'total_pages': pagination.pages,
+            'total_items': pagination.total,
+            'articles': [{
+                'id': article.id,
+                'title': article.title,
+                'author': article.author.username,
+                'created_at': article.created_at.isoformat(),
+                'views': article.views
+            } for article in pagination.items]
+        }
+
+    @login_required
+    def post(self):
+        """Создать статью (POST /api/articles/)"""
+        args = parser.parse_args()
+
+        article = Article(
+            title=args['title'],
+            content=args['content'],
+            author=current_user,
+            is_published=args['is_published']
+        )
+
+        db.session.add(article)
+        db.session.commit()
+
+        return {
+            'id': article.id,
+            'title': article.title,
+            'message': 'Article created successfully'
+        }, 201
+
+class ArticleDetailAPI(Resource):
+    """REST API для детальной страницы статьи"""
+
+    def get(self, article_id):
+        article = Article.query.get_or_404(article_id)
+        return {
+            'id': article.id,
+            'title': article.title,
+            'content': article.content,
+            'author': article.author.username,
+            'created_at': article.created_at.isoformat(),
+            'views': article.views
+        }
+
+    @login_required
+    def put(self, article_id):
+        article = Article.query.get_or_404(article_id)
+
+        if article.author != current_user:
+            return {'error': 'Permission denied'}, 403
+
+        args = parser.parse_args()
+        article.title = args['title']
+        article.content = args['content']
+        article.is_published = args['is_published']
+
+        db.session.commit()
+        return {'message': 'Article updated successfully'}
+
+    @login_required
+    def delete(self, article_id):
+        article = Article.query.get_or_404(article_id)
+
+        if article.author != current_user:
+            return {'error': 'Permission denied'}, 403
+
+        db.session.delete(article)
+        db.session.commit()
+        return {'message': 'Article deleted successfully'}
+
+# Регистрация ресурсов
+api.add_resource(ArticleListAPI, '/api/articles/')
+api.add_resource(ArticleDetailAPI, '/api/articles/&lt;int:article_id>/')</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Пример 3: Комбинированное представление с декораторами</h3>
+                        <pre><code class="language-python">from flask import render_template, jsonify, request
+from flask_login import login_required, current_user
+from functools import wraps
+import time
+
+def admin_required(f):
+    """Декоратор для проверки прав администратора"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or not current_user.is_admin:
+            return jsonify({'error': 'Admin access required'}), 403
+        return f(*args, **kwargs)
+    return decorated_function
+
+def log_access(f):
+    """Декоратор для логирования доступа"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        start_time = time.time()
+        result = f(*args, **kwargs)
+        elapsed = time.time() - start_time
+
+        # Логирование в базу или файл
+        log_entry = {
+            'endpoint': request.endpoint,
+            'method': request.method,
+            'user': current_user.username if current_user.is_authenticated else 'anonymous',
+            'ip': request.remote_addr,
+            'execution_time': elapsed
+        }
+        print(f"Access log: {log_entry}")
+
+        return result
+    return decorated_function
+
+@app.route('/admin/statistics/')
+@login_required
+@admin_required
+@log_access
+def article_statistics():
+    """Статистика по статьям (только для администраторов)"""
+    from sqlalchemy import func
+
+    # Статистика по авторам
+    stats = db.session.query(
+        Article.author_id,
+        func.count(Article.id).label('total_articles'),
+        func.count(db.case((Article.is_published == True, 1))).label('published_articles'),
+        func.sum(Article.views).label('total_views')
+    ).group_by(Article.author_id).all()
+
+    # Дополнительная статистика
+    total_articles = Article.query.count()
+    published_articles = Article.query.filter_by(is_published=True).count()
+    most_viewed = Article.query.filter_by(is_published=True)\
+                               .order_by(Article.views.desc())\
+                               .first()
+
+    if request.accept_mimetypes.accept_json:
+        return jsonify({
+            'statistics': [
+                {
+                    'author_id': s.author_id,
+                    'total_articles': s.total_articles,
+                    'published_articles': s.published_articles,
+                    'total_views': s.total_views or 0
+                } for s in stats
+            ],
+            'total_articles': total_articles,
+            'published_articles': published_articles,
+            'most_viewed': {
+                'id': most_viewed.id,
+                'title': most_viewed.title,
+                'views': most_viewed.views
+            } if most_viewed else None
+        })
+
+    return render_template('admin/statistics.html',
+                          statistics=stats,
+                          total_articles=total_articles,
+                          published_articles=published_articles,
+                          most_viewed=most_viewed)</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лучшие практики -->
+            <section id="best-practices" class="content-section">
+                <h2 class="section-heading">🏆 Лучшие практики</h2>
+
+                <div class="best-practices-grid">
+                    <div class="practice-card">
+                        <h3>✅ Организация кода</h3>
+                        <ul>
+                            <li>Используйте Blueprint для модульности</li>
+                            <li>Разделяйте представления по функциональности</li>
+                            <li>Используйте фабрику приложений</li>
+                            <li>Храните конфигурацию отдельно</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Безопасность</h3>
+                        <ul>
+                            <li>Всегда проверяйте авторизацию</li>
+                            <li>Используйте CSRF защиту для форм</li>
+                            <li>Проверяйте права доступа</li>
+                            <li>Валидируйте все входные данные</li>
+                            <li>Используйте HTTPS в production</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Производительность</h3>
+                        <ul>
+                            <li>Используйте eager loading для отношений</li>
+                            <li>Кэшируйте часто запрашиваемые данные</li>
+                            <li>Используйте пагинацию для больших списков</li>
+                            <li>Оптимизируйте запросы к базе данных</li>
+                            <li>Минимизируйте сессии базы данных</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Читаемость кода</h3>
+                        <ul>
+                            <li>Давайте понятные имена функциям</li>
+                            <li>Используйте docstrings для документации</li>
+                            <li>Разделяйте большие представления на вспомогательные функции</li>
+                            <li>Следуйте принципу единственной ответственности</li>
+                            <li>Используйте типизацию (type hints)</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Обработка ошибок</h3>
+                        <ul>
+                            <li>Используйте <code>get_or_404</code> для объектов</li>
+                            <li>Обрабатывайте исключения форм</li>
+                            <li>Возвращайте понятные сообщения об ошибках</li>
+                            <li>Используйте соответствующие HTTP статусы</li>
+                            <li>Логируйте ошибки для отладки</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Тестирование</h3>
+                        <ul>
+                            <li>Пишите тесты для представлений</li>
+                            <li>Тестируйте разные сценарии (GET, POST, ошибки)</li>
+                            <li>Тестируйте с разными пользователями</li>
+                            <li>Используйте фикстуры для тестовых данных</li>
+                            <li>Тестируйте API endpoints</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-box">
+                    <h3>📋 Шпаргалка по представлениям Flask</h3>
+                    <div class="cheatsheet">
+                        <div class="cheatsheet-column">
+                            <h4>Базовое представление</h4>
+                            <pre><code class="language-python">@app.route('/path/')
+def view_name():
+    return "Hello World"</code></pre>
+                        </div>
+
+                        <div class="cheatsheet-column">
+                            <h4>С параметрами</h4>
+                            <pre><code class="language-python">@app.route('/user/&lt;username>/')
+def profile(username):
+    return f"Hello {username}"</code></pre>
+                        </div>
+
+                        <div class="cheatsheet-column">
+                            <h4>С методами HTTP</h4>
+                            <pre><code class="language-python">@app.route('/api/', methods=['GET', 'POST'])
+def api_endpoint():
+    if request.method == 'POST':
+        # Обработка POST
+        pass
+    # Обработка GET
+    return jsonify(data)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="section2-questions.html" class="nav-button prev">← Вопросы раздела 2</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic3-2-theory.html" class="nav-button next">URL-маршрутизация →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Функции и декораторы представления.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>

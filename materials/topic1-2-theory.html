@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 1.2 - Настройка окружения и структура проекта | Веб-разработка на Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#prerequisites" class="nav-link">Требования</a>
+                    <a href="#setup" class="nav-link">Установка</a>
+                    <a href="#project-structure" class="nav-link">Структура</a>
+                    <a href="#first-app" class="nav-link">Первое приложение</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="#">Раздел 1</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Тема 1.2</span>
+        </div>
+
+        <!-- Заголовок темы -->
+        <header class="theory-header">
+            <h1 class="theory-title">Тема 1.2: Настройка окружения и структура проекта</h1>
+            <p class="theory-subtitle">Создание виртуального окружения, установка Flask, организация проекта и приложения</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Секция 1: Требования -->
+            <section id="prerequisites" class="content-section">
+                <h2 class="section-heading">Предварительные требования</h2>
+                
+                <div class="text-content">
+                    <p>Для начала работы с Flask необходимо установить следующие компоненты:</p>
+                    
+                    <div class="requirements-list">
+                        <div class="requirement-item">
+                            <h4>🐍 Python 3.7+</h4>
+                            <p>Flask работает на Python версии 3.7 и выше. Рекомендуется использовать Python 3.10 или 3.11 LTS.</p>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <h4>📦 Менеджер пакетов pip</h4>
+                            <p>Обычно устанавливается вместе с Python. Для проверки версии выполните:</p>
+                            <pre><code class="language-bash">pip --version</code></pre>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <h4>💻 Терминал/Командная строка</h4>
+                            <p>Базовые навыки работы с командной строкой вашей операционной системы.</p>
+                        </div>
+                        
+                        <div class="requirement-item">
+                            <h4>📝 Текстовый редактор или IDE</h4>
+                            <p>Рекомендуется: VS Code, PyCharm, Sublime Text или Vim.</p>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Внимание для Windows:</strong> Убедитесь, что Python добавлен в переменную окружения PATH. Также рекомендуется установить Git Bash для более удобной работы с командной строкой.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 2: Установка -->
+            <section id="setup" class="content-section">
+                <h2 class="section-heading">Установка Flask</h2>
+                
+                <div class="text-content">
+                    <h3>Шаг 1: Создание виртуального окружения</h3>
+                    <p>Виртуальное окружение позволяет изолировать зависимости проекта:</p>
+                    
+                    <div class="code-example">
+                        <h4>Создание и активация виртуального окружения</h4>
+                        <pre><code class="language-bash"># Создание виртуального окружения
+python -m venv venv
+
+# Активация на Windows
+venv\Scripts\activate
+
+# Активация на Linux/Mac
+source venv/bin/activate
+
+# Проверка активации (в начале строки появится (venv))
+(venv) $ python --version</code></pre>
+                    </div>
+
+                    <h3>Шаг 2: Установка Flask и расширений</h3>
+                    <div class="code-example">
+                        <h4>Установка Flask с помощью pip</h4>
+                        <pre><code class="language-bash"># Установка последней версии Flask
+pip install flask
+
+# Установка конкретной версии
+pip install flask==2.3.3
+
+# Полезные расширения Flask
+pip install python-dotenv          # для работы с .env файлами
+pip install flask-sqlalchemy       # ORM для работы с БД
+pip install flask-wtf             # формы и валидация
+pip install flask-login           # аутентификация пользователей
+pip install flask-migrate         # миграции базы данных
+
+# Проверка установки Flask
+python -c "import flask; print(flask.__version__)"</code></pre>
+                    </div>
+
+                    <h3>Шаг 3: Создание файла зависимостей</h3>
+                    <div class="code-example">
+                        <h4>Создание requirements.txt</h4>
+                        <pre><code class="language-bash"># Сохранение зависимостей в файл
+pip freeze > requirements.txt
+
+# Содержимое requirements.txt может выглядеть так:
+# Flask==2.3.3
+# Jinja2==3.1.2
+# Werkzeug==2.3.7
+# itsdangerous==2.1.2
+# click==8.1.6
+# python-dotenv==1.0.0
+# flask-sqlalchemy==3.0.5
+# flask-wtf==1.1.1
+
+# Установка зависимостей из файла (на другой машине)
+pip install -r requirements.txt</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 3: Структура проекта -->
+            <section id="project-structure" class="content-section">
+                <h2 class="section-heading">Структура проекта Flask</h2>
+                
+                <div class="text-content">
+                    <h3>Создание проекта Flask</h3>
+                    <div class="code-example">
+                        <h4>Создание базовой структуры проекта</h4>
+                        <pre><code class="language-bash"># Создание директории проекта
+mkdir my_flask_app
+cd my_flask_app
+
+# Создание основных файлов и папок
+mkdir -p app/{static/{css,js,images},templates}
+touch app/__init__.py app/routes.py app/models.py app/forms.py
+touch config.py .env .gitignore requirements.txt
+touch run.py</code></pre>
+                    </div>
+
+                    <h3>Стандартная структура Flask проекта</h3>
+                    <div class="structure-tree">
+                        <pre><code>my_flask_app/               # Корневая директория проекта
+│
+├── run.py                 # Точка входа для запуска приложения
+├── config.py              # Конфигурация приложения
+├── .env                   # Переменные окружения (не коммитится)
+├── .gitignore             # Исключения для Git
+├── requirements.txt       # Зависимости проекта
+│
+├── venv/                  # Виртуальное окружение (не коммитится)
+│
+├── migrations/            # Папка для миграций БД (если используется Flask-Migrate)
+│
+└── app/                   # Основной пакет приложения
+    ├── __init__.py       # Инициализация приложения и фабрика
+    ├── models.py         # Модели данных (SQLAlchemy)
+    ├── routes.py         # Маршруты и представления
+    ├── forms.py          # Формы (Flask-WTF)
+    ├── errors.py         # Обработчики ошибок
+    │
+    ├── static/           # Статические файлы
+    │   ├── css/
+    │   │   └── style.css
+    │   ├── js/
+    │   │   └── main.js
+    │   └── images/
+    │
+    └── templates/        # Шаблоны Jinja2
+        ├── base.html     # Базовый шаблон
+        ├── index.html    # Главная страница
+        ├── auth/
+        │   ├── login.html
+        │   └── register.html
+        └── includes/     # Включаемые шаблоны
+            ├── header.html
+            └── footer.html</code></pre>
+                    </div>
+
+                    <h3>Ключевые файлы проекта:</h3>
+                    
+                    <div class="file-description">
+                        <h4>🚀 run.py</h4>
+                        <p>Файл для запуска приложения. Содержит точку входа и запуск сервера разработки.</p>
+                        <pre><code class="language-python"># run.py
+from app import create_app
+
+app = create_app()
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)</code></pre>
+                    </div>
+
+                    <div class="file-description">
+                        <h4>⚙️ config.py</h4>
+                        <p>Файл конфигурации приложения. Содержит настройки для разных окружений (разработка, тестирование, продакшн).</p>
+                        <pre><code class="language-python"># config.py
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key'
+    
+    # Настройки базы данных
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
+        'sqlite:///app.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    
+    # Настройки почты
+    MAIL_SERVER = os.environ.get('MAIL_SERVER')
+    MAIL_PORT = int(os.environ.get('MAIL_PORT') or 587)
+    MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS') is not None
+    
+    # Другие настройки
+    POSTS_PER_PAGE = 25
+    UPLOAD_FOLDER = 'app/static/uploads'
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB</code></pre>
+                    </div>
+
+                    <div class="file-description">
+                        <h4>🏗️ app/__init__.py</h4>
+                        <p>Фабрика приложения. Создает и настраивает экземпляр Flask приложения.</p>
+                        <pre><code class="language-python"># app/__init__.py
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from config import Config
+
+db = SQLAlchemy()
+migrate = Migrate()
+
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    app.config.from_object(config_class)
+    
+    # Инициализация расширений
+    db.init_app(app)
+    migrate.init_app(app, db)
+    
+    # Регистрация Blueprint'ов
+    from app.main import bp as main_bp
+    app.register_blueprint(main_bp)
+    
+    from app.auth import bp as auth_bp
+    app.register_blueprint(auth_bp, url_prefix='/auth')
+    
+    from app.blog import bp as blog_bp
+    app.register_blueprint(blog_bp, url_prefix='/blog')
+    
+    return app</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 4: Создание первого приложения -->
+            <section id="first-app" class="content-section">
+                <h2 class="section-heading">Создание первого Flask приложения</h2>
+                
+                <div class="text-content">
+                    <h3>Минимальное Flask приложение</h3>
+                    <div class="code-example">
+                        <h4>Самый простой Flask проект (single file)</h4>
+                        <pre><code class="language-python"># app.py - минимальное Flask приложение
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello, World!'
+
+@app.route('/about')
+def about():
+    return 'About page'
+
+@app.route('/user/&lt;username&gt;')
+def show_user(username):
+    return f'Hello, {username}!'
+
+if __name__ == '__main__':
+    app.run(debug=True)</code></pre>
+                        <p><strong>Для запуска:</strong> <code>python app.py</code> → открыть <code>http://127.0.0.1:5000/</code></p>
+                    </div>
+
+                    <h3>Структурированное приложение с Blueprints</h3>
+                    
+                    <div class="code-example">
+                        <h4>1. Создаем Blueprint для блога</h4>
+                        <pre><code class="language-python"># app/blog/__init__.py
+from flask import Blueprint
+
+bp = Blueprint('blog', __name__)
+
+from app.blog import routes</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>2. Определяем маршруты (routes.py)</h4>
+                        <pre><code class="language-python"># app/blog/routes.py
+from flask import render_template, request, redirect, url_for, flash
+from app.blog import bp
+from app.models import Post
+
+@bp.route('/')
+def index():
+    """Главная страница блога"""
+    page = request.args.get('page', 1, type=int)
+    posts = Post.query.order_by(Post.created_at.desc()).paginate(
+        page=page, per_page=10
+    )
+    return render_template('blog/index.html', posts=posts)
+
+@bp.route('/&lt;int:post_id&gt;/')
+def post_detail(post_id):
+    """Страница отдельного поста"""
+    post = Post.query.get_or_404(post_id)
+    return render_template('blog/post.html', post=post)
+
+@bp.route('/create/', methods=['GET', 'POST'])
+def create_post():
+    """Создание нового поста"""
+    if request.method == 'POST':
+        title = request.form['title']
+        content = request.form['content']
+        
+        post = Post(title=title, content=content)
+        db.session.add(post)
+        db.session.commit()
+        
+        flash('Пост успешно создан!', 'success')
+        return redirect(url_for('blog.index'))
+    
+    return render_template('blog/create.html')</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>3. Регистрируем Blueprint в приложении</h4>
+                        <pre><code class="language-python"># app/__init__.py
+def create_app(config_class=Config):
+    app = Flask(__name__)
+    # ... конфигурация ...
+    
+    # Регистрация Blueprint'ов
+    from app.blog import bp as blog_bp
+    app.register_blueprint(blog_bp, url_prefix='/blog')
+    
+    from app.auth import bp as auth_bp
+    app.register_blueprint(auth_bp, url_prefix='/auth')
+    
+    return app</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>4. Создаем шаблоны</h4>
+                        <pre><code class="language-django"><!-- templates/blog/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Блог{% endblock %}
+
+{% block content %}
+    <h1>Последние посты</h1>
+    
+    {% for post in posts.items %}
+        <article class="post">
+            <h2>
+                <a href="{{ url_for('blog.post_detail', post_id=post.id) }}">
+                    {{ post.title }}
+                </a>
+            </h2>
+            <p class="meta">
+                Опубликовано {{ post.created_at.strftime('%d.%m.%Y') }}
+            </p>
+            <p>{{ post.content[:200] }}...</p>
+        </article>
+    {% endfor %}
+    
+    {% if posts.has_prev or posts.has_next %}
+        <nav class="pagination">
+            {% if posts.has_prev %}
+                <a href="{{ url_for('blog.index', page=posts.prev_num) }}">
+                    ← Назад
+                </a>
+            {% endif %}
+            
+            {% if posts.has_next %}
+                <a href="{{ url_for('blog.index', page=posts.next_num) }}">
+                    Вперед →
+                </a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% endblock %}</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>5. Запускаем сервер разработки</h4>
+                        <pre><code class="language-bash"># Запуск Flask приложения
+python run.py
+
+# Альтернативный запуск
+export FLASK_APP=run.py
+export FLASK_ENV=development
+flask run
+
+# Сервер доступен по адресу:
+# http://127.0.0.1:5000/
+
+# Страницы приложения:
+# http://127.0.0.1:5000/               - главная страница
+# http://127.0.0.1:5000/blog/         - блог
+# http://127.0.0.1:5000/auth/login    - страница входа</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>🎉 Поздравляем!</strong> Вы создали структурированное Flask приложение с Blueprints. Теперь у вас есть основа для создания полноценного веб-приложения.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 5: Основные команды Flask -->
+            <section id="commands" class="content-section">
+                <h2 class="section-heading">Основные команды управления Flask</h2>
+                
+                <div class="text-content">
+                    <h3>Ключевые команды для работы с Flask</h3>
+                    
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <h4>🚀 Запуск сервера</h4>
+                            <pre><code class="language-bash"># Основной способ запуска
+python run.py
+
+# Используя flask CLI
+export FLASK_APP=app.py
+flask run
+
+# С конкретным хостом и портом
+flask run --host=0.0.0.0 --port=8080</code></pre>
+                        </div>
+                        
+                        <div class="command-card">
+                            <h4>🔧 Переменные окружения</h4>
+                            <pre><code class="language-bash"># Установка переменных окружения
+export FLASK_APP=app.py
+export FLASK_ENV=development
+export SECRET_KEY='your-secret-key'
+export DATABASE_URL='sqlite:///app.db'
+
+# Использование .env файла
+# .env:
+# FLASK_APP=app.py
+# FLASK_ENV=development
+# SECRET_KEY=your-secret-key-here</code></pre>
+                        </div>
+                        
+                        <div class="command-card">
+                            <h4>🗄️ Работа с миграциями БД</h4>
+                            <pre><code class="language-bash"># Инициализация миграций
+flask db init
+
+# Создание миграции
+flask db migrate -m "Initial migration"
+
+# Применение миграций
+flask db upgrade
+
+# Откат миграции
+flask db downgrade</code></pre>
+                        </div>
+                        
+                        <div class="command-card">
+                            <h4>🧪 Тестирование</h4>
+                            <pre><code class="language-bash"># Запуск тестов
+python -m pytest
+
+# С покрытием кода
+python -m pytest --cov=app
+
+# Конкретный тест
+python -m pytest tests/test_auth.py</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>Полезные команды Flask CLI</h3>
+                    <div class="code-example">
+                        <pre><code class="language-bash"># Показать все доступные команды
+flask --help
+
+# Запуск Python shell в контексте приложения
+flask shell
+
+# Создать фиктивные данные в БД
+flask seed
+
+# Показать все маршруты приложения
+flask routes
+
+# Запустить отладчик при ошибках
+flask run --debugger --reload</code></pre>
+                    </div>
+
+                    <div class="warning-box">
+                        <strong>⚠️ Устранение неполадок:</strong> Если возникают ошибки при запуске Flask, проверьте:
+                        1. Активировано ли виртуальное окружение
+                        2. Установлен ли Flask (pip list | grep Flask)
+                        3. Правильно ли настроен FLASK_APP
+                        4. Нет ли синтаксических ошибок в коде
+                        5. Все ли необходимые порты свободны (по умолчанию 5000)
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 6: Рекомендации по организации проекта -->
+            <section id="best-practices" class="content-section">
+                <h2 class="section-heading">Лучшие практики организации Flask проекта</h2>
+                
+                <div class="text-content">
+                    <h3>Структура для разных типов проектов</h3>
+                    
+                    <div class="practices-grid">
+                        <div class="practice-card">
+                            <h4>🐣 Микросервис / API</h4>
+                            <pre><code>api_project/
+├── app/
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── v1/
+│   │   │   ├── users.py
+│   │   │   └── posts.py
+│   │   └── v2/
+│   │       ├── users.py
+│   │       └── posts.py
+│   └── models.py
+└── run.py</code></pre>
+                            <p>Идеально для REST API с версионированием.</p>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <h4>📦 Полноценное веб-приложение</h4>
+                            <pre><code>web_app/
+├── app/
+│   ├── main/
+│   ├── auth/
+│   ├── blog/
+│   ├── shop/
+│   ├── admin/
+│   └── static/
+│       ├── css/
+│       ├── js/
+│       └── images/
+└── run.py</code></pre>
+                            <p>Структура с модулями для разных функций.</p>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <h4>🧩 Пакет для установки через pip</h4>
+                            <pre><code>my_package/
+├── setup.py
+├── setup.cfg
+├── pyproject.toml
+├── myflaskapp/
+│   ├── __init__.py
+│   ├── app.py
+│   └── blueprints/
+└── README.md</code></pre>
+                            <p>Для распространения как Python-пакет.</p>
+                        </div>
+                    </div>
+
+                    <h3>Рекомендации по организации кода</h3>
+                    <ul class="content-list">
+                        <li><strong>Используйте Blueprints</strong> для модульности и разделения функционала</li>
+                        <li><strong>Храните конфигурацию отдельно</strong> (config.py + .env файл)</li>
+                        <li><strong>Разделяйте модели, формы и маршруты</strong> по отдельным файлам</li>
+                        <li><strong>Используйте фабрику приложения</strong> для легкого тестирования и конфигурации</li>
+                        <li><strong>Создайте requirements.txt</strong> с зафиксированными версиями зависимостей</li>
+                        <li><strong>Добавьте .gitignore</strong> для исключения временных файлов и чувствительных данных</li>
+                        <li><strong>Используйте миграции</strong> для управления изменениями схемы БД</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Панель навигации между темами -->
+        <div class="theory-navigation">
+            <a href="topic1-1-theory.html" class="nav-button prev">← Философия Flask</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="section1-questions.html" class="nav-button next">Вопросы и задания →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-разработка на Flask". Материал подготовлен для учебных целей.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+</body>
+</html>
+[file content end]

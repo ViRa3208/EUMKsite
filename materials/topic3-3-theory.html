@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Язык шаблонов Jinja2 | Flask Template Language</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/jinja.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#basics" class="nav-link">Основы</a>
+                    <a href="#tags" class="nav-link">Теги</a>
+                    <a href="#filters" class="nav-link">Фильтры</a>
+                    <a href="#inheritance" class="nav-link">Наследование</a>
+                    <a href="#includes" class="nav-link">Включения</a>
+                    <a href="#best-practices" class="nav-link">Практики</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic3-1-theory.html">Раздел 3: Представления Flask</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Язык шаблонов Jinja2</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Язык шаблонов Jinja2</h1>
+            <p class="theory-subtitle">Изучаем мощный и гибкий язык шаблонов для создания динамических HTML страниц во Flask</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section class="content-section">
+                <h2 class="section-heading">📚 Введение в Jinja2 Template Language</h2>
+                <div class="content-box">
+                    <p><strong>Язык шаблонов Jinja2</strong> — это современный и мощный язык шаблонов для Python, используемый по умолчанию во Flask. Он отделяет логику представления от разметки, делая код чище и поддерживаемее.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Основные концепции:</strong> Jinja2 использует двойные фигурные скобки <code>{{ }}</code> для переменных и теги <code>{% %}</code> для логики. Шаблоны безопасны по умолчанию — они экранируют HTML автоматически.
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>🚫 Безопасность</h3>
+                            <p>Автоматическое экранирование HTML</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🧩 Расширяемость</h3>
+                            <p>Кастомные теги, фильтры и глобальные функции</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🏗️ Наследование</h3>
+                            <p>Многоуровневое наследование шаблонов</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⚡ Производительность</h3>
+                            <p>Кэширование и компиляция шаблонов</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Основы синтаксиса -->
+            <section id="basics" class="content-section">
+                <h2 class="section-heading">🔤 Основы синтаксиса</h2>
+
+                <div class="syntax-examples">
+                    <div class="example-box">
+                        <h3>Переменные</h3>
+                        <p>Отображение данных из контекста</p>
+                        <pre><code class="language-jinja">&lt;!-- Отображение простой переменной --&gt;
+&lt;h1&gt;{{ article.title }}&lt;/h1&gt;
+&lt;p&gt;Автор: {{ article.author.username }}&lt;/p&gt;
+&lt;p&gt;Дата: {{ article.created_at|datetimeformat("%d.%m.%Y") }}&lt;/p&gt;
+
+&lt;!-- Обращение к атрибутам объектов --&gt;
+{{ user.first_name }}
+{{ article.category.name }}
+
+&lt;!-- Обращение к элементам словаря --&gt;
+{{ request.args.get('page') }}
+{{ user_data['email'] }}
+
+&lt;!-- Вызов методов --&gt;
+{{ article.get_url() }}</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Комментарии</h3>
+                        <p>Однострочные и многострочные комментарии</p>
+                        <pre><code class="language-jinja">{# Это однострочный комментарий #}
+
+{#
+    Это многострочный комментарий
+    Этот код не будет отображён
+    Может занимать несколько строк
+    Полезно для временного отключения кода
+#}
+
+&lt;!-- HTML комментарии попадают в вывод --&gt;
+&lt;!-- Будет виден в исходном коде страницы --&gt;</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Текст и экранирование</h3>
+                        <p>Управление отображением HTML</p>
+                        <pre><code class="language-jinja">{# Автоматическое экранирование (по умолчанию) #}
+{{ user_input }} {# Безопасно: &lt;script&gt;alert('xss')&lt;/script&gt; #}
+
+{# Отключение экранирования (с осторожностью!) #}
+{{ html_content|safe }}
+
+{# Экранирование вручную #}
+{{ dangerous_content|e }}
+
+{# Принудительное экранирование уже безопасного контента #}
+{{ safe_content|escape }}</code></pre>
+                    </div>
+                </div>
+
+                <div class="context-explanation">
+                    <h3>Контекст шаблона</h3>
+                    <p>Данные передаются в шаблон через контекст</p>
+
+                    <div class="code-example">
+                        <h4>В представлении (views.py или app.py)</h4>
+                        <pre><code class="language-python">from flask import render_template
+from .models import Article
+
+@app.route('/article/&lt;int:article_id&gt;')
+def article_detail(article_id):
+    article = Article.query.get_or_404(article_id)
+
+    context = {
+        'article': article,  # Объект статьи
+        'title': article.title,  # Простая строка
+        'comments': article.comments.all(),  # Список
+        'user': current_user,  # Объект пользователя
+        'page_title': f'{article.title} | Мой Блог',
+        'meta_description': article.excerpt[:160],
+        'show_ads': not current_user.is_authenticated,
+    }
+
+    return render_template('article_detail.html', **context)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>В шаблоне (article_detail.html)</h4>
+                        <pre><code class="language-jinja">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;{{ page_title }}&lt;/title&gt;
+    &lt;meta name="description" content="{{ meta_description }}"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;{{ title }}&lt;/h1&gt;
+    &lt;div class="author"&gt;Автор: {{ article.author.full_name }}&lt;/div&gt;
+
+    {% if show_ads %}
+        &lt;!-- Показываем рекламу для неавторизованных --&gt;
+        &lt;div class="advertisement"&gt;Реклама&lt;/div&gt;
+    {% endif %}
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Теги шаблонов -->
+            <section id="tags" class="content-section">
+                <h2 class="section-heading">🏷️ Теги шаблонов</h2>
+
+                <div class="tags-grid">
+                    <div class="tag-card">
+                        <h3><code>{% if %}</code></h3>
+                        <p>Условные операторы</p>
+                        <pre><code class="language-jinja">{% if current_user.is_authenticated %}
+    Добро пожаловать, {{ current_user.username }}!
+{% else %}
+    Пожалуйста, войдите в систему.
+{% endif %}
+
+{% if article.comments|length > 10 %}
+    Популярная статья!
+{% endif %}
+
+{% if "flask" in article.tags %}
+    Статья про Flask!
+{% endif %}</code></pre>
+                    </div>
+
+                    <div class="tag-card">
+                        <h3><code>{% for %}</code></h3>
+                        <p>Циклы</p>
+                        <pre><code class="language-jinja">{# Простой цикл #}
+&lt;ul&gt;
+{% for article in articles %}
+    &lt;li&gt;{{ article.title }}&lt;/li&gt;
+{% endfor %}
+&lt;/ul&gt;
+
+{# Специальные переменные цикла #}
+&lt;ol&gt;
+{% for article in articles %}
+    &lt;li class="{% if loop.first %}first{% endif %}"&gt;
+        {{ loop.index }}. {{ article.title }}
+        {% if not loop.last %}|{% endif %}
+    &lt;/li&gt;
+{% else %}
+    &lt;li&gt;Статьи не найдены&lt;/li&gt;
+{% endfor %}
+&lt;/ol&gt;</code></pre>
+                    </div>
+
+                    <div class="tag-card">
+                        <h3><code>{% set %}</code></h3>
+                        <p>Создание переменных в шаблоне</p>
+                        <pre><code class="language-jinja">{% set total_price = cart.total_price %}
+{% set discount = cart.discount %}
+
+Итого: {{ total_price }}
+{% if discount %}
+    Скидка: {{ discount }}%
+    Итог со скидкой: {{ total_price - discount }}
+{% endif %}
+
+{# Сокращённая форма в блоке #}
+{% with author_name = article.author.full_name %}
+    Автор: {{ author_name }}
+{% endwith %}</code></pre>
+                    </div>
+
+                    <div class="tag-card">
+                        <h3><code>{{ url_for() }}</code></h3>
+                        <p>Генерация URL</p>
+                        <pre><code class="language-jinja">{# Простой URL #}
+&lt;a href="{{ url_for('article_list') }}"&gt;Все статьи&lt;/a&gt;
+
+{# С аргументами #}
+&lt;a href="{{ url_for('article_detail', article_id=article.id) }}"&gt;
+    Подробнее
+&lt;/a&gt;
+
+{# С именованными аргументами #}
+&lt;a href="{{ url_for('articles_by_year', year=2024) }}"&gt;
+    Статьи 2024 года
+&lt;/a&gt;
+
+{# С пространством имён (Blueprint) #}
+&lt;a href="{{ url_for('blog.article_detail', slug=article.slug) }}"&gt;
+    Читать статью
+&lt;/a&gt;</code></pre>
+                    </div>
+
+                    <div class="tag-card">
+                        <h3><code>{% with %}</code></h3>
+                        <p>Создание локального контекста</p>
+                        <pre><code class="language-jinja">{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        &lt;ul class="flashes"&gt;
+        {% for message in messages %}
+            &lt;li&gt;{{ message }}&lt;/li&gt;
+        {% endfor %}
+        &lt;/ul&gt;
+    {% endif %}
+{% endwith %}</code></pre>
+                    </div>
+
+                    <div class="tag-card">
+                        <h3><code>{% macro %}</code></h3>
+                        <p>Создание макросов (функций)</p>
+                        <pre><code class="language-jinja">{% macro render_article(article) %}
+    &lt;div class="article"&gt;
+        &lt;h2&gt;{{ article.title }}&lt;/h2&gt;
+        &lt;p&gt;{{ article.excerpt|truncate(100) }}&lt;/p&gt;
+    &lt;/div&gt;
+{% endmacro %}
+
+{# Использование макроса #}
+{{ render_article(article) }}
+
+{# Импорт макросов из другого файла #}
+{% from 'macros.html' import render_article %}</code></pre>
+                    </div>
+                </div>
+
+                <div class="advanced-tags">
+                    <h3>Продвинутые теги</h3>
+
+                    <div class="code-example">
+                        <h4><code>{% block %}</code> и <code>{% extends %}</code> (наследование)</h4>
+                        <pre><code class="language-jinja">{# base.html #}
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;{% block title %}Мой сайт{% endblock %}&lt;/title&gt;
+    {% block extra_head %}{% endblock %}
+&lt;/head&gt;
+&lt;body&gt;
+    {% block content %}{% endblock %}
+    {% block footer %}{% endblock %}
+&lt;/body&gt;
+&lt;/html&gt;
+
+{# article_detail.html #}
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block extra_head %}
+    &lt;meta name="description" content="{{ article.excerpt }}"&gt;
+{% endblock %}
+
+{% block content %}
+    &lt;h1&gt;{{ article.title }}&lt;/h1&gt;
+    {{ article.content|safe }}
+{% endblock %}</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4><code>{% include %}</code></h4>
+                        <pre><code class="language-jinja">{# Вставка повторяющихся элементов #}
+&lt;div class="main-content"&gt;
+    {% include "includes/article_header.html" %}
+
+    {{ article.content }}
+
+    {% include "includes/comments.html" %}
+&lt;/div&gt;
+
+{# Передача контекста #}
+{% include "widgets/rating.html" %}
+
+{# С импортом контекста #}
+{% include "widgets/rating.html" with context %}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Фильтры шаблонов -->
+            <section id="filters" class="content-section">
+                <h2 class="section-heading">🔧 Фильтры шаблонов</h2>
+
+                <div class="filters-categories">
+                    <h3>Строковые фильтры</h3>
+                    <div class="filters-grid">
+                        <div class="filter-card">
+                            <h4><code>lower</code> / <code>upper</code></h4>
+                            <p>Регистр символов</p>
+                            <pre><code class="language-jinja">{{ "Hello World"|lower }}  {# hello world #}
+{{ "Hello World"|upper }}  {# HELLO WORLD #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>title</code> / <code>capitalize</code></h4>
+                            <p>Заглавные буквы</p>
+                            <pre><code class="language-jinja">{{ "hello world"|title }}  {# Hello World #}
+{{ "hello world"|capitalize }}  {# Hello world #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>truncate</code></h4>
+                            <p>Обрезка строки</p>
+                            <pre><code class="language-jinja">{{ article.content|truncate(100) }}
+{# Обрезает до 100 символов с многоточием #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>replace</code></h4>
+                            <p>Замена текста</p>
+                            <pre><code class="language-jinja">{{ "Hello World"|replace("Hello", "Hi") }}
+{# Hi World #}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>Фильтры списков и словарей</h3>
+                    <div class="filters-grid">
+                        <div class="filter-card">
+                            <h4><code>length</code></h4>
+                            <p>Длина массива/строки</p>
+                            <pre><code class="language-jinja">{{ articles|length }}
+{{ "hello"|length }} {# 5 #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>first</code> / <code>last</code></h4>
+                            <p>Первый/последний элемент</p>
+                            <pre><code class="language-jinja">{{ articles|first }}
+{{ articles|last }}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>join</code></h4>
+                            <p>Объединение массива</p>
+                            <pre><code class="language-jinja">{{ article.tags|join(", ") }}
+{# python, flask, web #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>sort</code></h4>
+                            <p>Сортировка</p>
+                            <pre><code class="language-jinja">{{ articles|sort(attribute='title') }}
+{{ numbers|sort }}</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>Числовые фильтры</h3>
+                    <div class="filters-grid">
+                        <div class="filter-card">
+                            <h4><code>round</code></h4>
+                            <p>Округление чисел</p>
+                            <pre><code class="language-jinja">{{ 3.14159|round(2) }} {# 3.14 #}
+{{ 3.14159|round(2, 'floor') }} {# 3.14 #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>abs</code></h4>
+                            <p>Абсолютное значение</p>
+                            <pre><code class="language-jinja">{{ -5|abs }} {# 5 #}</code></pre>
+                        </div>
+
+                        <div class="filter-card">
+                            <h4><code>int</code> / <code>float</code></h4>
+                            <p>Преобразование типов</p>
+                            <pre><code class="language-jinja">{{ "42"|int }} {# 42 #}
+{{ "3.14"|float }} {# 3.14 #}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-filters">
+                    <h3>Создание собственных фильтров в Flask</h3>
+
+                    <div class="code-example">
+                        <h4>Регистрация кастомного фильтра</h4>
+                        <pre><code class="language-python"># app.py или filters.py
+from flask import Flask
+import markdown
+from datetime import datetime
+
+app = Flask(__name__)
+
+@app.template_filter('datetimeformat')
+def datetimeformat(value, format='%d.%m.%Y %H:%M'):
+    """Форматирование даты и времени"""
+    if value is None:
+        return ""
+    return value.strftime(format)
+
+@app.template_filter('multiply')
+def multiply_filter(value, arg):
+    """Умножает value на arg"""
+    try:
+        return float(value) * float(arg)
+    except (ValueError, TypeError):
+        return 0
+
+@app.template_filter('markdown_to_html')
+def markdown_to_html_filter(value):
+    """Конвертация Markdown в HTML"""
+    if not value:
+        return ""
+    return markdown.markdown(value)
+
+@app.template_filter('highlight')
+def highlight_filter(text, search_term):
+    """Подсветка искомого текста"""
+    if not search_term or not text:
+        return text
+
+    from flask import Markup
+    import re
+
+    pattern = re.compile(re.escape(search_term), re.IGNORECASE)
+    highlighted = pattern.sub(
+        lambda m: f'&lt;span class="highlight"&gt;{m.group()}&lt;/span&gt;',
+        text
+    )
+
+    return Markup(highlighted)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Использование в шаблоне</h4>
+                        <pre><code class="language-jinja">{# Простой фильтр #}
+Цена: {{ product.price|multiply(1.2) }} {# с НДС #}
+
+{# Форматирование даты #}
+{{ article.created_at|datetimeformat("%d.%m.%Y") }}
+
+{# Подсветка текста #}
+{{ article.content|highlight(search_query) }}
+
+{# Markdown #}
+{{ article.content|markdown_to_html|safe }}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Наследование шаблонов -->
+            <section id="inheritance" class="content-section">
+                <h2 class="section-heading">🏗️ Наследование шаблонов</h2>
+
+                <div class="inheritance-examples">
+                    <div class="example-box">
+                        <h3>Многоуровневое наследование</h3>
+                        <pre><code class="language-jinja">{# base.html - самый базовый шаблон #}
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;{% block title %}Мой сайт{% endblock %}&lt;/title&gt;
+    {% block meta %}{% endblock %}
+    {% block styles %}{% endblock %}
+&lt;/head&gt;
+&lt;body&gt;
+    {% block header %}
+        &lt;header&gt;
+            &lt;nav&gt;{% block navigation %}{% endblock %}&lt;/nav&gt;
+        &lt;/header&gt;
+    {% endblock %}
+
+    &lt;main&gt;
+        {% block content_wrapper %}
+            &lt;div class="container"&gt;
+                {% block content %}{% endblock %}
+            &lt;/div&gt;
+        {% endblock %}
+    &lt;/main&gt;
+
+    {% block footer %}
+        &lt;footer&gt;
+            &lt;p&gt;&copy; 2024 Мой сайт&lt;/p&gt;
+        &lt;/footer&gt;
+    {% endblock %}
+
+    {% block scripts %}{% endblock %}
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Шаблон для раздела сайта</h3>
+                        <pre><code class="language-jinja">{# blog/base.html - базовый шаблон для блога #}
+{% extends "base.html" %}
+
+{% block meta %}
+    &lt;meta name="description" content="Блог о программировании и веб-разработке"&gt;
+{% endblock %}
+
+{% block navigation %}
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="{{ url_for('main.index') }}"&gt;Главная&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="{{ url_for('blog.article_list') }}"&gt;Статьи&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="{{ url_for('main.about') }}"&gt;О сайте&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+{% endblock %}
+
+{% block footer %}
+    {{ super() }} {# Сохраняем содержимое из base.html #}
+    &lt;p&gt;Всего статей: {{ articles_count }}&lt;/p&gt;
+{% endblock %}</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Конкретная страница</h3>
+                        <pre><code class="language-jinja">{# blog/article_detail.html #}
+{% extends "blog/base.html" %}
+
+{% block title %}{{ article.title }} | Блог{% endblock %}
+
+{% block meta %}
+    {{ super() }}
+    &lt;meta name="keywords" content="{{ article.tags|join(', ') }}"&gt;
+    &lt;meta property="og:title" content="{{ article.title }}"&gt;
+    &lt;meta property="og:description" content="{{ article.excerpt }}"&gt;
+{% endblock %}
+
+{% block styles %}
+    {{ super() }}
+    &lt;link rel="stylesheet" href="{{ url_for('static', filename='css/article.css') }}"&gt;
+{% endblock %}
+
+{% block content %}
+    &lt;article class="article"&gt;
+        &lt;h1&gt;{{ article.title }}&lt;/h1&gt;
+        &lt;div class="meta"&gt;
+            Автор: {{ article.author.username }} |
+            Дата: {{ article.created_at|datetimeformat("%d.%m.%Y") }} |
+            Просмотры: {{ article.views }}
+        &lt;/div&gt;
+
+        &lt;div class="content"&gt;
+            {{ article.content|safe }}
+        &lt;/div&gt;
+
+        &lt;div class="tags"&gt;
+            Теги:
+            {% for tag in article.tags %}
+                &lt;a href="{{ url_for('blog.articles_by_tag', tag=tag) }}"&gt;{{ tag }}&lt;/a&gt;
+            {% endfor %}
+        &lt;/div&gt;
+    &lt;/article&gt;
+
+    {% include "blog/comments.html" %}
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    &lt;script src="{{ url_for('static', filename='js/article.js') }}"&gt;&lt;/script&gt;
+{% endblock %}</code></pre>
+                    </div>
+                </div>
+
+                <div class="inheritance-tips">
+                    <h3>Советы по наследованию</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4><code>{{ super() }}</code></h4>
+                            <p>Добавляет содержимое из родительского блока</p>
+                            <pre><code class="language-jinja">{% block styles %}
+    {{ super() }}
+    &lt;!-- Дополнительные стили --&gt;
+{% endblock %}</code></pre>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4>Вложенные блоки</h4>
+                            <p>Создание структуры с вложенными блоками</p>
+                            <pre><code class="language-jinja">{% block sidebar %}
+    {% block sidebar_nav %}{% endblock %}
+    {% block sidebar_ads %}{% endblock %}
+{% endblock %}</code></pre>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4>Динамическое наследование</h4>
+                            <p>Выбор шаблона в зависимости от условий</p>
+                            <pre><code class="language-jinja">{% extends "mobile/base.html" if is_mobile else "desktop/base.html" %}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Включения и компоненты -->
+            <section id="includes" class="content-section">
+                <h2 class="section-heading">🧩 Включения и компоненты</h2>
+
+                <div class="includes-examples">
+                    <div class="example-box">
+                        <h3>Компоненты навигации</h3>
+                        <pre><code class="language-jinja">{# includes/navigation.html #}
+&lt;nav class="navbar"&gt;
+    &lt;ul&gt;
+        {% for item in nav_items %}
+            &lt;li class="{% if request.path == item.url %}active{% endif %}"&gt;
+                &lt;a href="{{ item.url }}"&gt;{{ item.title }}&lt;/a&gt;
+            &lt;/li&gt;
+        {% endfor %}
+    &lt;/ul&gt;
+&lt;/nav&gt;
+
+{# Использование #}
+{% include "includes/navigation.html" %}</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Макросы для форм</h3>
+                        <pre><code class="language-jinja">{# macros/form_macros.html #}
+{% macro render_field(field) %}
+    &lt;div class="form-group"&gt;
+        &lt;label for="{{ field.id }}"&gt;
+            {{ field.label }}
+            {% if field.flags.required %}
+                &lt;span class="required"&gt;*&lt;/span&gt;
+            {% endif %}
+        &lt;/label&gt;
+
+        {{ field(class="form-control") }}
+
+        {% if field.errors %}
+            &lt;div class="alert alert-danger"&gt;
+                {% for error in field.errors %}
+                    &lt;p&gt;{{ error }}&lt;/p&gt;
+                {% endfor %}
+            &lt;/div&gt;
+        {% endif %}
+    &lt;/div&gt;
+{% endmacro %}
+
+{# Использование в форме #}
+{% from "macros/form_macros.html" import render_field %}
+
+&lt;form method="post"&gt;
+    {{ form.hidden_tag() }}
+    {{ render_field(form.title) }}
+    {{ render_field(form.content) }}
+    &lt;button type="submit"&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Пагинация</h3>
+                        <pre><code class="language-jinja">{# includes/pagination.html #}
+{% if pagination.has_prev or pagination.has_next %}
+    &lt;nav class="pagination"&gt;
+        {% if pagination.has_prev %}
+            &lt;a href="{{ url_for(request.endpoint, page=1) }}"&gt;&laquo; Первая&lt;/a&gt;
+            &lt;a href="{{ url_for(request.endpoint, page=pagination.prev_num) }}"&gt;Назад&lt;/a&gt;
+        {% endif %}
+
+        &lt;span class="current"&gt;
+            Страница {{ pagination.page }} из {{ pagination.pages }}
+        &lt;/span&gt;
+
+        {% if pagination.has_next %}
+            &lt;a href="{{ url_for(request.endpoint, page=pagination.next_num) }}"&gt;Вперед&lt;/a&gt;
+            &lt;a href="{{ url_for(request.endpoint, page=pagination.pages) }}"&gt;Последняя &raquo;&lt;/a&gt;
+        {% endif %}
+    &lt;/nav&gt;
+{% endif %}
+
+{# Использование в списке статей #}
+&lt;div class="articles"&gt;
+    {% for article in pagination.items %}
+        &lt;!-- отображение статьи --&gt;
+    {% endfor %}
+&lt;/div&gt;
+
+{% include "includes/pagination.html" %}</code></pre>
+                    </div>
+
+                    <div class="example-box">
+                        <h3>Карточка товара/статьи</h3>
+                        <pre><code class="language-jinja">{# includes/article_card.html #}
+&lt;article class="article-card"&gt;
+    {% if article.image %}
+        &lt;img src="{{ url_for('static', filename='uploads/' + article.image) }}" alt="{{ article.title }}"&gt;
+    {% endif %}
+
+    &lt;div class="card-content"&gt;
+        &lt;h3&gt;
+            &lt;a href="{{ url_for('blog.article_detail', article_id=article.id) }}"&gt;
+                {{ article.title }}
+            &lt;/a&gt;
+        &lt;/h3&gt;
+
+        &lt;div class="meta"&gt;
+            &lt;span&gt;{{ article.created_at|datetimeformat("%d.%m.%Y") }}&lt;/span&gt;
+            &lt;span&gt;{{ article.author.username }}&lt;/span&gt;
+            &lt;span&gt;{{ article.views }} просмотров&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;p&gt;{{ article.excerpt|truncate(100) }}&lt;/p&gt;
+
+        &lt;div class="tags"&gt;
+            {% for tag in article.tags[:3] %}
+                &lt;a href="{{ url_for('blog.articles_by_tag', tag=tag) }}" class="tag"&gt;
+                    {{ tag }}
+                &lt;/a&gt;
+            {% endfor %}
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/article&gt;
+
+{# Использование в цикле #}
+&lt;div class="articles-grid"&gt;
+    {% for article in articles %}
+        {% include "includes/article_card.html" %}
+    {% endfor %}
+&lt;/div&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Лучшие практики -->
+            <section id="best-practices" class="content-section">
+                <h2 class="section-heading">🏆 Лучшие практики</h2>
+
+                <div class="best-practices-grid">
+                    <div class="practice-card">
+                        <h3>✅ Минимум логики</h3>
+                        <ul>
+                            <li>Логика — в представлениях и моделях</li>
+                            <li>Представление — в шаблонах</li>
+                            <li>Используйте фильтры для форматирования</li>
+                            <li>Сложные вычисления — в Python коде</li>
+                        </ul>
+                        <pre><code class="language-jinja">{# ПЛОХО #}
+{% if article.comments|length > 10 and article.views > 1000 %}
+    Популярная статья!
+{% endif %}
+
+{# ХОРОШО (в представлении) #}
+# В Python коде
+is_popular = len(article.comments) > 10 and article.views > 1000
+
+{# В шаблоне #}
+{% if is_popular %}Популярная статья!{% endif %}</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Безопасность</h3>
+                        <ul>
+                            <li>Всегда экранируйте пользовательский ввод</li>
+                            <li>Используйте <code>|safe</code> с осторожностью</li>
+                            <li>Проверяйте данные перед отображением</li>
+                            <li>Используйте встроенные фильтры экранирования</li>
+                        </ul>
+                        <pre><code class="language-jinja">{# БЕЗОПАСНО #}
+{{ user_input|e }}
+{{ user_input }} {# экранируется автоматически #}
+
+{# ОПАСНО (только если доверяете источнику) #}
+{{ html_content|safe }}
+{{ markdown_content|markdown_to_html|safe }}</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Производительность</h3>
+                        <ul>
+                            <li>Используйте eager loading для связанных данных</li>
+                            <li>Кэшируйте части шаблонов</li>
+                            <li>Избегайте сложных вычислений в циклах</li>
+                            <li>Используйте пагинацию для больших списков</li>
+                        </ul>
+                        <pre><code class="language-jinja">{# Использование кэширования #}
+{% cache 300, 'sidebar' %}
+    {# сложные вычисления для sidebar #}
+{% endcache %}</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Поддерживаемость</h3>
+                        <ul>
+                            <li>Используйте наследование шаблонов</li>
+                            <li>Создавайте макросы и компоненты</li>
+                            <li>Давайте понятные имена блокам</li>
+                            <li>Комментируйте сложные участки</li>
+                        </ul>
+                        <pre><code class="language-jinja">{# ХОРОШАЯ СТРУКТУРА #}
+templates/
+├── base.html
+├── blog/
+│   ├── base.html
+│   ├── list.html
+│   └── detail.html
+├── includes/
+│   ├── header.html
+│   ├── footer.html
+│   └── pagination.html
+└── macros/
+    └── form_macros.html</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Макросы и компоненты</h3>
+                        <ul>
+                            <li>Создавайте переиспользуемые макросы</li>
+                            <li>Используйте <code>{% from ... import ... %}</code></li>
+                            <li>Создавайте библиотеки макросов</li>
+                            <li>Используйте аргументы по умолчанию</li>
+                        </ul>
+                        <pre><code class="language-jinja">{% macro alert(message, category='info') %}
+    &lt;div class="alert alert-{{ category }}"&gt;
+        {{ message }}
+    &lt;/div&gt;
+{% endmacro %}
+
+{# Использование #}
+{{ alert("Операция выполнена успешно!", "success") }}
+{{ alert("Произошла ошибка", "danger") }}</code></pre>
+                    </div>
+
+                    <div class="practice-card">
+                        <h3>✅ Тестирование шаблонов</h3>
+                        <ul>
+                            <li>Тестируйте шаблоны изолированно</li>
+                            <li>Проверяйте все условные ветки</li>
+                            <li>Тестируйте с различными данными</li>
+                            <li>Используйте контекст для тестирования</li>
+                        </ul>
+                        <pre><code class="language-python"># tests.py
+from flask import template_rendered
+import pytest
+
+def test_article_template(app):
+    with app.test_client() as client:
+        # Создаем тестовые данные
+        test_data = {
+            'article': {
+                'title': 'Test Article',
+                'is_published': True
+            }
+        }
+
+        # Рендерим шаблон
+        rendered = app.jinja_env.get_template('article_detail.html')
+        result = rendered.render(**test_data)
+
+        assert 'Test Article' in result
+        assert 'Опубликовано' in result</code></pre>
+                    </div>
+                </div>
+
+                <div class="cheatsheet-box">
+                    <h3>📋 Шпаргалка по Jinja2</h3>
+                    <div class="cheatsheet">
+                        <div class="cheatsheet-column">
+                            <h4>Синтаксис</h4>
+                            <ul>
+                                <li><code>{{ variable }}</code> - переменная</li>
+                                <li><code>{% tag %}</code> - тег</li>
+                                <li><code>{# comment #}</code> - комментарий</li>
+                                <li><code>{{ var|filter }}</code> - фильтр</li>
+                            </ul>
+                        </div>
+
+                        <div class="cheatsheet-column">
+                            <h4>Основные теги</h4>
+                            <ul>
+                                <li><code>{% if %}</code> - условие</li>
+                                <li><code>{% for %}</code> - цикл</li>
+                                <li><code>{% block %}</code> - блок</li>
+                                <li><code>{% extends %}</code> - наследование</li>
+                                <li><code>{% include %}</code> - включение</li>
+                                <li><code>{% macro %}</code> - макрос</li>
+                            </ul>
+                        </div>
+
+                        <div class="cheatsheet-column">
+                            <h4>Полезные фильтры</h4>
+                            <ul>
+                                <li><code>default("значение")</code> - значение по умолчанию</li>
+                                <li><code>length</code> - длина</li>
+                                <li><code>truncate(N)</code> - обрезка</li>
+                                <li><code>safe</code> - безопасный HTML</li>
+                                <li><code>e</code> - экранирование</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic3-2-theory.html" class="nav-button prev">← Система маршрутизации URL</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Язык шаблонов Jinja2.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>

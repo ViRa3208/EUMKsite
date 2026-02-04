@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование | Веб-разработка на Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+</head>
+<body>
+<div class="container">
+    <!-- Навигационная панель -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">← На главную</a>
+            <div class="nav-links">
+                <a href="#test" class="nav-link">Тест</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+        <a href="../index.html">Главная</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Тестирование по всем разделам</span>
+    </div>
+
+    <!-- Заголовок -->
+    <header class="theory-header">
+        <h1 class="theory-title">Тест по веб-разработке на Flask</h1>
+        <p class="theory-subtitle">Ответьте на все вопросы, затем нажмите кнопку «Проверить результат».</p>
+    </header>
+
+    <main class="theory-content" id="test">
+        <section class="content-section">
+            <h2 class="section-heading">🧪 Тестирование знаний по Flask</h2>
+
+            <div class="info-box">
+                <strong>📌 Инструкция:</strong> выберите один вариант ответа для каждого вопроса. После проверки теста
+                вы увидите количество правильных ответов и процент. Вопросы будут подсвечены зелёным (верно)
+                или красным (ошибка).
+            </div>
+
+            <div class="warning-box">
+                <strong>Внимание: </strong>Для успешного прохождения теста необходимо дать 60% правильных ответов.
+            </div>
+
+            <div class="questions-container">
+
+                <!-- Вопрос 1 -->
+                <div class="question-item" id="question-1">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <p class="question-text">
+                            Flask является фреймворком какого типа?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q1" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">Full-stack фреймворк</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q1" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">Микрофреймворк</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q1" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Asynchronous фреймворк</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q1" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">Монофреймворк</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="question-item" id="question-2">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <p class="question-text">
+                            Какой декоратор используется для создания маршрута в Flask?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q2" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">@app.endpoint()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q2" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">@app.route()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q2" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">@app.url()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q2" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">@app.path()</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="question-item" id="question-3">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <p class="question-text">
+                            Какой метод SQLAlchemy используется для получения одного объекта по ID?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q3" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">filter_by()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q3" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">get()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q3" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">find()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q3" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">first()</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="question-item" id="question-4">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <p class="question-text">
+                            Как запустить Flask приложение в режиме разработки?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q4" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">flask run</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q4" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">python app.py start</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q4" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">run flask app</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q4" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">flask start server</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 5 -->
+                <div class="question-item" id="question-5">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <p class="question-text">
+                            Какой тег шаблонизатора Jinja2 используется для организации цикла?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q5" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">{% loop %}</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q5" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">{% while %}</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q5" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">{% for ... in ... %}</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q5" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">{% iterate %}</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 6 -->
+                <div class="question-item" id="question-6">
+                    <div class="question-header">
+                        <div class="question-number">6</div>
+                        <p class="question-text">
+                            Какой объект в Flask используется для хранения данных между запросами одного пользователя?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q6" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">request</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q6" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">session</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q6" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">context</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q6" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">storage</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 7 -->
+                <div class="question-item" id="question-7">
+                    <div class="question-header">
+                        <div class="question-number">7</div>
+                        <p class="question-text">
+                            Какое расширение Flask используется для работы с формами и CSRF защитой?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q7" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">Flask-Forms</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q7" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">Flask-WTF</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q7" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Flask-FormBuilder</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q7" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">Flask-Validation</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 8 -->
+                <div class="question-item" id="question-8">
+                    <div class="question-header">
+                        <div class="question-number">8</div>
+                        <p class="question-text">
+                            Какой метод формы Flask-WTF проверяет корректность введённых данных?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q8" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">validate()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q8" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">validate_on_submit()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q8" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">is_valid()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q8" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">check()</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 9 -->
+                <div class="question-item" id="question-9">
+                    <div class="question-header">
+                        <div class="question-number">9</div>
+                        <p class="question-text">
+                            Какой декоратор Flask-Login используется для ограничения доступа к маршруту только для авторизованных пользователей?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q9" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">@login_required</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q9" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">@auth_only</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q9" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">@permission_required</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q9" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">@user_check</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 10 -->
+                <div class="question-item" id="question-10">
+                    <div class="question-header">
+                        <div class="question-number">10</div>
+                        <p class="question-text">
+                            Какое расширение используется для создания REST API в Flask?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q10" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">Flask-API</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q10" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">Flask-RESTful или Flask-RESTx</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q10" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Flask-Endpoints</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q10" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">Flask-Resources</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 11 -->
+                <div class="question-item" id="question-11">
+                    <div class="question-header">
+                        <div class="question-number">11</div>
+                        <p class="question-text">
+                            Какой метод SQLAlchemy возвращает первый объект или <code>None</code>, если объект не найден?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q11" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">filter_by()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q11" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">get()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q11" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">first()</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q11" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">one_or_none()</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 12 -->
+                <div class="question-item" id="question-12">
+                    <div class="question-header">
+                        <div class="question-number">12</div>
+                        <p class="question-text">
+                            Какое расширение Flask используется для миграций базы данных?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q12" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">Flask-Migrate</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q12" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">Flask-DBMigrate</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q12" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Flask-Alembic</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q12" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">Flask-SQLMigrate</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 13 -->
+                <div class="question-item" id="question-13">
+                    <div class="question-header">
+                        <div class="question-number">13</div>
+                        <p class="option-text">
+                            Какой тип отношения SQLAlchemy используется для связи «один-ко-многим» (например, Автор → Книга)?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q13" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">relationship() с backref</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q13" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">ForeignKey</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q13" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Both A and B</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q13" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">OneToManyField</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 14 -->
+                <div class="question-item" id="question-14">
+                    <div class="question-header">
+                        <div class="question-number">14</div>
+                        <p class="question-text">
+                            Как в шаблоне Jinja2 подключить статический CSS-файл?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q14" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">&lt;link href="static/style.css"&gt;</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q14" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">&lt;link href="{{ url_for('static', filename='style.css') }}"&gt;</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q14" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">&lt;link href="/static/style.css"&gt;</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q14" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">&lt;link href="{% static 'style.css' %}"&gt;</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 15 -->
+                <div class="question-item" id="question-15">
+                    <div class="question-header">
+                        <div class="question-number">15</div>
+                        <p class="question-text">
+                            Какой объект Flask используется для работы с базой данных через ORM?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q15" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">db (Flask-SQLAlchemy)</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q15" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">database</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q15" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">models</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q15" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">orm</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 16 -->
+                <div class="question-item" id="question-16">
+                    <div class="question-header">
+                        <div class="question-number">16</div>
+                        <p class="question-text">
+                            Какой HTTP-метод в RESTful API обычно соответствует операции обновления всего объекта?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q16" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">GET</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q16" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">POST</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q16" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">PUT</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q16" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">DELETE</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 17 -->
+                <div class="question-item" id="question-17">
+                    <div class="question-header">
+                        <div class="question-number">17</div>
+                        <p class="question-text">
+                            Какой переменной окружения нужно установить для запуска Flask в режиме разработки?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q17" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">FLASK_ENV=development</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q17" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">FLASK_DEBUG=1</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q17" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">FLASK_APP=app.py</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q17" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">Все вышеперечисленные</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 18 -->
+                <div class="question-item" id="question-18">
+                    <div class="question-header">
+                        <div class="question-number">18</div>
+                        <p class="question-text">
+                            Какое расширение используется для JWT аутентификации в Flask?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q18" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">Flask-JWT</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q18" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">Flask-JWT-Extended</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q18" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Flask-Auth-JWT</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q18" value="D.</span>
+                                    <span class="option-text">Flask-JWT-Manager</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 19 -->
+                <div class="question-item" id="question-19">
+                    <div class="question-header">
+                        <div class="question-number">19</div>
+                        <p class="question-text">
+                            Как создать пользовательский фильтр в Jinja2?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q19" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">С помощью @app.template_filter() декоратора</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q19" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">В отдельном файле filters.py</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q19" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">Используя Jinja2.Environment</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q19" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">Все варианты верны</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Вопрос 20 -->
+                <div class="question-item" id="question-20">
+                    <div class="question-header">
+                        <div class="question-number">20</div>
+                        <p class="question-text">
+                            Какой фреймворк для тестирования чаще всего используется с Flask?
+                        </p>
+                    </div>
+                    <div class="question-answer">
+                        <ul class="options-list">
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q20" value="A">
+                                    <span class="option-letter">A.</span>
+                                    <span class="option-text">pytest</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q20" value="B">
+                                    <span class="option-letter">B.</span>
+                                    <span class="option-text">unittest</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q20" value="C">
+                                    <span class="option-letter">C.</span>
+                                    <span class="option-text">nose</span>
+                                </label>
+                            </li>
+                            <li class="option-item">
+                                <label class="option-label">
+                                    <input type="radio" name="q20" value="D">
+                                    <span class="option-letter">D.</span>
+                                    <span class="option-text">doctest</span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Кнопка проверки и результат -->
+            <div class="test-controls">
+                <button class="check-button" id="check-test">Проверить результат</button>
+
+                <div class="result-box" id="test-result">
+                    <strong>Результат теста:</strong>
+                    <div class="result-details" id="result-text"></div>
+
+                    <div class="legend-box">
+                        <span class="legend-mark">
+                            <span class="legend-color correct"></span>
+                            — вопрос с правильным ответом
+                        </span>
+                        <span class="legend-mark">
+                            <span class="legend-color incorrect"></span>
+                            — вопрос с неправильным ответом или без ответа
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Навигация -->
+    <div class="theory-navigation">
+        <a href="prac-tasks.html" class="nav-button prev">← Практические задания</a>
+        <a href="../index.html" class="nav-button home">На главную</a>
+    </div>
+
+    <footer class="theory-footer">
+        <p>&copy; 2025 ЭУМК "Веб-разработка на Flask". Тестирование.</p>
+    </footer>
+</div>
+
+<script src="../js/test.js"></script>
+</body>
+</html>

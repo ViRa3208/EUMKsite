@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практические задания | Веб-разработка на Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#exercises" class="nav-link">Задания</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Практические задания</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Практические задания</h1>
+            <p class="theory-subtitle">Создание веб-приложений на Flask</p>
+        </header>
+
+        <main class="theory-content">
+
+            <!-- Секция с упражнениями -->
+            <section id="exercises" class="content-section">
+                <h2 class="section-heading">💻 Практические задания по Flask</h2>
+
+                <div class="info-box">
+                    <strong>📌 Требования к выполнению:</strong> Для получения зачёта необходимо выполнить не менее 60% заданий 1-10, либо дополнительные задания 11-12. Предоставьте исходный код, продемонстрируйте работоспособность и будьте готовы объяснить решение.
+                </div>
+
+                <div class="exercises-container">
+                    <!-- Задание 1 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 1</span>
+                        </div>
+                        <h3 class="exercise-title">Создание моделей и базы данных</h3>
+                        <div class="exercise-description">
+                            <p>Создайте приложение <code>library</code> с моделями <code>Author</code> и <code>Book</code> (связь ForeignKey) с использованием Flask-SQLAlchemy.</p>
+                            <ul class="content-list">
+                                <li>Настройте подключение к SQLite базе данных</li>
+                                <li>Создайте миграции с помощью Flask-Migrate</li>
+                                <li>Реализуйте заполнение базы начальными данными через консольные команды</li>
+                                <li>Отображайте: автора, название и год издания</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> Flask-SQLAlchemy, модели, миграции, ORM, связи между моделями.
+                        </div>
+                    </div>
+
+                    <!-- Задание 2 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 2</span>
+                        </div>
+                        <h3 class="exercise-title">Реализация маршрутов и шаблонов</h3>
+                        <div class="exercise-description">
+                            <p>Создайте два маршрута (endpoints):</p>
+                            <ul class="content-list">
+                                <li>Для отображения списка всех книг</li>
+                                <li>Для детальной страницы одной книги</li>
+                            </ul>
+                            <p>Настройте маршруты и создайте HTML-шаблоны с использованием Jinja2 и наследования (<code>base.html</code>).</p>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> маршрутизация Flask, шаблоны Jinja2, наследование шаблонов, контекст шаблонов.
+                        </div>
+                    </div>
+
+                    <!-- Задание 3 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 3</span>
+                        </div>
+                        <h3 class="exercise-title">Работа с формами (WTForms)</h3>
+                        <div class="exercise-description">
+                            <p>Создайте две формы с использованием Flask-WTF:</p>
+                            <ul class="content-list">
+                                <li><code>ContactForm</code> с полями: имя, email, текст сообщения</li>
+                                <li><code>BookForm</code> для добавления новых книг с валидацией</li>
+                            </ul>
+                            <p>Реализуйте обработку форм с защитой от CSRF и валидацией данных.</p>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> Flask-WTF, формы, валидация, CSRF защита, обработка POST-запросов.
+                        </div>
+                    </div>
+
+                    <!-- Задание 4 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 4</span>
+                        </div>
+                        <h3 class="exercise-title">Настройка аутентификации и контроля доступа</h3>
+                        <div class="exercise-description">
+                            <p>Реализуйте систему аутентификации с Flask-Login:</p>
+                            <ul class="content-list">
+                                <li>Создайте представление для добавления новой книги, защищённое декоратором <code>@login_required</code></li>
+                                <li>Реализуйте регистрацию нового пользователя с хешированием паролей (Flask-Bcrypt)</li>
+                                <li>Настройте страницы входа и выхода</li>
+                                <li>Создайте модель User с необходимыми полями</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> Flask-Login, аутентификация, декораторы доступа, хеширование паролей.
+                        </div>
+                    </div>
+
+                    <!-- Задание 5 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 5</span>
+                        </div>
+                        <h3 class="exercise-title">Создание REST API с Flask-RESTful</h3>
+                        <div class="exercise-description">
+                            <p>Создайте REST API для моделей <code>Author</code> и <code>Book</code>:</p>
+                            <ul class="content-list">
+                                <li>Используйте Flask-RESTful или Flask-RESTx для создания ресурсов</li>
+                                <li>Реализуйте полный CRUD для книг</li>
+                                <li>Добавьте права доступа через декораторы</li>
+                                <li>Реализуйте сериализацию/десериализацию данных</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> Flask-RESTful/Flask-RESTx, REST API, ресурсы, сериализация.
+                        </div>
+                    </div>
+
+                    <!-- Задание 6 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 6</span>
+                        </div>
+                        <h3 class="exercise-title">Сложные запросы SQLAlchemy и оптимизация</h3>
+                        <div class="exercise-description">
+                            <p>Напишите сложные запросы к моделям библиотеки:</p>
+                            <ul class="content-list">
+                                <li>Получите всех авторов, у которых есть книги, изданные после 2020 года</li>
+                                <li>Посчитайте среднее количество книг у авторов</li>
+                                <li>Оптимизируйте запрос для получения списка книг вместе с информацией об авторе за один SQL-запрос (joined load)</li>
+                                <li>Используйте агрегатные функции SQLAlchemy</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> сложные запросы SQLAlchemy, оптимизация, отношения, агрегация.
+                        </div>
+                    </div>
+
+                    <!-- Задание 7 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 7</span>
+                        </div>
+                        <h3 class="exercise-title">Кастомные команды и консольные скрипты</h3>
+                        <div class="exercise-description">
+                            <p>Создайте кастомные CLI команды для Flask:</p>
+                            <ul class="content-list">
+                                <li>Команду для создания пользователей администраторов</li>
+                                <li>Скрипт для импорта книг из CSV файла</li>
+                                <li>Команду для генерации тестовых данных</li>
+                                <li>Используйте Click для создания CLI интерфейса</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> Flask CLI, кастомные команды, Click, работа с файлами.
+                        </div>
+                    </div>
+
+                    <!-- Задание 8 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 8</span>
+                        </div>
+                        <h3 class="exercise-title">Работа со статическими и медиафайлами</h3>
+                        <div class="exercise-description">
+                            <p>Настройте работу с файлами в проекте:</p>
+                            <ul class="content-list">
+                                <li>Добавьте к модели <code>Book</code> поле <code>cover</code> (для хранения пути к файлу)</li>
+                                <li>Настройте загрузку и отдачу файлов через Flask</li>
+                                <li>Модифицируйте шаблоны для отображения обложки книги</li>
+                                <li>Реализуйте загрузку обложки через форму с валидацией типа и размера файла</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> статические файлы, загрузка файлов, валидация файлов, безопасная работа с файлами.
+                        </div>
+                    </div>
+
+                    <!-- Задание 9 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 9</span>
+                        </div>
+                        <h3 class="exercise-title">Создание пользовательских фильтров и контекстных процессоров</h3>
+                        <div class="exercise-description">
+                            <p>Расширьте возможности шаблонов Jinja2:</p>
+                            <ul class="content-list">
+                                <li>Создайте пользовательский фильтр Jinja2, который преобразует строку в формат "Заглавные Буквы Каждого Слова"</li>
+                                <li>Создайте контекстный процессор, который добавляет список последних 5 добавленных книг во все шаблоны</li>
+                                <li>Реализуйте макросы (macros) для повторяющихся элементов интерфейса</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> пользовательские фильтры Jinja2, контекстные процессоры, макросы.
+                        </div>
+                    </div>
+
+                    <!-- Задание 10 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 10</span>
+                        </div>
+                        <h3 class="exercise-title">Тестирование приложения</h3>
+                        <div class="exercise-description">
+                            <p>Создайте комплексные тесты для приложения:</p>
+                            <ul class="content-list">
+                                <li>Напишите модульные тесты для моделей</li>
+                                <li>Напишите тесты для API-эндпоинтов</li>
+                                <li>Протестируйте формы и представления</li>
+                                <li>Используйте pytest и flask-testing</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> тестирование Flask, pytest, тесты моделей, тесты API.
+                        </div>
+                    </div>
+
+                    <!-- Задание 11 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 11 (дополнительное)</span>
+                        </div>
+                        <h3 class="exercise-title">JWT аутентификация и расширенное API</h3>
+                        <div class="exercise-description">
+                            <p>Расширьте API дополнительными функциями:</p>
+                            <ul class="content-list">
+                                <li>Реализуйте JWT аутентификацию с Flask-JWT-Extended</li>
+                                <li>Добавьте пагинацию в API эндпоинты</li>
+                                <li>Реализуйте поиск по названию книги и фильтрацию по диапазону годов издания</li>
+                                <li>Настройте CORS для кросс-доменных запросов</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> JWT аутентификация, пагинация, фильтрация, Flask-JWT-Extended, Flask-CORS.
+                        </div>
+                    </div>
+
+                    <!-- Задание 12 -->
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-number">Практическое задание 12 (дополнительное)</span>
+                        </div>
+                        <h3 class="exercise-title">Мини-проект: Веб-приложение «Библиотека»</h3>
+                        <div class="exercise-description">
+                            <p>Создайте полноценное веб-приложение с функциями:</p>
+                            <ul class="content-list">
+                                <li>Публичный каталог книг с поиском и фильтрацией</li>
+                                <li>Личный кабинет пользователя с возможностью оставлять рецензии на книги (отдельная модель <code>Review</code>)</li>
+                                <li>REST API для мобильного клиента с JWT аутентификацией</li>
+                                <li>Панель администратора с Flask-Admin</li>
+                                <li>Сборка проекта в Docker-контейнер с PostgreSQL</li>
+                                <li>Конфигурация через environment variables</li>
+                            </ul>
+                        </div>
+                        <div class="exercise-requirements">
+                            <strong>Проверяемые навыки:</strong> полный цикл разработки на Flask, Docker, Flask-Admin, комплексная архитектура.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <strong>📝 Критерии оценки:</strong>
+                    <ul>
+                        <li>Корректность реализации функциональности</li>
+                        <li>Чистота и структурированность кода (PEP 8, соглашения Flask)</li>
+                        <li>Работоспособность приложения</li>
+                        <li>Понимание архитектуры и способность объяснить решение</li>
+                        <li>Учет требований безопасности (CSRF, валидация, права доступа, SQL-инъекции)</li>
+                        <li>Правильное использование расширений Flask</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="testing.html" class="nav-button next">Тестирование →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-разработка на Flask". Практические задания.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+</body>
+</html>

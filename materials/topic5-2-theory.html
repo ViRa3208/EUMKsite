@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Представления на основе классов | Flask RESTful</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#introduction" class="nav-link">Введение</a>
+                    <a href="#resource-views" class="nav-link">Resource Views</a>
+                    <a href="#flask-restx" class="nav-link">Flask-RESTX</a>
+                    <a href="#custom" class="nav-link">Кастомные Views</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic5-1-theory.html">Раздел 5: Flask RESTful</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Представления на основе классов</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Представления на основе классов в Flask</h1>
+            <p class="theory-subtitle">Изучаем различные типы классовых представлений во Flask для создания мощных API</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section id="introduction" class="content-section">
+                <h2 class="section-heading">📚 Введение в классовые представления Flask</h2>
+                <div class="content-box">
+                    <p><strong>Классовые представления</strong> во Flask предоставляют мощный и гибкий способ создания API endpoints. В отличие от Django, Flask использует подход на основе классов-ресурсов (Resources) и декораторов.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Основные преимущества:</strong> Повторное использование кода, разделение ответственности по HTTP методам, поддержка миксинов, удобство тестирования.
+                    </div>
+
+                    <div class="cbv-hierarchy">
+                        <h3>Подходы к созданию API во Flask</h3>
+                        <div class="hierarchy-tree">
+                            <div class="tree-level">
+                                <div class="tree-node"><code>Функциональные представления</code> (базовый Flask)</div>
+                            </div>
+                            <div class="tree-level">
+                                <div class="tree-arrow">↓</div>
+                                <div class="tree-node"><code>Методные представления</code> (class-based views)</div>
+                            </div>
+                            <div class="tree-level">
+                                <div class="tree-branch">
+                                    <div class="tree-arrow">↙</div>
+                                    <div class="tree-node"><code>Flask-RESTful Resources</code></div>
+                                    <div class="tree-arrow">↘</div>
+                                </div>
+                            </div>
+                            <div class="tree-level">
+                                <div class="tree-branch">
+                                    <div class="tree-column">
+                                        <div class="tree-node"><code>Flask-RESTX</code> (с Swagger)</div>
+                                    </div>
+                                    <div class="tree-column">
+                                        <div class="tree-node"><code>Кастомные классы</code> с миксинами</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cbv-comparison">
+                        <h3>Сравнение подходов к созданию представлений</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Подход</th>
+                                    <th>Плюсы</th>
+                                    <th>Минусы</th>
+                                    <th>Когда использовать</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Функциональные представления</strong></td>
+                                    <td>Простота, прямота, полный контроль</td>
+                                    <td>Повторение кода, сложность поддержки</td>
+                                    <td>Простые endpoints, прототипы</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Методные классы</strong></td>
+                                    <td>Разделение методов, повторное использование</td>
+                                    <td>Требует ручной маршрутизации</td>
+                                    <td>Небольшие API, кастомная логика</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Flask-RESTful Resources</strong></td>
+                                    <td>Стандартные паттерны, встроенная валидация</td>
+                                    <td>Меньше гибкости в маршрутизации</td>
+                                    <td>Стандартные REST API</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Flask-RESTX</strong></td>
+                                    <td>Автодокументация Swagger, расширенные возможности</td>
+                                    <td>Сложнее для новичков</td>
+                                    <td>Публичные API, требующие документации</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resource Views -->
+            <section id="resource-views" class="content-section">
+                <h2 class="section-heading">🔧 Flask-RESTful Resource Views</h2>
+
+                <div class="apiview-intro">
+                    <h3>Что такое Resource во Flask-RESTful?</h3>
+                    <p><strong>Resource</strong> — это основной класс представлений в Flask-RESTful. Каждый метод класса (get, post, put, delete, patch) обрабатывает соответствующий HTTP метод для данного ресурса.</p>
+
+                    <div class="code-example">
+                        <h4>Базовая структура Resource</h4>
+                        <pre><code class="language-python">from flask_restful import Resource, reqparse
+from flask import request, jsonify
+from api.models import db, Article
+from api.schemas import ArticleSchema
+
+article_schema = ArticleSchema()
+articles_schema = ArticleSchema(many=True)
+
+class ArticleListResource(Resource):
+    """
+    API endpoint для получения списка статей и создания новых.
+    """
+
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('title', type=str, required=True)
+        self.parser.add_argument('content', type=str, required=True)
+        self.parser.add_argument('author_id', type=int, required=True)
+
+    def get(self):
+        """Обработка GET запросов - список статей"""
+        articles = Article.query.filter_by(is_published=True).all()
+        return jsonify(articles_schema.dump(articles))
+
+    def post(self):
+        """Обработка POST запросов - создание статьи"""
+        args = self.parser.parse_args()
+
+        article = Article(
+            title=args['title'],
+            content=args['content'],
+            author_id=args['author_id']
+        )
+
+        db.session.add(article)
+        db.session.commit()
+
+        return article_schema.dump(article), 201
+
+class ArticleResource(Resource):
+    """
+    API endpoint для работы с конкретной статьей.
+    """
+
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('title', type=str)
+        self.parser.add_argument('content', type=str)
+        self.parser.add_argument('is_published', type=bool)
+
+    def get(self, article_id):
+        """Получение конкретной статьи"""
+        article = Article.query.get_or_404(article_id)
+        return article_schema.dump(article)
+
+    def put(self, article_id):
+        """Полное обновление статьи"""
+        article = Article.query.get_or_404(article_id)
+        args = self.parser.parse_args()
+
+        article.title = args.get('title', article.title)
+        article.content = args.get('content', article.content)
+        article.is_published = args.get('is_published', article.is_published)
+
+        db.session.commit()
+        return article_schema.dump(article)
+
+    def delete(self, article_id):
+        """Удаление статьи"""
+        article = Article.query.get_or_404(article_id)
+        db.session.delete(article)
+        db.session.commit()
+        return {'message': 'Статья удалена'}, 204</code></pre>
+                    </div>
+                </div>
+
+                <div class="apiview-methods">
+                    <h3>Методы и возможности Resource</h3>
+
+                    <div class="methods-grid">
+                        <div class="method-card">
+                            <h4>HTTP методы</h4>
+                            <p>Основные методы для обработки запросов:</p>
+                            <pre><code class="language-python">class MyResource(Resource):
+    def get(self, *args, **kwargs)
+    def post(self, *args, **kwargs)
+    def put(self, *args, **kwargs)
+    def patch(self, *args, **kwargs)
+    def delete(self, *args, **kwargs)
+    def head(self, *args, **kwargs)
+    def options(self, *args, **kwargs)</code></pre>
+                        </div>
+
+                        <div class="method-card">
+                            <h4>Валидация с reqparse</h4>
+                            <p>Встроенная валидация входных данных:</p>
+                            <pre><code class="language-python">from flask_restful import reqparse
+
+parser = reqparse.RequestParser()
+parser.add_argument('name', type=str, required=True)
+parser.add_argument('age', type=int, default=18)
+parser.add_argument('email', type=str)
+parser.add_argument('tags', type=str, action='append')
+parser.add_argument('price', type=float)
+parser.add_argument('active', type=bool)
+
+# Использование
+args = parser.parse_args()</code></pre>
+                        </div>
+
+                        <div class="method-card">
+                            <h4>Декораторы для аутентификации</h4>
+                            <p>Кастомные декораторы для контроля доступа:</p>
+                            <pre><code class="language-python">from functools import wraps
+from flask import request, jsonify
+import jwt
+
+def token_required(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        token = request.headers.get('Authorization')
+        if not token:
+            return jsonify({'message': 'Token is missing'}), 401
+        # Проверка токена
+        return f(*args, **kwargs)
+    return decorated
+
+class ProtectedResource(Resource):
+    @token_required
+    def get(self):
+        return {'data': 'protected'}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apiview-examples">
+                    <h3>Практические примеры Resource</h3>
+
+                    <div class="example-card">
+                        <h4>Пример 1: API с бизнес-логикой заказов</h4>
+                        <pre><code class="language-python">from flask_restful import Resource, reqparse
+from flask import request, jsonify
+from api.models import db, Order, Product, User
+from api.schemas import OrderSchema
+from api.auth import token_required
+from datetime import datetime
+
+order_schema = OrderSchema()
+orders_schema = OrderSchema(many=True)
+
+class OrderResource(Resource):
+    """API для работы с заказами"""
+
+    def __init__(self):
+        self.parser = reqparse.RequestParser()
+        self.parser.add_argument('product_id', type=int, required=True)
+        self.parser.add_argument('quantity', type=int, default=1)
+        self.parser.add_argument('shipping_address', type=str, required=True)
+
+    @token_required
+    def get(self, current_user):
+        """Получение заказов пользователя"""
+        orders = Order.query.filter_by(user_id=current_user.id).all()
+        return jsonify(orders_schema.dump(orders))
+
+    @token_required
+    def post(self, current_user):
+        """Создание нового заказа"""
+        args = self.parser.parse_args()
+
+        # Проверка наличия товара
+        product = Product.query.get(args['product_id'])
+        if not product:
+            return {'error': 'Товар не найден'}, 404
+
+        if product.stock < args['quantity']:
+            return {'error': 'Недостаточно товара на складе'}, 400
+
+        # Создание заказа
+        order = Order(
+            user_id=current_user.id,
+            product_id=args['product_id'],
+            quantity=args['quantity'],
+            shipping_address=args['shipping_address'],
+            total_price=product.price * args['quantity'],
+            status='pending'
+        )
+
+        # Резервирование товара
+        product.stock -= args['quantity']
+
+        db.session.add(order)
+        db.session.commit()
+
+        return order_schema.dump(order), 201
+
+    @token_required
+    def put(self, order_id, current_user):
+        """Обновление статуса заказа"""
+        order = Order.query.filter_by(
+            id=order_id,
+            user_id=current_user.id
+        ).first_or_404()
+
+        # Только определенные статусы можно обновлять
+        if order.status in ['shipped', 'delivered', 'cancelled']:
+            return {'error': 'Нельзя изменить статус этого заказа'}, 400
+
+        new_status = request.json.get('status')
+        if new_status not in ['processing', 'cancelled']:
+            return {'error': 'Недопустимый статус'}, 400
+
+        order.status = new_status
+        if new_status == 'cancelled':
+            # Возврат товара на склад
+            order.product.stock += order.quantity
+
+        db.session.commit()
+        return order_schema.dump(order)</code></pre>
+                    </div>
+
+                    <div class="example-card">
+                        <h4>Пример 2: API с пагинацией и фильтрацией</h4>
+                        <pre><code class="language-python">from flask_restful import Resource
+from flask import request, jsonify
+from api.models import Product, db
+from api.schemas import ProductSchema
+from sqlalchemy import or_
+
+products_schema = ProductSchema(many=True)
+
+class ProductListResource(Resource):
+    """API для получения товаров с пагинацией"""
+
+    def get(self):
+        """Получение товаров с фильтрацией"""
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 20, type=int)
+
+        # Базовый запрос
+        query = Product.query.filter_by(is_available=True)
+
+        # Поиск
+        search = request.args.get('search')
+        if search:
+            query = query.filter(
+                or_(
+                    Product.name.ilike(f'%{search}%'),
+                    Product.description.ilike(f'%{search}%')
+                )
+            )
+
+        # Фильтрация по категории
+        category_id = request.args.get('category_id')
+        if category_id:
+            query = query.filter_by(category_id=category_id)
+
+        # Фильтрация по цене
+        min_price = request.args.get('min_price')
+        if min_price:
+            query = query.filter(Product.price >= float(min_price))
+
+        max_price = request.args.get('max_price')
+        if max_price:
+            query = query.filter(Product.price <= float(max_price))
+
+        # Сортировка
+        sort_by = request.args.get('sort', 'name')
+        order = request.args.get('order', 'asc')
+
+        if order == 'desc':
+            sort_by = f'-{sort_by}'
+
+        if sort_by.startswith('-'):
+            query = query.order_by(getattr(Product, sort_by[1:]).desc())
+        else:
+            query = query.order_by(getattr(Product, sort_by))
+
+        # Пагинация
+        pagination = query.paginate(page=page, per_page=per_page, error_out=False)
+        products = pagination.items
+
+        return {
+            'products': products_schema.dump(products),
+            'total': pagination.total,
+            'pages': pagination.pages,
+            'current_page': page,
+            'per_page': per_page
+        }</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flask-RESTX -->
+            <section id="flask-restx" class="content-section">
+                <h2 class="section-heading">🏗️ Flask-RESTX - продвинутые возможности</h2>
+
+                <div class="generic-views-intro">
+                    <h3>Что такое Flask-RESTX?</h3>
+                    <p><strong>Flask-RESTX</strong> — это расширение Flask для создания REST API с автоматической генерацией Swagger документации. Оно предоставляет дополнительные возможности по сравнению с Flask-RESTful.</p>
+
+                    <div class="info-box">
+                        <strong>🎯 Преимущества:</strong> Автоматическая документация Swagger, встроенная валидация моделей, пространства имен (namespaces), расширенные возможности маршрутизации.
+                    </div>
+                </div>
+
+                <div class="generic-views-types">
+                    <h3>Основные возможности Flask-RESTX</h3>
+
+                    <div class="views-grid">
+                        <div class="view-card">
+                            <h4>Модели для валидации</h4>
+                            <p>Строгая типизация и валидация</p>
+                            <pre><code class="language-python">from flask_restx import fields, Model
+
+product_model = Model('Product', {
+    'id': fields.Integer(readonly=True),
+    'name': fields.String(required=True),
+    'price': fields.Float(required=True),
+    'in_stock': fields.Boolean(default=True),
+    'category': fields.String,
+    'created_at': fields.DateTime
+})
+
+# Использование в Resource
+@api.route('/products/')
+class ProductResource(Resource):
+    @api.expect(product_model)  # Валидация входных данных
+    @api.marshal_with(product_model)  # Форматирование ответа
+    def post(self):
+        pass</code></pre>
+                        </div>
+
+                        <div class="view-card">
+                            <h4>Пространства имен</h4>
+                            <p>Организация API по модулям</p>
+                            <pre><code class="language-python">from flask_restx import Namespace, Resource
+
+api = Namespace('products', description='Операции с товарами')
+
+@api.route('/')
+class ProductList(Resource):
+    def get(self):
+        """Возвращает список товаров"""
+        return []
+
+@api.route('/&lt;int:id>')
+class Product(Resource):
+    def get(self, id):
+        """Возвращает товар по ID"""
+        return {'id': id}
+
+# Регистрация в приложении
+from flask import Flask
+app = Flask(__name__)
+api.init_app(app)</code></pre>
+                        </div>
+
+                        <div class="view-card">
+                            <h4>Swagger документация</h4>
+                            <p>Автоматическая генерация документации</p>
+                            <pre><code class="language-python">@api.route('/users/')
+class UserList(Resource):
+    @api.doc('list_users')
+    @api.marshal_list_with(user_model)
+    def get(self):
+        """Возвращает список пользователей"""
+        return User.query.all()
+
+    @api.doc('create_user')
+    @api.expect(user_model)
+    @api.marshal_with(user_model, code=201)
+    def post(self):
+        """Создает нового пользователя"""
+        data = api.payload
+        user = User(**data)
+        db.session.add(user)
+        db.session.commit()
+        return user, 201
+
+# Доступно по адресу: /swagger/</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="generic-views-examples">
+                    <h3>Примеры использования Flask-RESTX</h3>
+
+                    <div class="example-card">
+                        <h4>Пример: Полный CRUD API с документацией</h4>
+                        <pre><code class="language-python">from flask_restx import Namespace, Resource, fields
+from flask import request
+from api.models import db, Article, User
+from api.auth import token_required
+
+api = Namespace('articles', description='Операции со статьями')
+
+# Модели для Swagger
+article_model = api.model('Article', {
+    'id': fields.Integer(readonly=True, description='ID статьи'),
+    'title': fields.String(required=True, description='Заголовок'),
+    'content': fields.String(required=True, description='Содержание'),
+    'author_id': fields.Integer(required=True, description='ID автора'),
+    'is_published': fields.Boolean(default=False),
+    'views': fields.Integer(readonly=True),
+    'created_at': fields.DateTime(readonly=True),
+    'updated_at': fields.DateTime(readonly=True)
+})
+
+article_input_model = api.model('ArticleInput', {
+    'title': fields.String(required=True),
+    'content': fields.String(required=True),
+    'is_published': fields.Boolean(default=False)
+})
+
+@api.route('/')
+class ArticleList(Resource):
+    @api.doc('list_articles')
+    @api.marshal_list_with(article_model)
+    def get(self):
+        """Возвращает список всех статей"""
+        return Article.query.all()
+
+    @api.doc('create_article')
+    @api.expect(article_input_model)
+    @api.marshal_with(article_model, code=201)
+    @token_required
+    def post(self, current_user):
+        """Создает новую статью"""
+        data = api.payload
+        data['author_id'] = current_user.id
+
+        article = Article(**data)
+        db.session.add(article)
+        db.session.commit()
+
+        return article, 201
+
+@api.route('/&lt;int:article_id>')
+@api.param('article_id', 'ID статьи')
+@api.response(404, 'Статья не найдена')
+class ArticleDetail(Resource):
+    @api.doc('get_article')
+    @api.marshal_with(article_model)
+    def get(self, article_id):
+        """Возвращает статью по ID"""
+        article = Article.query.get_or_404(article_id)
+        article.views += 1
+        db.session.commit()
+        return article
+
+    @api.doc('update_article')
+    @api.expect(article_input_model)
+    @api.marshal_with(article_model)
+    @token_required
+    def put(self, article_id, current_user):
+        """Обновляет статью"""
+        article = Article.query.get_or_404(article_id)
+
+        # Проверка прав
+        if article.author_id != current_user.id and not current_user.is_admin:
+            api.abort(403, 'Нет прав для редактирования')
+
+        data = api.payload
+        for key, value in data.items():
+            setattr(article, key, value)
+
+        db.session.commit()
+        return article
+
+    @api.doc('delete_article')
+    @api.response(204, 'Статья удалена')
+    @token_required
+    def delete(self, article_id, current_user):
+        """Удаляет статью"""
+        article = Article.query.get_or_404(article_id)
+
+        if article.author_id != current_user.id and not current_user.is_admin:
+            api.abort(403, 'Нет прав для удаления')
+
+        db.session.delete(article)
+        db.session.commit()
+        return '', 204</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Кастомные Views -->
+            <section id="custom" class="content-section">
+                <h2 class="section-heading">🔧 Создание кастомных представлений</h2>
+
+                <div class="custom-views-intro">
+                    <h3>Миксины и базовые классы во Flask</h3>
+                    <p>Во Flask можно создавать собственные базовые классы и миксины для повторного использования кода и добавления общей функциональности.</p>
+
+                    <div class="reasons-grid">
+                        <div class="reason-card">
+                            <h4>🚀 Переиспользование кода</h4>
+                            <p>Создание базовых классов с общей логикой</p>
+                        </div>
+                        <div class="reason-card">
+                            <h4>🔗 Модульная архитектура</h4>
+                            <p>Разделение функциональности на миксины</p>
+                        </div>
+                        <div class="reason-card">
+                            <h4>📊 Единый стиль API</h4>
+                            <p>Стандартизация ответов и обработки ошибок</p>
+                        </div>
+                        <div class="reason-card">
+                            <h4>⚡ Упрощение тестирования</h4>
+                            <p>Изолированная функциональность в миксинах</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-views-examples">
+                    <h3>Примеры кастомных базовых классов</h3>
+
+                    <div class="example-card">
+                        <h4>Пример 1: Базовый Resource с общей логикой</h4>
+                        <pre><code class="language-python">from flask_restful import Resource
+from flask import jsonify
+from api.models import db
+from api.auth import token_required
+
+class BaseResource(Resource):
+    """Базовый класс для всех ресурсов"""
+
+    model = None
+    schema = None
+
+    def get_object(self, id):
+        """Получение объекта по ID"""
+        obj = self.model.query.get(id)
+        if not obj:
+            self.abort(404, f"{self.model.__name__} не найден")
+        return obj
+
+    def abort(self, code, message):
+        """Стандартизированная обработка ошибок"""
+        from flask import abort
+        abort(code, description=message)
+
+    def paginate_query(self, query, page=1, per_page=20):
+        """Пагинация запроса"""
+        return query.paginate(page=page, per_page=per_page, error_out=False)
+
+    def success_response(self, data, code=200):
+        """Успешный ответ"""
+        return jsonify({
+            'success': True,
+            'data': data,
+            'timestamp': datetime.utcnow().isoformat()
+        }), code
+
+    def error_response(self, message, code=400):
+        """Ответ с ошибкой"""
+        return jsonify({
+            'success': False,
+            'error': message,
+            'timestamp': datetime.utcnow().isoformat()
+        }), code
+
+class CRUDResource(BaseResource):
+    """Ресурс с полным CRUD"""
+
+    @token_required
+    def get(self, current_user, id=None):
+        """Получение списка или одного объекта"""
+        if id:
+            obj = self.get_object(id)
+            return self.success_response(self.schema.dump(obj))
+        else:
+            objects = self.model.query.all()
+            return self.success_response(self.schema.dump(objects, many=True))
+
+    @token_required
+    def post(self, current_user):
+        """Создание объекта"""
+        data = request.get_json()
+
+        # Валидация
+        errors = self.schema.validate(data)
+        if errors:
+            return self.error_response(errors)
+
+        obj = self.model(**data)
+        db.session.add(obj)
+        db.session.commit()
+
+        return self.success_response(self.schema.dump(obj), 201)
+
+    @token_required
+    def put(self, current_user, id):
+        """Обновление объекта"""
+        obj = self.get_object(id)
+        data = request.get_json()
+
+        errors = self.schema.validate(data, partial=True)
+        if errors:
+            return self.error_response(errors)
+
+        for key, value in data.items():
+            setattr(obj, key, value)
+
+        db.session.commit()
+        return self.success_response(self.schema.dump(obj))
+
+    @token_required
+    def delete(self, current_user, id):
+        """Удаление объекта"""
+        obj = self.get_object(id)
+        db.session.delete(obj)
+        db.session.commit()
+        return '', 204
+
+# Использование
+class ArticleResource(CRUDResource):
+    model = Article
+    schema = ArticleSchema()</code></pre>
+                    </div>
+
+                    <div class="example-card">
+                        <h4>Пример 2: API для отчетов и аналитики</h4>
+                        <pre><code class="language-python">from flask_restful import Resource
+from flask import request, jsonify
+from api.models import Order, Product, User
+from datetime import datetime, timedelta
+from sqlalchemy import func, extract
+
+class AnalyticsResource(Resource):
+    """API для аналитики"""
+
+    def get(self):
+        """Получение аналитических данных"""
+        report_type = request.args.get('type', 'overview')
+
+        if report_type == 'overview':
+            return self.get_overview()
+        elif report_type == 'sales':
+            return self.get_sales_report()
+        elif report_type == 'users':
+            return self.get_users_report()
+        else:
+            return {'error': 'Неверный тип отчета'}, 400
+
+    def get_overview(self):
+        """Общая статистика"""
+        today = datetime.utcnow().date()
+
+        # Статистика заказов
+        total_orders = Order.query.count()
+        today_orders = Order.query.filter(
+            func.date(Order.created_at) == today
+        ).count()
+
+        # Финансовая статистика
+        revenue_today = db.session.query(
+            func.sum(Order.total_amount)
+        ).filter(
+            func.date(Order.created_at) == today,
+            Order.status == 'completed'
+        ).scalar() or 0
+
+        # Статистика пользователей
+        total_users = User.query.count()
+        new_users_today = User.query.filter(
+            func.date(User.created_at) == today
+        ).count()
+
+        return {
+            'orders': {
+                'total': total_orders,
+                'today': today_orders
+            },
+            'revenue': {
+                'today': float(revenue_today)
+            },
+            'users': {
+                'total': total_users,
+                'new_today': new_users_today
+            }
+        }
+
+    def get_sales_report(self):
+        """Отчет по продажам"""
+        # Параметры фильтрации
+        date_from = request.args.get('date_from')
+        date_to = request.args.get('date_to')
+
+        # Базовый запрос
+        query = Order.query.filter_by(status='completed')
+
+        if date_from:
+            query = query.filter(Order.created_at >= date_from)
+        if date_to:
+            query = query.filter(Order.created_at <= date_to)
+
+        # Агрегация данных
+        result = query.with_entities(
+            func.count(Order.id).label('total_orders'),
+            func.sum(Order.total_amount).label('total_revenue'),
+            func.avg(Order.total_amount).label('avg_order_value')
+        ).first()
+
+        # Продажи по дням
+        daily_sales = db.session.query(
+            func.date(Order.created_at).label('date'),
+            func.count(Order.id).label('orders'),
+            func.sum(Order.total_amount).label('revenue')
+        ).filter(
+            Order.status == 'completed'
+        ).group_by(
+            func.date(Order.created_at)
+        ).order_by('date').all()
+
+        return {
+            'summary': {
+                'total_orders': result.total_orders or 0,
+                'total_revenue': float(result.total_revenue or 0),
+                'avg_order_value': float(result.avg_order_value or 0)
+            },
+            'daily_sales': [
+                {
+                    'date': date.isoformat(),
+                    'orders': orders,
+                    'revenue': float(revenue or 0)
+                }
+                for date, orders, revenue in daily_sales
+            ]
+        }
+
+    def get_users_report(self):
+        """Отчет по пользователям"""
+        # Новые пользователи за последние 30 дней
+        thirty_days_ago = datetime.utcnow() - timedelta(days=30)
+
+        new_users_by_day = db.session.query(
+            func.date(User.created_at).label('date'),
+            func.count(User.id).label('count')
+        ).filter(
+            User.created_at >= thirty_days_ago
+        ).group_by(
+            func.date(User.created_at)
+        ).order_by('date').all()
+
+        return {
+            'total_users': User.query.count(),
+            'new_users_last_30_days': [
+                {'date': date.isoformat(), 'count': count}
+                for date, count in new_users_by_day
+            ]
+        }</code></pre>
+                    </div>
+                </div>
+
+                <div class="best-practices">
+                    <h3>Лучшие практики создания кастомных представлений</h3>
+
+                    <div class="practices-grid">
+                        <div class="practice-card">
+                            <h4>✅ Разделение ответственности</h4>
+                            <p>Каждый метод Resource должен выполнять одну задачу. Разделяйте сложную логику на вспомогательные функции.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>✅ Единый формат ответов</h4>
+                            <p>Используйте стандартный формат для успешных ответов и ошибок во всем API.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>✅ Валидация данных</h4>
+                            <p>Всегда валидируйте входные данные с помощью Marshmallow или reqparse.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>✅ Обработка ошибок</h4>
+                            <p>Используйте try-except блоки и возвращайте понятные сообщения об ошибках.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>✅ Оптимизация запросов</h4>
+                            <p>Используйте eager loading (joinedload, selectinload) для оптимизации запросов к БД.</p>
+                        </div>
+
+                        <div class="practice-card">
+                            <h4>✅ Тестирование</h4>
+                            <p>Пишите тесты для всех ресурсов, включая проверку валидации и обработки ошибок.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic5-1-theory.html" class="nav-button prev">← Введение в REST</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic5-3-theory.html" class="nav-button next">Аутентификация в REST →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Представления на основе классов.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>

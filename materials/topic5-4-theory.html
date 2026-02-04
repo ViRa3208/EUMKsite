@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Аутентификация и права доступа в API на Flask">
+    <title>Тема 5.4 - Аутентификация и права доступа | Веб-разработка на Flask</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar" aria-label="Основная навигация">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#section1" class="nav-link">Аутентификация</a>
+                    <a href="#section2" class="nav-link">Права доступа</a>
+                    <a href="#section3" class="nav-link">Токены</a>
+                    <a href="#section4" class="nav-link">Практика</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="#">Раздел 5</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Тема 5.4</span>
+        </div>
+
+        <header class="theory-header">
+            <h1 class="theory-title">Тема 5.4: Аутентификация и права доступа в API</h1>
+            <p class="theory-subtitle">Защита API с помощью механизмов аутентификации и контроля доступа во Flask</p>
+        </header>
+
+        <main class="theory-content">
+            <section id="section1" class="content-section">
+                <h2 class="section-heading">Аутентификация во Flask</h2>
+                <div class="text-content">
+                    <p>Аутентификация определяет, кто отправляет запрос. Flask предоставляет гибкую систему аутентификации через расширения.</p>
+
+                    <div class="code-example">
+                        <h4>Основные расширения для аутентификации</h4>
+                        <pre><code class="language-python"># Установка расширений
+# pip install flask-login flask-httpauth flask-jwt-extended flask-security</code></pre>
+                    </div>
+
+                    <h3>Основные типы аутентификации</h3>
+                    <div class="declaration-methods">
+                        <div class="method-item">
+                            <h4>Session-Based Authentication</h4>
+                            <p>Использует сессии Flask для аутентификации пользователей через браузер (Flask-Login)</p>
+                        </div>
+
+                        <div class="method-item">
+                            <h4>Basic HTTP Authentication</h4>
+                            <p>Базовая HTTP-аутентификация через заголовки (Flask-HTTPAuth)</p>
+                        </div>
+
+                        <div class="method-item">
+                            <h4>JWT Authentication</h4>
+                            <p>JSON Web Tokens для stateless-аутентификации (Flask-JWT-Extended)</p>
+                        </div>
+
+                        <div class="method-item">
+                            <h4>OAuth Authentication</h4>
+                            <p>Аутентификация через сторонние сервисы (Flask-OAuthlib, Authlib)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section2" class="content-section">
+                <h2 class="section-heading">Права доступа (Permissions)</h2>
+                <div class="text-content">
+                    <p>Права доступа определяют, какие действия может выполнять аутентифицированный пользователь.</p>
+
+                    <div class="code-example">
+                        <h4>Базовые декораторы для контроля доступа</h4>
+                        <pre><code class="language-python">from flask import Flask
+from flask_login import login_required, current_user
+from functools import wraps
+
+app = Flask(__name__)
+
+# Защита маршрута
+@app.route('/protected')
+@login_required
+def protected_route():
+    return "Только для авторизованных пользователей"
+
+# Кастомный декоратор для проверки ролей
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or not current_user.is_admin:
+            return {"error": "Требуются права администратора"}, 403
+        return f(*args, **kwargs)
+    return decorated_function</code></pre>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>💡 Важно:</strong> Основные подходы к правам доступа:
+                        <ul>
+                            <li><code>@login_required</code> — только аутентифицированные пользователи</li>
+                            <li><strong>Ролевая модель</strong> — пользователи с определенными ролями (admin, user, moderator)</li>
+                            <li><strong>Модель разрешений</strong> — тонкая настройка прав для каждого действия</li>
+                            <li><strong>Flask-Principal</strong> — расширение для сложных систем прав</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section3" class="content-section">
+                <h2 class="section-heading">Работа с токенами</h2>
+                <div class="text-content">
+                    <h3>JWT (JSON Web Token) во Flask</h3>
+                    <p>Современный подход с access и refresh токенами для stateless-аутентификации.</p>
+
+                    <div class="code-example">
+                        <h4>Настройка Flask-JWT-Extended</h4>
+                        <pre><code class="language-python">from flask import Flask
+from flask_jwt_extended import (
+    JWTManager, create_access_token,
+    jwt_required, get_jwt_identity
+)
+
+app = Flask(__name__)
+app.config['JWT_SECRET_KEY'] = 'your-secret-key-change-this'
+jwt = JWTManager(app)
+
+# Создание токена
+@app.route('/login', methods=['POST'])
+def login():
+    # Проверка учетных данных
+    access_token = create_access_token(identity='user_id')
+    return {'access_token': access_token}
+
+# Защищенный маршрут
+@app.route('/protected', methods=['GET'])
+@jwt_required()
+def protected():
+    current_user = get_jwt_identity()
+    return {'user_id': current_user}</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Использование токена в запросе</h4>
+                        <pre><code class="language-python"># Заголовок HTTP-запроса
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...
+
+# Или через куки
+# Или через query string: ?token=eyJ0eXAiOi...</code></pre>
+                    </div>
+
+                    <h3>Flask-HTTPAuth для Basic Authentication</h3>
+
+                    <div class="code-example">
+                        <h4>Простая токен-аутентификация</h4>
+                        <pre><code class="language-python">from flask_httpauth import HTTPTokenAuth
+
+auth = HTTPTokenAuth(scheme='Bearer')
+
+tokens = {
+    "secret-token-1": "user1",
+    "secret-token-2": "user2"
+}
+
+@auth.verify_token
+def verify_token(token):
+    return tokens.get(token)
+
+@app.route('/api/resource')
+@auth.login_required
+def get_resource():
+    return {"data": "Защищенные данные для {}".format(auth.current_user())}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section4" class="content-section">
+                <h2 class="section-heading">Практический пример</h2>
+                <div class="text-content">
+                    <h3>Полная реализация защищённого API</h3>
+
+                    <div class="code-example">
+                        <h4>Protected API с ролевой моделью</h4>
+                        <pre><code class="language-python">from flask import Flask, request, jsonify
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager, UserMixin, login_user, login_required, current_user
+from functools import wraps
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = 'your-secret-key'
+db = SQLAlchemy(app)
+login_manager = LoginManager(app)
+
+# Модель пользователя
+class User(UserMixin, db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(80), unique=True)
+    password_hash = db.Column(db.String(120))
+    role = db.Column(db.String(20), default='user')  # admin, moderator, user
+
+    @property
+    def is_admin(self):
+        return self.role == 'admin'
+
+# Декоратор для проверки роли
+def role_required(role):
+    def decorator(f):
+        @wraps(f)
+        @login_required
+        def decorated_function(*args, **kwargs):
+            if current_user.role != role and not current_user.is_admin:
+                return jsonify({'error': 'Недостаточно прав'}), 403
+            return f(*args, **kwargs)
+        return decorated_function
+    return decorator
+
+# Маршруты
+@app.route('/admin/dashboard')
+@role_required('admin')
+def admin_dashboard():
+    return jsonify({'message': 'Панель администратора'})
+
+@app.route('/moderator/content')
+@role_required('moderator')
+def moderator_content():
+    return jsonify({'message': 'Панель модератора'})
+
+@app.route('/user/profile')
+@login_required
+def user_profile():
+    return jsonify({'username': current_user.username, 'role': current_user.role})</code></pre>
+                    </div>
+
+                    <h3>Рекомендации по безопасности</h3>
+
+                    <div class="recommendation-box">
+                        <h4>Лучшие практики:</h4>
+                        <ul>
+                            <li><strong>Всегда используйте HTTPS</strong> в продакшене</li>
+                            <li><strong>Храните секретные ключи</strong> в переменных окружения</li>
+                            <li><strong>Используйте bcrypt</strong> для хеширования паролей (Flask-Bcrypt)</li>
+                            <li><strong>Устанавливайте сроки действия</strong> для JWT токенов</li>
+                            <li><strong>Реализуйте rate limiting</strong> для защиты от брутфорса (Flask-Limiter)</li>
+                            <li><strong>Используйте CORS</strong> правильно для API (Flask-CORS)</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4>Ключевые моменты:</h4>
+                        <ul>
+                            <li>Flask предоставляет гибкую систему аутентификации через расширения</li>
+                            <li>Flask-Login — для сессионной аутентификации</li>
+                            <li>Flask-JWT-Extended — для JWT токенов в API</li>
+                            <li>Декораторы — основной способ контроля доступа</li>
+                            <li>Реализуйте ролевую модель для сложных систем прав</li>
+                            <li>Всегда валидируйте и санитизируйте входные данные</li>
+                            <li>Используйте готовые расширения вместо самостоятельной реализации</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="theory-navigation">
+            <a href="topic5-3-theory.html" class="nav-button prev">← Предыдущая тема</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Веб-разработка на Flask". Материал подготовлен для учебных целей.</p>
+        </footer>
+    </div>
+
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы SQLAlchemy Query API | Flask ORM</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#what-is" class="nav-link">Что такое Query</a>
+                    <a href="#basics" class="nav-link">Основные методы</a>
+                    <a href="#filters" class="nav-link">Фильтрация</a>
+                    <a href="#aggregation" class="nav-link">Агрегация</a>
+                    <a href="#optimization" class="nav-link">Оптимизация</a>
+                    <a href="#examples" class="nav-link">Примеры</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic2-1-theory.html">Раздел 2: Модели Flask-SQLAlchemy</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Основы SQLAlchemy Query API</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Основы SQLAlchemy Query API</h1>
+            <p class="theory-subtitle">Изучаем мощный интерфейс для работы с данными в SQLAlchemy ORM</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section class="content-section">
+                <h2 class="section-heading">📚 Введение в SQLAlchemy Query</h2>
+                <div class="content-box">
+                    <p><strong>Query</strong> в SQLAlchemy — это основной интерфейс для построения и выполнения запросов к базе данных. Он предоставляет мощный, выразительный API для работы с данными, поддерживая как простые, так и сложные запросы.</p>
+                    
+                    <div class="info-box">
+                        <strong>📌 Ключевая особенность:</strong> SQLAlchemy Query использует ленивую оценку (lazy evaluation) — запрос не выполняется до тех пор, пока вы явно не запросите данные (например, не вызовете <code>all()</code>, <code>first()</code>, или не начнёте итерировать).
+                    </div>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <h3>🔗 Флюентный интерфейс</h3>
+                            <p>Можно комбинировать методы в цепочку</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📊 Ленивое выполнение</h3>
+                            <p>Запрос выполняется только при необходимости</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔄 Транзакционность</h3>
+                            <p>Работа в рамках сессий с управлением транзакциями</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⚡ Гибкая оптимизация</h3>
+                            <p>Различные стратегии загрузки связанных данных</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Что такое Query -->
+            <section id="what-is" class="content-section">
+                <h2 class="section-heading">🔍 Что такое SQLAlchemy Query?</h2>
+                
+                <div class="definition-box">
+                    <h3>Создание Query</h3>
+                    <p>В SQLAlchemy Query создаётся через атрибут <code>query</code> у сессии или модели:</p>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-python"># Получить Query для модели Article
+from app.models import Article, db
+
+# Создаём Query через сессию
+query = db.session.query(Article)
+
+# Или через атрибут модели (Flask-SQLAlchemy)
+query = Article.query
+
+# Query выполняется только при явном запросе данных
+for article in query:  # Выполняется запрос SELECT * FROM articles
+    print(article.title)</code></pre>
+                    </div>
+                    
+                    <div class="comparison-box">
+                        <h3>Query vs Список объектов</h3>
+                        <div class="comparison-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Query</th>
+                                        <th>Список объектов</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ленивое выполнение</td>
+                                        <td>Немедленное выполнение</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Можно фильтровать дальше</td>
+                                        <td>Фильтрация требует нового запроса</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Экономит память</td>
+                                        <td>Хранит все объекты в памяти</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Поддерживает цепочки методов</td>
+                                        <td>Цепочки не работают</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="code-example">
+                        <h4>Пример ленивой природы Query</h4>
+                        <pre><code class="language-python"># Создание Query - запрос НЕ выполняется
+query = Article.query
+
+# Добавление фильтра - запрос всё ещё НЕ выполняется
+query = query.filter(Article.is_published == True)
+
+# Добавление сортировки - запрос всё ещё НЕ выполняется
+query = query.order_by(Article.created_at.desc())
+
+# Только сейчас выполняется запрос к базе данных
+published_articles = query.all()  # Выполняется SQL: SELECT ... WHERE is_published = True ORDER BY created_at DESC</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Основные методы Query -->
+            <section id="basics" class="content-section">
+                <h2 class="section-heading">⚡ Основные методы Query</h2>
+                
+                <div class="methods-grid">
+                    <div class="method-card">
+                        <h3><code>all()</code></h3>
+                        <p>Возвращает все объекты как список</p>
+                        <pre><code class="language-python">all_articles = Article.query.all()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>first()</code></h3>
+                        <p>Возвращает первый объект или None</p>
+                        <pre><code class="language-python">article = Article.query.first()
+
+# С фильтрацией
+published_article = Article.query.filter(
+    Article.is_published == True
+).first()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>one()</code> / <code>one_or_none()</code></h3>
+                        <p>Возвращает один объект с проверкой</p>
+                        <pre><code class="language-python"># one() - ожидает ровно один результат
+try:
+    article = Article.query.filter(
+        Article.id == 1
+    ).one()
+except sqlalchemy.orm.exc.NoResultFound:
+    print("Статья не найдена")
+except sqlalchemy.orm.exc.MultipleResultsFound:
+    print("Найдено несколько статей")
+
+# one_or_none() - возвращает None если нет результатов
+article = Article.query.filter(
+    Article.title == 'Уникальный заголовок'
+).one_or_none()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>get()</code></h3>
+                        <p>Получить объект по первичному ключу</p>
+                        <pre><code class="language-python"># Получить статью по ID (Flask-SQLAlchemy)
+article = Article.query.get(1)
+
+# Эквивалент с filter
+article = Article.query.filter(Article.id == 1).first()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>filter()</code> / <code>filter_by()</code></h3>
+                        <p>Фильтрует объекты по условиям</p>
+                        <pre><code class="language-python"># filter() - гибкий синтаксис с операторами
+articles = Article.query.filter(Article.author_id == 1)
+published = Article.query.filter(Article.is_published == True)
+
+# filter_by() - для простых равенств
+articles = Article.query.filter_by(author_id=1)
+published = Article.query.filter_by(is_published=True)
+
+# Комбинация условий
+articles = Article.query.filter(
+    Article.is_published == True,
+    Article.category_id == 1
+)</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>order_by()</code></h3>
+                        <p>Сортирует результаты</p>
+                        <pre><code class="language-python"># Сортировка по дате (новые сначала)
+articles = Article.query.order_by(Article.created_at.desc())
+
+# Сортировка по нескольким полям
+articles = Article.query.order_by(
+    Article.category_id,
+    Article.created_at.desc()
+)
+
+# Случайная сортировка (зависит от БД)
+from sqlalchemy import func
+random_articles = Article.query.order_by(func.random()).limit(10)</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>limit()</code> / <code>offset()</code></h3>
+                        <p>Ограничение и смещение результатов</p>
+                        <pre><code class="language-python"># Пагинация: 10 статей начиная с 20-й
+page = 3
+per_page = 10
+articles = Article.query\
+    .order_by(Article.created_at.desc())\
+    .limit(per_page)\
+    .offset((page - 1) * per_page)\
+    .all()
+
+# Получить первые 5 статей
+top_articles = Article.query\
+    .order_by(Article.views.desc())\
+    .limit(5)\
+    .all()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>count()</code></h3>
+                        <p>Возвращает количество объектов</p>
+                        <pre><code class="language-python"># Общее количество статей
+total = Article.query.count()
+
+# Количество опубликованных статей
+published_count = Article.query.filter(
+    Article.is_published == True
+).count()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>exists()</code></h3>
+                        <p>Проверяет, существуют ли объекты</p>
+                        <pre><code class="language-python"># Проверка существования статей
+from sqlalchemy import exists
+
+has_articles = db.session.query(
+    exists().where(Article.id.isnot(None))
+).scalar()
+
+# Проверка с условием
+has_published = db.session.query(
+    exists().where(Article.is_published == True)
+).scalar()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3><code>scalar()</code></h3>
+                        <p>Возвращает скалярное значение</p>
+                        <pre><code class="language-python"># Получить одно значение
+article_count = db.session.query(
+    func.count(Article.id)
+).scalar()
+
+# Получить максимальный ID
+max_id = db.session.query(
+    func.max(Article.id)
+).scalar()
+
+# Получить заголовок первой статьи
+first_title = db.session.query(
+    Article.title
+).order_by(
+    Article.created_at
+).limit(1).scalar()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3>Создание объектов</h3>
+                        <p>Создание и сохранение новых объектов</p>
+                        <pre><code class="language-python"># Создание новой статьи
+article = Article(
+    title='Новая статья',
+    content='Текст статьи...',
+    author_id=1,
+    is_published=True
+)
+
+# Добавление в сессию
+db.session.add(article)
+
+# Массовое создание
+articles = [
+    Article(title=f'Статья {i}')
+    for i in range(10)
+]
+db.session.add_all(articles)
+
+# Сохранение в БД
+db.session.commit()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3>Обновление объектов</h3>
+                        <p>Обновление существующих объектов</p>
+                        <pre><code class="language-python"># Обновление одного объекта
+article = Article.query.get(1)
+article.title = 'Обновлённый заголовок'
+article.views += 1
+db.session.commit()
+
+# Массовое обновление через запрос
+from sqlalchemy import update
+
+stmt = update(Article)\
+    .where(Article.author_id == 1)\
+    .values(is_published=True)
+db.session.execute(stmt)
+db.session.commit()
+
+# Или через объекты
+articles = Article.query.filter_by(author_id=1).all()
+for article in articles:
+    article.is_published = True
+db.session.commit()</code></pre>
+                    </div>
+                    
+                    <div class="method-card">
+                        <h3>Удаление объектов</h3>
+                        <p>Удаление объектов из базы данных</p>
+                        <pre><code class="language-python"># Удаление одного объекта
+article = Article.query.get(1)
+db.session.delete(article)
+db.session.commit()
+
+# Удаление через запрос
+from sqlalchemy import delete
+
+stmt = delete(Article).where(Article.is_published == False)
+db.session.execute(stmt)
+db.session.commit()
+
+# Или через объекты
+articles = Article.query.filter_by(is_published=False).all()
+for article in articles:
+    db.session.delete(article)
+db.session.commit()</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Фильтрация и поиск -->
+            <section id="filters" class="content-section">
+                <h2 class="section-heading">🔍 Фильтрация и поиск</h2>
+                
+                <div class="filter-types">
+                    <h3>Операторы сравнения</h3>
+                    
+                    <div class="filter-grid">
+                        <div class="filter-card">
+                            <h4>Равенство и неравенство</h4>
+                            <pre><code class="language-python"># Равенство
+Article.query.filter(Article.title == 'Моя статья')
+Article.query.filter(Article.views == 100)
+
+# Неравенство
+Article.query.filter(Article.title != 'Старая статья')
+Article.query.filter(Article.views != 0)
+
+# IS NULL / IS NOT NULL
+Article.query.filter(Article.published_date.is_(None))
+Article.query.filter(Article.published_date.isnot(None))</code></pre>
+                        </div>
+                        
+                        <div class="filter-card">
+                            <h4>Числовые сравнения</h4>
+                            <pre><code class="language-python"># Больше/меньше
+Article.query.filter(Article.views > 100)
+Article.query.filter(Article.views >= 100)
+Article.query.filter(Article.views < 50)
+Article.query.filter(Article.views <= 50)
+
+# Между значениями
+from sqlalchemy import between
+Article.query.filter(
+    between(Article.views, 10, 100)
+)
+
+# Или через операторы
+Article.query.filter(
+    Article.views >= 10,
+    Article.views <= 100
+)</code></pre>
+                        </div>
+                        
+                        <div class="filter-card">
+                            <h4>Строковые операции</h4>
+                            <pre><code class="language-python"># Содержит подстроку (LIKE)
+Article.query.filter(Article.title.like('%Django%'))
+
+# Регистронезависимый поиск (зависит от БД)
+Article.query.filter(Article.title.ilike('%django%'))
+
+# Начинается с / заканчивается на
+Article.query.filter(Article.title.like('Как%'))
+Article.query.filter(Article.title.like('%руководство'))
+
+# Длина строки
+from sqlalchemy import func
+Article.query.filter(func.length(Article.title) > 10)</code></pre>
+                        </div>
+                        
+                        <div class="filter-card">
+                            <h4>Дата и время</h4>
+                            <pre><code class="language-python">from datetime import datetime, timedelta, date
+
+# Статьи за последние 7 дней
+week_ago = datetime.now() - timedelta(days=7)
+recent = Article.query.filter(
+    Article.created_at >= week_ago
+)
+
+# Статьи за определённый год
+articles_2024 = Article.query.filter(
+    func.extract('year', Article.created_at) == 2024
+)
+
+# Статьи за январь 2024
+jan_2024 = Article.query.filter(
+    func.extract('year', Article.created_at) == 2024,
+    func.extract('month', Article.created_at) == 1
+)
+
+# Статьи опубликованные сегодня
+today = date.today()
+today_articles = Article.query.filter(
+    func.date(Article.published_date) == today
+)</code></pre>
+                        </div>
+                        
+                        <div class="filter-card">
+                            <h4>Логические операции</h4>
+                            <pre><code class="language-python">from sqlalchemy import and_, or_, not_
+
+# AND (по умолчанию при нескольких условиях)
+Article.query.filter(
+    Article.is_published == True,
+    Article.category_id == 1
+)
+
+# Явное AND
+Article.query.filter(
+    and_(
+        Article.is_published == True,
+        Article.category_id == 1
+    )
+)
+
+# OR
+Article.query.filter(
+    or_(
+        Article.is_published == True,
+        Article.author_id == 1
+    )
+)
+
+# NOT
+Article.query.filter(
+    not_(Article.is_published == False)
+)
+
+# Сложная комбинация
+Article.query.filter(
+    and_(
+        Article.is_published == True,
+        or_(
+            Article.author_id == 1,
+            Article.created_at >= week_ago
+        )
+    )
+)</code></pre>
+                        </div>
+                        
+                        <div class="filter-card">
+                            <h4>Вхождение в список</h4>
+                            <pre><code class="language-python"># Статьи с ID из списка
+Article.query.filter(Article.id.in_([1, 2, 3, 5, 8]))
+
+# Использование подзапроса
+author_ids = db.session.query(Author.id)\
+    .filter(Author.is_active == True)\
+    .subquery()
+
+articles = Article.query.filter(
+    Article.author_id.in_(author_ids)
+)
+
+# NOT IN
+Article.query.filter(~Article.id.in_([1, 2, 3]))</code></pre>
+                        </div>
+                    </div>
+                    
+                    <h3>Фильтрация по связанным полям</h3>
+                    <div class="code-example">
+                        <pre><code class="language-python"># Статьи определённого автора (ForeignKey)
+articles = Article.query.join(Author)\
+    .filter(Author.username == 'ivan')
+
+# Или через relationship
+articles = Article.query.filter(
+    Article.author.has(Author.username == 'ivan')
+)
+
+# Статьи с тегом 'Python' (ManyToManyField)
+articles = Article.query.join(Article.tags)\
+    .filter(Tag.name == 'Python')
+
+# Статьи в категории 'Программирование' и тегом 'Django'
+articles = Article.query\
+    .join(Category)\
+    .join(Article.tags)\
+    .filter(
+        Category.name == 'Программирование',
+        Tag.name == 'Django'
+    )
+
+# Глубокая связь (через несколько моделей)
+# Комментарии к статьям определённого автора
+comments = Comment.query\
+    .join(Article)\
+    .join(Author)\
+    .filter(Author.username == 'ivan')</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Агрегация и группировка -->
+            <section id="aggregation" class="content-section">
+                <h2 class="section-heading">📊 Агрегация и группировка</h2>
+                
+                <div class="aggregation-examples">
+                    <h3>Агрегатные функции</h3>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-python">from sqlalchemy import func, desc
+
+# Общее количество статей
+total = db.session.query(
+    func.count(Article.id)
+).scalar()
+
+# Несколько агрегаций
+stats = db.session.query(
+    func.count(Article.id).label('total'),
+    func.sum(Article.views).label('total_views'),
+    func.avg(Article.views).label('avg_views'),
+    func.max(Article.views).label('max_views'),
+    func.min(Article.views).label('min_views')
+).filter(
+    Article.is_published == True
+).first()
+
+print(f"Всего статей: {stats.total}")
+print(f"Всего просмотров: {stats.total_views}")
+
+# Агрегация с фильтром
+published_stats = db.session.query(
+    func.count(Article.id).label('count'),
+    func.avg(Article.rating).label('avg_rating')
+).filter(
+    Article.is_published == True
+).first()</code></pre>
+                    </div>
+                    
+                    <h3>Группировка и агрегация</h3>
+                    
+                    <div class="code-example">
+                        <pre><code class="language-python">from sqlalchemy import func
+
+# Количество статей по категориям
+category_stats = db.session.query(
+    Category.name,
+    func.count(Article.id).label('article_count'),
+    func.sum(Article.views).label('total_views')
+).join(Article)\
+ .group_by(Category.id)\
+ .order_by(desc('total_views'))\
+ .all()
+
+for category, count, views in category_stats:
+    print(f"{category}: {count} статей, {views} просмотров")
+
+# Средний рейтинг статей по авторам
+author_stats = db.session.query(
+    Author.username,
+    func.count(Article.id).label('article_count'),
+    func.avg(Article.rating).label('avg_rating')
+).join(Article)\
+ .group_by(Author.id)\
+ .having(func.count(Article.id) > 0)\
+ .order_by(desc('avg_rating'))\
+ .all()</code></pre>
+                    </div>
+                    
+                    <h3>Подзапросы и оконные функции</h3>
+                    <div class="code-example">
+                        <pre><code class="language-python">from sqlalchemy import func, over
+
+# Подзапрос для среднего значения
+subquery = db.session.query(
+    func.avg(Article.views).label('avg_views')
+).subquery()
+
+# Статьи с просмотрами выше среднего
+articles = Article.query.filter(
+    Article.views > subquery.c.avg_views
+).all()
+
+# Оконные функции - ранжирование
+from sqlalchemy import over
+
+# Рейтинг статей в каждой категории
+rank_query = db.session.query(
+    Article.title,
+    Category.name,
+    Article.views,
+    func.rank().over(
+        partition_by=Article.category_id,
+        order_by=Article.views.desc()
+    ).label('rank_in_category')
+).join(Category)\
+ .filter(Article.is_published == True)\
+ .subquery()
+
+# Получить топ-3 статьи из каждой категории
+top_articles = db.session.query(rank_query)\
+    .filter(rank_query.c.rank_in_category <= 3)\
+    .all()</code></pre>
+                    </div>
+                    
+                    <h3>Оптимизация загрузки связанных данных</h3>
+                    <div class="code-example">
+                        <pre><code class="language-python"># Без оптимизации (N+1 проблема)
+articles = Article.query.all()
+for article in articles:
+    print(article.author.username)  # Отдельный запрос для каждой статьи
+
+# С joinedload (для ForeignKey, OneToOneField)
+from sqlalchemy.orm import joinedload
+
+articles = Article.query.options(
+    joinedload(Article.author),
+    joinedload(Article.category)
+).all()
+for article in articles:
+    print(article.author.username)  # Данные уже загружены одним JOIN
+
+# С selectinload (для коллекций, ManyToManyField)
+from sqlalchemy.orm import selectinload
+
+articles = Article.query.options(
+    selectinload(Article.tags),
+    selectinload(Article.comments)
+).all()
+for article in articles:
+    print([tag.name for tag in article.tags])  # Все теги загружены отдельным запросом
+    for comment in article.comments:  # Все комментарии загружены
+        print(comment.text)
+
+# Комбинированная загрузка
+articles = Article.query.options(
+    joinedload(Article.author),
+    selectinload(Article.tags),
+    selectinload(Article.comments).joinedload(Comment.user)
+).all()</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Оптимизация запросов -->
+            <section id="optimization" class="content-section">
+                <h2 class="section-heading">⚡ Оптимизация запросов</h2>
+                
+                <div class="optimization-tips">
+                    <div class="tip-card">
+                        <h3>🚫 Избегайте N+1 проблемы</h3>
+                        <pre><code class="language-python"># ПЛОХО: N+1 запросов
+articles = Article.query.all()
+for article in articles:
+    # Отдельный запрос для каждой статьи
+    print(article.author.username)  
+
+# ХОРОШО: использовать eager loading
+from sqlalchemy.orm import joinedload
+articles = Article.query.options(
+    joinedload(Article.author)
+).all()
+for article in articles:
+    # Данные автора уже загружены
+    print(article.author.username)</code></pre>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🎯 Загружайте только нужные поля</h3>
+                        <pre><code class="language-python"># ПЛОХО: загружаются все поля
+articles = Article.query.all()
+
+# ХОРОШО: загружаем только нужные поля
+from sqlalchemy.orm import load_only
+
+articles = Article.query.options(
+    load_only(Article.id, Article.title, Article.created_at)
+).all()
+
+# или используем query с конкретными столбцами
+articles_data = db.session.query(
+    Article.id,
+    Article.title,
+    Article.created_at
+).all()
+
+# Результат - список кортежей
+for id, title, created_at in articles_data:
+    print(title, created_at)</code></pre>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🔢 Используйте count() вместо загрузки всех данных</h3>
+                        <pre><code class="language-python"># ПЛОХО: загружает все объекты в память
+articles = Article.query.filter(
+    Article.is_published == True
+).all()
+count = len(articles)  # SELECT * FROM ...
+
+# ХОРОШО: выполняет COUNT в базе данных
+count = Article.query.filter(
+    Article.is_published == True
+).count()  # SELECT COUNT(*) FROM ...</code></pre>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>💾 Используйте кэширование сессии</h3>
+                        <pre><code class="language-python"># SQLAlchemy кэширует объекты в сессии
+article = Article.query.get(1)  # Запрос к БД
+
+# Повторный запрос того же объекта использует кэш
+same_article = Article.query.get(1)  # Из кэша, без запроса к БД
+
+# Но новый query создаёт новый контекст
+articles = Article.query.all()  # Новый запрос к БД</code></pre>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>⏱️ Используйте bulk операции</h3>
+                        <pre><code class="language-python"># ПЛОХО: много отдельных запросов
+for i in range(1000):
+    article = Article(title=f'Статья {i}')
+    db.session.add(article)
+db.session.commit()  # 1000 INSERT запросов
+
+# ХОРОШО: bulk insert
+articles = [
+    Article(title=f'Статья {i}')
+    for i in range(1000)
+]
+db.session.bulk_save_objects(articles)  # 1 batch INSERT
+db.session.commit()
+
+# Bulk update
+from sqlalchemy import update
+
+stmt = update(Article)\
+    .where(Article.is_published == False)\
+    .values(is_published=True)
+db.session.execute(stmt)  # 1 UPDATE запрос
+db.session.commit()</code></pre>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <h3>🔍 Используйте индексы и объяснение запросов</h3>
+                        <pre><code class="language-python"># Добавление индексов в модели
+class Article(db.Model):
+    __tablename__ = 'articles'
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200))
+    created_at = db.Column(db.DateTime)
+    is_published = db.Column(db.Boolean)
+    
+    # Создание индексов
+    __table_args__ = (
+        db.Index('idx_articles_published', 'is_published'),
+        db.Index('idx_articles_created', 'created_at'),
+        db.Index('idx_articles_title', 'title'),
+    )
+
+# Объяснение запроса (EXPLAIN)
+from sqlalchemy import text
+result = db.session.execute(
+    text("EXPLAIN ANALYZE SELECT * FROM articles WHERE is_published = true")
+)
+for row in result:
+    print(row)</code></pre>
+                    </div>
+                </div>
+                
+                <div class="debug-tools">
+                    <h3>🔧 Инструменты для отладки запросов</h3>
+                    
+                    <div class="code-example">
+                        <h4>Включение логирования SQL</h4>
+                        <pre><code class="language-python"># В конфигурации Flask
+app.config['SQLALCHEMY_ECHO'] = True
+
+# Или настройка логирования
+import logging
+logging.basicConfig()
+logging.getLogger('sqlalchemy.engine').setLevel(logging.INFO)
+
+# Просмотр сгенерированного SQL
+query = Article.query.filter(Article.is_published == True)
+print(str(query))  # Показать SQL без выполнения</code></pre>
+                    </div>
+                    
+                    <div class="code-example">
+                        <h4>Профилирование запросов</h4>
+                        <pre><code class="language-python"># Использование Flask-SQLAlchemy events
+from flask_sqlalchemy import get_debug_queries
+import time
+
+@app.after_request
+def after_request(response):
+    for query in get_debug_queries():
+        if query.duration >= 0.1:  # Запросы дольше 100ms
+            print(f"Медленный запрос: {query.statement}")
+            print(f"Параметры: {query.parameters}")
+            print(f"Длительность: {query.duration}")
+            print(f"Контекст: {query.context}")
+    return response
+
+# Ручное измерение времени
+start = time.time()
+articles = Article.query.all()
+duration = time.time() - start
+print(f"Запрос выполнен за {duration:.3f} секунд")</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Практические примеры -->
+            <section id="examples" class="content-section">
+                <h2 class="section-heading">📝 Практические примеры</h2>
+                
+                <div class="real-world-examples">
+                    <div class="example-box">
+                        <h3>Пример 1: Пагинация статей</h3>
+                        <pre><code class="language-python">def get_articles_page(page=1, per_page=10):
+    """Получить страницу статей с пагинацией"""
+    from sqlalchemy.orm import joinedload, selectinload
+    
+    # Оптимизированный запрос
+    query = Article.query\
+        .options(
+            joinedload(Article.author),
+            joinedload(Article.category),
+            selectinload(Article.tags)
+        )\
+        .filter(Article.is_published == True)\
+        .order_by(Article.created_at.desc())
+    
+    # Пагинация
+    paginated = query.paginate(page=page, per_page=per_page, error_out=False)
+    
+    return {
+        'articles': paginated.items,
+        'total': paginated.total,
+        'pages': paginated.pages,
+        'current_page': paginated.page,
+        'has_next': paginated.has_next,
+        'has_prev': paginated.has_prev
+    }
+
+# Использование
+result = get_articles_page(page=1, per_page=10)
+for article in result['articles']:
+    print(article.title)
+    print(f"Автор: {article.author.username}")
+    print(f"Теги: {[tag.name for tag in article.tags]}")</code></pre>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>Пример 2: Поиск статей</h3>
+                        <pre><code class="language-python">def search_articles(search_term, category_id=None):
+    """Поиск статей по тексту"""
+    from sqlalchemy import or_
+    from sqlalchemy.orm import joinedload, selectinload
+    
+    # Базовый Query
+    query = Article.query\
+        .options(
+            joinedload(Article.author),
+            joinedload(Article.category),
+            selectinload(Article.tags)
+        )\
+        .filter(Article.is_published == True)
+    
+    # Поиск по тексту
+    if search_term:
+        query = query.filter(
+            or_(
+                Article.title.ilike(f'%{search_term}%'),
+                Article.content.ilike(f'%{search_term}%'),
+                Article.tags.any(Tag.name.ilike(f'%{search_term}%'))
+            )
+        )
+    
+    # Фильтр по категории
+    if category_id:
+        query = query.filter(Article.category_id == category_id)
+    
+    # Сортировка
+    query = query.order_by(Article.created_at.desc())
+    
+    return query.all()
+
+# Использование
+articles = search_articles('Django', category_id=1)
+for article in articles:
+    print(f"{article.title} - {article.author.username}")</code></pre>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>Пример 3: Статистика по авторам</h3>
+                        <pre><code class="language-python">def get_authors_statistics():
+    """Статистика по авторам"""
+    from sqlalchemy import func, case
+    
+    return db.session.query(
+        Author.username,
+        func.count(Article.id).label('article_count'),
+        func.sum(
+            case(
+                (Article.is_published == True, 1),
+                else_=0
+            )
+        ).label('published_count'),
+        func.sum(Article.views).label('total_views'),
+        func.avg(Article.rating).label('avg_rating'),
+        func.max(Article.created_at).label('last_article_date')
+    ).join(Article)\
+     .group_by(Author.id)\
+     .having(func.count(Article.id) > 0)\
+     .order_by(func.sum(Article.views).desc())\
+     .all()
+
+# Использование
+stats = get_authors_statistics()
+for author_stats in stats:
+    print(f"{author_stats.username}:")
+    print(f"  Статей: {author_stats.article_count}")
+    print(f"  Опубликовано: {author_stats.published_count}")
+    print(f"  Просмотров: {author_stats.total_views}")
+    print(f"  Средний рейтинг: {author_stats.avg_rating:.2f}")</code></pre>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>Пример 4: Топ популярных статей</h3>
+                        <pre><code class="language-python">from datetime import datetime, timedelta
+from sqlalchemy import func
+
+def get_popular_articles(days=7, limit=10):
+    """Самые популярные статьи за N дней"""
+    date_from = datetime.now() - timedelta(days=days)
+    
+    return db.session.query(
+        Article,
+        (Article.views + func.count(Comment.id) * 10).label('engagement')
+    ).outerjoin(Comment)\
+     .filter(
+        Article.is_published == True,
+        Article.created_at >= date_from
+     )\
+     .group_by(Article.id)\
+     .order_by(func.coalesce(
+         (Article.views + func.count(Comment.id) * 10), 
+         0
+     ).desc())\
+     .limit(limit)\
+     .all()
+
+# Использование
+popular = get_popular_articles(days=30, limit=5)
+for article, engagement in popular:
+    print(f"{article.title}: {engagement} engagement")</code></pre>
+                    </div>
+                </div>
+                
+                <div class="cheatsheet-box">
+                    <h3>📋 Шпаргалка по SQLAlchemy Query API</h3>
+                    <div class="cheatsheet">
+                        <div class="cheatsheet-column">
+                            <h4>Основные методы</h4>
+                            <ul>
+                                <li><code>all()</code> - все объекты как список</li>
+                                <li><code>first()</code> - первый объект</li>
+                                <li><code>one()</code> - ровно один объект</li>
+                                <li><code>get()</code> - по первичному ключу</li>
+                                <li><code>filter()</code> - фильтрация</li>
+                                <li><code>filter_by()</code> - простая фильтрация</li>
+                                <li><code>order_by()</code> - сортировка</li>
+                                <li><code>limit()/offset()</code> - пагинация</li>
+                                <li><code>count()</code> - количество</li>
+                                <li><code>scalar()</code> - скалярное значение</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cheatsheet-column">
+                            <h4>Операции с данными</h4>
+                            <ul>
+                                <li><code>add()</code> - добавить объект</li>
+                                <li><code>add_all()</code> - массовое добавление</li>
+                                <li><code>commit()</code> - сохранить изменения</li>
+                                <li><code>delete()</code> - удалить объект</li>
+                                <li><code>bulk_save_objects()</code> - массовое сохранение</li>
+                                <li><code>execute()</code> - выполнить SQL</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cheatsheet-column">
+                            <h4>Оптимизация</h4>
+                            <ul>
+                                <li><code>joinedload()</code> - JOIN загрузка</li>
+                                <li><code>selectinload()</code> - SELECT IN загрузка</li>
+                                <li><code>load_only()</code> - загрузка только нужных полей</li>
+                                <li><code>with_entities()</code> - выбор конкретных столбцов</li>
+                                <li><code>paginate()</code> - пагинация (Flask-SQLAlchemy)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cheatsheet-column">
+                            <h4>Агрегатные функции</h4>
+                            <ul>
+                                <li><code>func.count()</code> - количество</li>
+                                <li><code>func.sum()</code> - сумма</li>
+                                <li><code>func.avg()</code> - среднее</li>
+                                <li><code>func.max()</code> - максимум</li>
+                                <li><code>func.min()</code> - минимум</li>
+                                <li><code>func.group_by()</code> - группировка</li>
+                                <li><code>func.having()</code> - фильтрация групп</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic2-4-theory.html" class="nav-button prev">← Миграции</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+            <a href="topic2-6-theory.html" class="nav-button next">Работа с формами →</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Основы SQLAlchemy Query API.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>
+[file content end]

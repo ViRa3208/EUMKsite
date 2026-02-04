@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валидация форм в Flask | Flask-WTF Валидация</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/code-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">← На главную</a>
+                <div class="nav-links">
+                    <a href="#introduction" class="nav-link">Введение</a>
+                    <a href="#builtin" class="nav-link">Встроенные валидаторы</a>
+                    <a href="#custom" class="nav-link">Кастомная валидация</a>
+                    <a href="#errors" class="nav-link">Обработка ошибок</a>
+                    <a href="#advanced" class="nav-link">Продвинутые техники</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="../index.html">Главная</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="topic4-1-theory.html">Раздел 4: Формы в Flask</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Валидация форм в Flask</span>
+        </div>
+
+        <!-- Заголовок -->
+        <header class="theory-header">
+            <h1 class="theory-title">Валидация форм в Flask</h1>
+            <p class="theory-subtitle">Изучаем систему валидации данных в формах Flask-WTF для создания безопасных и надежных приложений</p>
+        </header>
+
+        <main class="theory-content">
+            <!-- Введение -->
+            <section id="introduction" class="content-section">
+                <h2 class="section-heading">📚 Введение в валидацию форм</h2>
+                <div class="content-box">
+                    <p><strong>Валидация форм</strong> в Flask-WTF — это процесс проверки корректности пользовательских данных перед их обработкой. Она защищает приложение от неверных данных, обеспечивает целостность данных и улучшает пользовательский опыт.</p>
+
+                    <div class="info-box">
+                        <strong>📌 Основные принципы:</strong> Валидация происходит на нескольких уровнях - на уровне полей (встроенные валидаторы), на уровне формы (кастомная валидация). WTForms предоставляет богатый набор встроенных валидаторов и позволяет создавать кастомные.
+                    </div>
+
+                    <div class="validation-flow">
+                        <h3>Процесс валидации формы в Flask</h3>
+                        <div class="flow-steps">
+                            <div class="flow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Вызов <code>validate_on_submit()</code></h4>
+                                    <p>Начинается процесс валидации при POST запросе</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Валидация полей</h4>
+                                    <p>Каждое поле проверяется отдельно валидаторами</p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Кастомные валидаторы</h4>
+                                    <p>Выполняются методы <code>validate_&lt;fieldname&gt;</code></p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Валидация всей формы</h4>
+                                    <p>Выполняется метод <code>validate()</code></p>
+                                </div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Результат</h4>
+                                    <p>Данные доступны в <code>form.&lt;field&gt;.data</code> или ошибки в <code>form.&lt;field&gt;.errors</code></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Встроенные валидаторы -->
+            <section id="builtin" class="content-section">
+                <h2 class="section-heading">✅ Встроенные валидаторы WTForms</h2>
+
+                <div class="definition-box">
+                    <h3>Стандартные валидаторы WTForms</h3>
+                    <p>WTForms предоставляет набор готовых валидаторов для наиболее распространенных случаев проверки данных.</p>
+
+                    <div class="validators-grid">
+                        <div class="validator-card">
+                            <h4><code>DataRequired</code></h4>
+                            <p>Проверка обязательного поля</p>
+                            <pre><code class="language-python">from wtforms.validators import DataRequired
+
+name = StringField('Имя',
+    validators=[DataRequired(message='Поле обязательно для заполнения')]
+)</code></pre>
+                        </div>
+
+                        <div class="validator-card">
+                            <h4><code>Email</code></h4>
+                            <p>Проверка email адресов</p>
+                            <pre><code class="language-python">from wtforms.validators import Email
+
+email = EmailField('Email',
+    validators=[Email(message='Введите корректный email адрес')]
+)</code></pre>
+                        </div>
+
+                        <div class="validator-card">
+                            <h4><code>Length</code></h4>
+                            <p>Проверка длины строки</p>
+                            <pre><code class="language-python">from wtforms.validators import Length
+
+password = PasswordField('Пароль',
+    validators=[Length(min=8, max=50,
+        message='Длина должна быть от 8 до 50 символов')]
+)</code></pre>
+                        </div>
+
+                        <div class="validator-card">
+                            <h4><code>NumberRange</code></h4>
+                            <p>Проверка числового диапазона</p>
+                            <pre><code class="language-python">from wtforms.validators import NumberRange
+
+age = IntegerField('Возраст',
+    validators=[NumberRange(min=18, max=100,
+        message='Возраст должен быть от 18 до 100 лет')]
+)</code></pre>
+                        </div>
+
+                        <div class="validator-card">
+                            <h4><code>Regexp</code></h4>
+                            <p>Валидация по регулярному выражению</p>
+                            <pre><code class="language-python">from wtforms.validators import Regexp
+
+phone = StringField('Телефон',
+    validators=[Regexp(r'^\+?1?\d{9,15}$',
+        message='Формат: +79161234567')]
+)</code></pre>
+                        </div>
+
+                        <div class="validator-card">
+                            <h4><code>EqualTo</code></h4>
+                            <p>Сравнение значений полей</p>
+                            <pre><code class="language-python">from wtforms.validators import EqualTo
+
+confirm_password = PasswordField('Подтвердите пароль',
+    validators=[EqualTo('password',
+        message='Пароли должны совпадать')]
+)</code></pre>
+                        </div>
+                    </div>
+
+                    <h3>Пример формы с встроенными валидаторами</h3>
+                    <div class="code-example">
+                        <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import StringField, EmailField, PasswordField, IntegerField, SubmitField
+from wtforms.validators import DataRequired, Email, Length, NumberRange, Regexp, EqualTo
+
+class RegistrationForm(FlaskForm):
+    """Форма регистрации с различными валидаторами"""
+
+    username = StringField(
+        'Имя пользователя',
+        validators=[
+            DataRequired(message='Введите имя пользователя'),
+            Length(min=3, max=30, message='Длина от 3 до 30 символов'),
+            Regexp(r'^[a-zA-Z0-9_]+$',
+                message='Только буквы, цифры и подчеркивания')
+        ]
+    )
+
+    email = EmailField(
+        'Email',
+        validators=[
+            DataRequired(message='Введите email'),
+            Email(message='Введите корректный email')
+        ]
+    )
+
+    age = IntegerField(
+        'Возраст',
+        validators=[
+            DataRequired(message='Введите возраст'),
+            NumberRange(min=18, max=100,
+                message='Возраст должен быть от 18 до 100 лет')
+        ]
+    )
+
+    password = PasswordField(
+        'Пароль',
+        validators=[
+            DataRequired(message='Введите пароль'),
+            Length(min=8, message='Минимум 8 символов'),
+            Regexp(r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)',
+                message='Должны быть заглавные, строчные буквы и цифры')
+        ]
+    )
+
+    confirm_password = PasswordField(
+        'Подтверждение пароля',
+        validators=[
+            DataRequired(message='Подтвердите пароль'),
+            EqualTo('password', message='Пароли должны совпадать')
+        ]
+    )
+
+    submit = SubmitField('Зарегистрироваться')</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Кастомная валидация -->
+            <section id="custom" class="content-section">
+                <h2 class="section-heading">🔧 Кастомная валидация</h2>
+
+                <div class="validation-methods">
+                    <h3>Методы кастомной валидации</h3>
+
+                    <div class="method-card">
+                        <h4>1. Кастомные валидаторы (функции)</h4>
+                        <pre><code class="language-python">from wtforms.validators import ValidationError
+
+def validate_even(form, field):
+    """Проверяет, что число четное"""
+    if field.data % 2 != 0:
+        raise ValidationError('Число должно быть четным')
+
+def validate_username(form, field):
+    """Проверяет имя пользователя на запрещенные слова"""
+    forbidden_words = ['admin', 'root', 'superuser']
+    if field.data.lower() in forbidden_words:
+        raise ValidationError('Это имя пользователя запрещено')
+
+    # Проверка на пробелы
+    if ' ' in field.data:
+        raise ValidationError('Имя не должно содержать пробелов')
+
+# Использование
+class UserForm(FlaskForm):
+    username = StringField('Имя',
+        validators=[DataRequired(), validate_username])
+    age = IntegerField('Возраст',
+        validators=[DataRequired(), validate_even])</code></pre>
+                    </div>
+
+                    <div class="method-card">
+                        <h4>2. Методы <code>validate_&lt;fieldname&gt;</code></h4>
+                        <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import StringField, IntegerField
+from wtforms.validators import DataRequired, ValidationError
+from flask_login import current_user
+from .models import User, PromoCode
+
+class OrderForm(FlaskForm):
+    quantity = IntegerField('Количество',
+        validators=[DataRequired()])
+    promo_code = StringField('Промокод',
+        validators=[])
+
+    def validate_quantity(self, field):
+        """Валидация количества"""
+        quantity = field.data
+
+        # Проверка на максимальное количество
+        if quantity > 100:
+            raise ValidationError('Максимальное количество 100 единиц')
+
+        # Проверка на кратность
+        if quantity % 6 != 0:
+            raise ValidationError('Количество должно быть кратно 6')
+
+    def validate_promo_code(self, field):
+        """Валидация промокода"""
+        promo_code = field.data.strip().upper()
+
+        if promo_code:
+            # Проверка существования промокода в базе
+            promo = PromoCode.query.filter_by(
+                code=promo_code,
+                is_active=True
+            ).first()
+
+            if not promo:
+                raise ValidationError('Неверный промокод')
+
+            # Проверка срока действия
+            from datetime import datetime
+            if promo.expires_at and promo.expires_at < datetime.utcnow():
+                raise ValidationError('Промокод истек')</code></pre>
+                    </div>
+
+                    <div class="method-card">
+                        <h4>3. Валидация всей формы в методе <code>validate()</code></h4>
+                        <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import DateField, IntegerField
+from wtforms.validators import DataRequired
+from datetime import date, timedelta
+from .models import Room
+
+class BookingForm(FlaskForm):
+    check_in = DateField('Дата заезда',
+        format='%Y-%m-%d', validators=[DataRequired()])
+    check_out = DateField('Дата выезда',
+        format='%Y-%m-%d', validators=[DataRequired()])
+    guests = IntegerField('Гости',
+        validators=[DataRequired()])
+
+    def validate(self, extra_validators=None):
+        """Валидация, зависящая от нескольких полей"""
+        # Сначала выполняем стандартную валидацию
+        if not super().validate(extra_validators):
+            return False
+
+        # Проверка дат
+        if self.check_in.data and self.check_out.data:
+            if self.check_out.data <= self.check_in.data:
+                self.check_out.errors.append(
+                    'Дата выезда должна быть позже даты заезда'
+                )
+                return False
+
+            # Проверка минимальной продолжительности
+            min_stay = (self.check_out.data - self.check_in.data).days
+            if min_stay < 2:
+                self.check_out.errors.append(
+                    'Минимальная продолжительность бронирования - 2 ночи'
+                )
+                return False
+
+        # Проверка доступности номера
+        if all([self.check_in.data, self.check_out.data, self.guests.data]):
+            available_rooms = Room.query.filter(
+                Room.capacity >= self.guests.data,
+                Room.is_available == True
+            ).all()
+
+            # Простая проверка доступности (в реальном приложении сложнее)
+            if not available_rooms:
+                # Для добавления общей ошибки
+                self.check_in.errors.append(
+                    'На выбранные даты нет свободных номеров'
+                )
+                return False
+
+        return True</code></pre>
+                    </div>
+
+                    <div class="method-card">
+                        <h4>4. Кастомные классы валидаторов</h4>
+                        <pre><code class="language-python">from wtforms.validators import ValidationError
+
+class PasswordStrengthValidator:
+    """Валидатор сложности пароля"""
+    def __init__(self, min_uppercase=1, min_digits=1,
+                 min_special=0, message=None):
+        self.min_uppercase = min_uppercase
+        self.min_digits = min_digits
+        self.min_special = min_special
+        self.message = message
+
+    def __call__(self, form, field):
+        password = field.data
+
+        uppercase = sum(1 for c in password if c.isupper())
+        digits = sum(1 for c in password if c.isdigit())
+        special = sum(1 for c in password if not c.isalnum())
+
+        errors = []
+        if uppercase < self.min_uppercase:
+            errors.append(f'Минимум {self.min_uppercase} заглавных букв')
+        if digits < self.min_digits:
+            errors.append(f'Минимум {self.min_digits} цифр')
+        if special < self.min_special:
+            errors.append(f'Минимум {self.min_special} спецсимволов')
+
+        if errors:
+            if self.message:
+                raise ValidationError(self.message)
+            else:
+                raise ValidationError(' '.join(errors))
+
+# Использование
+class SignupForm(FlaskForm):
+    password = PasswordField('Пароль',
+        validators=[
+            DataRequired(),
+            Length(min=8),
+            PasswordStrengthValidator(
+                min_uppercase=1,
+                min_digits=2,
+                message='Пароль недостаточно сложный'
+            )
+        ]
+    )</code></pre>
+                    </div>
+                </div>
+
+                <div class="practical-example">
+                    <h3>Практический пример: форма бронирования отеля</h3>
+                    <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import (StringField, EmailField, DateField,
+                     IntegerField, SelectField, TextAreaField,
+                     SubmitField)
+from wtforms.validators import DataRequired, Email, NumberRange, Regexp
+from datetime import date, timedelta
+
+class HotelBookingForm(FlaskForm):
+    """Форма бронирования номера в отеле"""
+
+    full_name = StringField(
+        'ФИО',
+        validators=[DataRequired(),
+            Length(min=5, message='Минимум 5 символов')]
+    )
+
+    email = EmailField(
+        'Email',
+        validators=[DataRequired(), Email()]
+    )
+
+    phone = StringField(
+        'Телефон',
+        validators=[Regexp(r'^\+?[0-9\s\-\(\)]+$',
+            message='Неверный формат телефона')]
+    )
+
+    check_in = DateField(
+        'Дата заезда',
+        format='%Y-%m-%d',
+        validators=[DataRequired()]
+    )
+
+    check_out = DateField(
+        'Дата выезда',
+        format='%Y-%m-%d',
+        validators=[DataRequired()]
+    )
+
+    adults = IntegerField(
+        'Взрослые',
+        default=2,
+        validators=[DataRequired(),
+            NumberRange(min=1, max=4)]
+    )
+
+    children = IntegerField(
+        'Дети',
+        default=0,
+        validators=[NumberRange(min=0, max=4)]
+    )
+
+    room_type = SelectField(
+        'Тип номера',
+        choices=[
+            ('standard', 'Стандарт'),
+            ('deluxe', 'Делюкс'),
+            ('suite', 'Люкс')
+        ],
+        validators=[DataRequired()]
+    )
+
+    special_requests = TextAreaField(
+        'Особые пожелания'
+    )
+
+    submit = SubmitField('Забронировать')
+
+    def validate_check_in(self, field):
+        """Валидация даты заезда"""
+        check_in = field.data
+        today = date.today()
+
+        if check_in < today:
+            raise ValidationError('Дата заезда не может быть в прошлом')
+
+        if (check_in - today).days < 1:
+            raise ValidationError('Бронирование минимум за 1 день до заезда')
+
+        max_date = today + timedelta(days=365)
+        if check_in > max_date:
+            raise ValidationError('Максимальный срок бронирования - 1 год')
+
+    def validate(self, extra_validators=None):
+        """Валидация всей формы"""
+        if not super().validate(extra_validators):
+            return False
+
+        # Проверка дат
+        if self.check_in.data and self.check_out.data:
+            if self.check_out.data <= self.check_in.data:
+                self.check_out.errors.append(
+                    'Дата выезда должна быть позже даты заезда'
+                )
+                return False
+
+            stay_days = (self.check_out.data - self.check_in.data).days
+            if stay_days < 1:
+                self.check_out.errors.append(
+                    'Минимальное пребывание - 1 ночь'
+                )
+                return False
+
+            if stay_days > 30:
+                self.check_out.errors.append(
+                    'Максимальное пребывание - 30 ночей'
+                )
+                return False
+
+        # Проверка количества гостей
+        if self.adults.data and self.children.data:
+            total_guests = self.adults.data + self.children.data
+
+            room_capacities = {
+                'standard': 3,
+                'deluxe': 4,
+                'suite': 6
+            }
+
+            capacity = room_capacities.get(self.room_type.data, 0)
+            if total_guests > capacity:
+                self.adults.errors.append(
+                    f'Максимальная вместимость номера: {capacity} человека'
+                )
+                return False
+
+        return True</code></pre>
+                </div>
+            </section>
+
+            <!-- Обработка ошибок -->
+            <section id="errors" class="content-section">
+                <h2 class="section-heading">🚨 Обработка ошибок валидации</h2>
+
+                <div class="error-handling">
+                    <h3>Структура ошибок валидации</h3>
+
+                    <div class="code-example">
+                        <h4>Доступ к ошибкам в Python коде</h4>
+                        <pre><code class="language-python"># views.py или app.py
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegistrationForm()
+
+    if form.validate_on_submit():
+        # Обработка успешной валидации
+        username = form.username.data
+        email = form.email.data
+        # ...
+        return redirect(url_for('success'))
+
+    # Обработка ошибок
+    if form.errors:
+        # Все ошибки формы
+        all_errors = form.errors
+        # {'username': ['Это поле обязательно.'], ...}
+
+        # Ошибки конкретного поля
+        username_errors = form.username.errors
+
+        # Добавление ошибок вручную
+        if some_condition:
+            form.username.errors.append('Дополнительная ошибка')
+
+    return render_template('register.html', form=form)</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Отображение ошибок в шаблонах</h4>
+                        <pre><code class="language-jinja">{# Способ 1: Автоматическое отображение #}
+&lt;form method="post" novalidate&gt;
+    {{ form.hidden_tag() }}
+    {{ form.username.label }} {{ form.username() }}
+    {{ form.email.label }} {{ form.email() }}
+    {{ form.submit() }}
+&lt;/form&gt;
+
+{# Способ 2: Ручное отображение с Bootstrap #}
+&lt;form method="post" novalidate&gt;
+    {{ form.hidden_tag() }}
+
+    {# Поле с ошибками #}
+    &lt;div class="form-group {% if form.username.errors %}has-error{% endif %}"&gt;
+        &lt;label for="{{ form.username.id }}" class="form-label"&gt;
+            {{ form.username.label.text }}
+        &lt;/label&gt;
+
+        {{ form.username(class="form-control") }}
+
+        {# Ошибки поля #}
+        {% if form.username.errors %}
+            &lt;div class="invalid-feedback d-block"&gt;
+                {% for error in form.username.errors %}
+                    {{ error }}
+                {% endfor %}
+            &lt;/div&gt;
+        {% endif %}
+    &lt;/div&gt;
+
+    {# Способ 3: Использование макроса для полей #}
+    {% macro render_field(field) %}
+        &lt;div class="form-group {% if field.errors %}has-error{% endif %}"&gt;
+            {{ field.label(class="form-label") }}
+            {{ field(class="form-control") }}
+
+            {% if field.errors %}
+                &lt;div class="alert alert-danger mt-2"&gt;
+                    {% for error in field.errors %}
+                        {{ error }}
+                    {% endfor %}
+                &lt;/div&gt;
+            {% endif %}
+        &lt;/div&gt;
+    {% endmacro %}
+
+    {{ render_field(form.username) }}
+    {{ render_field(form.email) }}
+
+    {{ form.submit(class="btn btn-primary") }}
+&lt;/form&gt;</code></pre>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Кастомные сообщения об ошибках</h4>
+                        <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import StringField, IntegerField
+from wtforms.validators import DataRequired, NumberRange
+
+class CustomErrorForm(FlaskForm):
+    """Форма с кастомными сообщениями об ошибках"""
+
+    username = StringField(
+        'Имя пользователя',
+        validators=[
+            DataRequired(message='Пожалуйста, введите имя пользователя')
+        ]
+    )
+
+    email = StringField(
+        'Email',
+        validators=[
+            DataRequired(message='Пожалуйста, введите email адрес')
+        ]
+    )
+
+    age = IntegerField(
+        'Возраст',
+        validators=[
+            DataRequired(message='Пожалуйста, укажите возраст'),
+            NumberRange(min=18, max=100,
+                message='Возраст должен быть от 18 до 100 лет')
+        ]
+    )
+
+    def validate_username(self, field):
+        username = field.data
+
+        if username.lower() == 'admin':
+            raise ValidationError(
+                'Имя "admin" зарезервировано системой'
+            )</code></pre>
+                    </div>
+                </div>
+
+                <div class="ajax-error-handling">
+                    <h3>Обработка ошибок в AJAX формах</h3>
+                    <pre><code class="language-python"># app.py или views.py
+from flask import jsonify, request
+
+@app.route('/api/contact', methods=['POST'])
+def ajax_contact():
+    form = ContactForm()
+
+    if form.validate():
+        # Обработка успешной валидации
+        return jsonify({
+            'success': True,
+            'message': 'Форма успешно отправлена'
+        })
+    else:
+        # Возвращаем ошибки в структурированном виде
+        errors = {}
+        for field_name, field_errors in form.errors.items():
+            errors[field_name] = list(field_errors)
+
+        return jsonify({
+            'success': False,
+            'errors': errors
+        }), 400
+
+# JavaScript обработка
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+
+    fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrf_token]').value
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Успешная отправка
+            showSuccessMessage(data.message);
+        } else {
+            // Отображение ошибок
+            for (const [fieldName, errors] of Object.entries(data.errors)) {
+                const field = document.querySelector(`[name="${fieldName}"]`);
+                if (field) {
+                    const errorContainer = field.parentElement.querySelector('.errors');
+                    if (errorContainer) {
+                        errorContainer.innerHTML = errors.join('<br>');
+                    }
+                }
+            }
+        }
+    });
+});</code></pre>
+                </div>
+            </section>
+
+            <!-- Продвинутые техники -->
+            <section id="advanced" class="content-section">
+                <h2 class="section-heading">🚀 Продвинутые техники валидации</h2>
+
+                <div class="advanced-techniques">
+                    <div class="technique-card">
+                        <h3>Условная валидация</h3>
+                        <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import BooleanField, StringField, SelectField
+from wtforms.validators import DataRequired, Optional
+
+class ConditionalValidationForm(FlaskForm):
+    """Форма с условной валидацией"""
+
+    has_discount = BooleanField(
+        'Использовать скидку',
+        default=False
+    )
+
+    discount_code = StringField(
+        'Код скидки',
+        validators=[Optional()]
+    )
+
+    payment_method = SelectField(
+        'Способ оплаты',
+        choices=[
+            ('credit_card', 'Кредитная карта'),
+            ('paypal', 'PayPal'),
+            ('bank_transfer', 'Банковский перевод')
+        ],
+        validators=[DataRequired()]
+    )
+
+    credit_card_number = StringField(
+        'Номер карты',
+        validators=[Optional()]
+    )
+
+    def validate(self, extra_validators=None):
+        if not super().validate(extra_validators):
+            return False
+
+        # Условная валидация скидки
+        if self.has_discount.data and not self.discount_code.data:
+            self.discount_code.errors.append('Введите код скидки')
+            return False
+
+        # Условная валидация способа оплаты
+        if (self.payment_method.data == 'credit_card' and
+            not self.credit_card_number.data):
+            self.credit_card_number.errors.append(
+                'Введите номер кредитной карты'
+            )
+            return False
+
+        # Дополнительная валидация для кредитных карт
+        if (self.credit_card_number.data and
+            self.payment_method.data == 'credit_card'):
+            cc_number = self.credit_card_number.data.replace(' ', '')
+            if len(cc_number) != 16:
+                self.credit_card_number.errors.append(
+                    'Номер карты должен содержать 16 цифр'
+                )
+                return False
+
+        return True</code></pre>
+                    </div>
+
+                    <div class="technique-card">
+                        <h3>Кросс-полевая валидация</h3>
+                        <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import DateField, IntegerField, PasswordField
+from wtforms.validators import DataRequired
+from datetime import date
+
+class PasswordChangeForm(FlaskForm):
+    """Валидация смены пароля"""
+
+    current_password = PasswordField(
+        'Текущий пароль',
+        validators=[DataRequired()]
+    )
+
+    new_password = PasswordField(
+        'Новый пароль',
+        validators=[DataRequired()]
+    )
+
+    confirm_password = PasswordField(
+        'Подтвердите пароль',
+        validators=[DataRequired()]
+    )
+
+    def validate(self, extra_validators=None):
+        if not super().validate(extra_validators):
+            return False
+
+        # Проверка совпадения нового пароля и подтверждения
+        if (self.new_password.data and self.confirm_password.data and
+            self.new_password.data != self.confirm_password.data):
+            self.confirm_password.errors.append('Пароли не совпадают')
+            return False
+
+        # Проверка, что новый пароль отличается от текущего
+        if (self.new_password.data and self.current_password.data and
+            self.new_password.data == self.current_password.data):
+            self.new_password.errors.append(
+                'Новый пароль должен отличаться от текущего'
+            )
+            return False
+
+        # Проверка сложности пароля
+        if self.new_password.data:
+            password = self.new_password.data
+
+            if len(password) < 8:
+                self.new_password.errors.append(
+                    'Пароль должен содержать минимум 8 символов'
+                )
+                return False
+
+            if not any(c.isupper() for c in password):
+                self.new_password.errors.append(
+                    'Пароль должен содержать хотя бы одну заглавную букву'
+                )
+                return False
+
+            if not any(c.isdigit() for c in password):
+                self.new_password.errors.append(
+                    'Пароль должен содержать хотя бы одну цифру'
+                )
+                return False
+
+        return True</code></pre>
+                    </div>
+                </div>
+
+                <div class="performance-tips">
+                    <h3>Советы по работе с валидацией</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <h4>Валидация с SQLAlchemy</h4>
+                            <pre><code class="language-python">from flask_wtf import FlaskForm
+from wtforms import StringField
+from wtforms.validators import DataRequired, ValidationError
+from .models import User
+from . import db
+
+class RegistrationForm(FlaskForm):
+    username = StringField('Имя пользователя',
+        validators=[DataRequired()])
+    email = StringField('Email', validators=[DataRequired()])
+
+    def validate_username(self, field):
+        # Проверка уникальности в БД
+        user = User.query.filter_by(username=field.data).first()
+        if user:
+            raise ValidationError('Это имя пользователя уже занято')
+
+    def validate_email(self, field):
+        # Проверка уникальности email
+        user = User.query.filter_by(email=field.data).first()
+        if user:
+            raise ValidationError('Этот email уже зарегистрирован')</code></pre>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4>Комплексная валидация</h4>
+                            <pre><code class="language-python">class ComplexForm(FlaskForm):
+    def validate(self, extra_validators=None):
+        # Базовая валидация
+        if not super().validate(extra_validators):
+            return False
+
+        # Бизнес-логика валидации
+        try:
+            self.validate_business_rules()
+        except ValidationError as e:
+            # Обработка бизнес-ошибок
+            self.some_field.errors.append(str(e))
+            return False
+
+        return True
+
+    def validate_business_rules(self):
+        """Сложная бизнес-логика валидации"""
+        # Проверки, требующие обращения к БД
+        # Проверки, требующие вычислений
+        # Проверки, требующие обращения к внешним сервисам
+        pass</code></pre>
+                        </div>
+
+                        <div class="tip-card">
+                            <h4>Валидация файлов</h4>
+                            <pre><code class="language-python">from flask_wtf.file import FileField, FileAllowed, FileRequired
+from werkzeug.utils import secure_filename
+
+class UploadForm(FlaskForm):
+    file = FileField(
+        'Файл',
+        validators=[
+            FileRequired(),
+            FileAllowed(['jpg', 'png', 'pdf'],
+                'Только изображения и PDF')
+        ]
+    )
+
+    def validate_file(self, field):
+        file = field.data
+
+        # Дополнительная проверка размера файла
+        max_size = 5 * 1024 * 1024  # 5MB
+        if len(file.read()) > max_size:
+            raise ValidationError('Файл слишком большой. Максимум 5MB')
+
+        # Возвращаем указатель в начало
+        file.seek(0)
+
+        # Проверка имени файла
+        filename = secure_filename(file.filename)
+        if not filename:
+            raise ValidationError('Некорректное имя файла')</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Навигация -->
+        <div class="theory-navigation">
+            <a href="topic4-1-theory.html" class="nav-button prev">← Формы в Flask</a>
+            <a href="../index.html" class="nav-button home">На главную</a>
+        </div>
+
+        <footer class="theory-footer">
+            <p>&copy; 2025 ЭУМК "Фреймворк Flask для веб-разработки". Валидация форм в Flask.</p>
+        </footer>
+    </div>
+
+    <script src="../js/code-highlight.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+</html>
